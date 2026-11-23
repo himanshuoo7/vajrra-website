@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Vajrra" />
-  <meta property="og:title" content="What is an annotated CRF (aCRF)? A practical guide with examples" />
+  <meta property="og:title" content="What is an annotated CRF? The logic behind every box" />
   <meta property="og:description" content="What an annotated CRF (aCRF) is, why FDA and PMDA submissions need one, how it's prepared, and the logic behind SDTM annotations, with blank and annotated CRF pages side by side." />
   <meta property="og:url" content="https://vajrra.ai/blog/annotated-crf.html" />
   <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
@@ -19,12 +19,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=11" />
+  <link rel="stylesheet" href="../styles.css?v=12" />
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What is an annotated CRF? The logic behind every box", "description": "What an annotated CRF (aCRF) is, why FDA and PMDA submissions need one, how it's prepared, and the logic behind SDTM annotations, with blank and annotated CRF pages side by side.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "mainEntityOfPage": "https://vajrra.ai/blog/annotated-crf.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
   </script>
   <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an annotated CRF required for FDA submissions?", "acceptedAnswer": {"@type": "Answer", "text": "For studies submitted with SDTM data, yes. The FDA's Study Data Technical Conformance Guide asks for an annotated CRF (acrf.pdf) alongside the SDTM datasets and define.xml. PMDA in Japan has the same expectation."}}, {"@type": "Question", "name": "Do ADaM datasets get annotated on the CRF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM, and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our ADaM Preflight tool is for."}}, {"@type": "Question", "name": "What's the difference between a blank CRF and an annotated CRF?", "acceptedAnswer": {"@type": "Answer", "text": "A blank CRF shows the questions and empty answer fields. An annotated CRF is the same document with SDTM dataset and variable names added beside each question, so it doubles as a map from collected data to submitted data."}}, {"@type": "Question", "name": "Who prepares the aCRF, and when?", "acceptedAnswer": {"@type": "Answer", "text": "Usually SDTM programmers or a clinical data standards team. The best time is during study build, once the CRF is final, so the annotations double as a mapping spec. It's then updated with each CRF amendment and finalised before submission."}}, {"@type": "Question", "name": "What does [NOT SUBMITTED] mean?", "acceptedAnswer": {"@type": "Answer", "text": "The question was collected but its answer isn't in any submitted dataset, typically an EDC gate such as \"Were any adverse events experienced?\". Marking it shows the field was considered, not forgotten."}}, {"@type": "Question", "name": "Can AI annotate a CRF on its own?", "acceptedAnswer": {"@type": "Answer", "text": "It can draft one quickly and accurately enough to save most of the manual work, but the result still needs review by someone who knows SDTM and the study. Judgement calls, like where an \"ongoing\" flag belongs, are a sponsor decision. Good tools make those calls visible instead of hiding them."}}]}
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an annotated CRF required for FDA submissions?", "acceptedAnswer": {"@type": "Answer", "text": "For studies submitted with SDTM data, yes. The FDA's Study Data Technical Conformance Guide asks for an annotated CRF ( acrf.pdf ) alongside the SDTM datasets and define.xml. PMDA in Japan has the same expectation."}}, {"@type": "Question", "name": "Do ADaM datasets get annotated on the CRF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM (see SDTM vs ADaM ), and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our ADaM Preflight tool is for."}}, {"@type": "Question", "name": "What's the difference between a blank CRF and an annotated CRF?", "acceptedAnswer": {"@type": "Answer", "text": "A blank CRF shows the questions and empty answer fields. An annotated CRF is the same document with SDTM dataset and variable names added beside each question, so it doubles as a map from collected data to submitted data."}}, {"@type": "Question", "name": "Who prepares the aCRF, and when?", "acceptedAnswer": {"@type": "Answer", "text": "Usually SDTM programmers or a clinical data standards team. The best time is during study build, once the CRF is final, so the annotations double as a mapping spec. It's then updated with each CRF amendment and finalised before submission."}}, {"@type": "Question", "name": "What does [NOT SUBMITTED] mean?", "acceptedAnswer": {"@type": "Answer", "text": "The question was collected but its answer isn't in any submitted dataset, typically an EDC gate such as \"Were any adverse events experienced?\". Marking it shows the field was considered, not forgotten."}}, {"@type": "Question", "name": "Can AI annotate a CRF on its own?", "acceptedAnswer": {"@type": "Answer", "text": "It can draft one quickly and accurately enough to save most of the manual work, but the result still needs review by someone who knows SDTM and the study. Judgement calls, like where an \"ongoing\" flag belongs, are a sponsor decision. Good tools make those calls visible instead of hiding them."}}]}
   </script>
 </head>
 <body>
@@ -97,7 +97,7 @@
         <span class="eyebrow">Guide · SDTM submissions</span>
         <h1 class="display">What is an annotated CRF? <em>The logic behind every box.</em></h1>
         <p class="lede">An annotated case report form (aCRF) shows a regulator where every piece of collected data ended up in your SDTM datasets. This guide covers what it is, why submissions need one, how it's prepared, and how annotations are worked out, with blank and annotated pages side by side.</p>
-        <div class="post-meta"><span>By the Vajrra team</span><span>24 November 2026</span><span>14 min read</span></div>
+        <div class="post-meta"><span>By the Vajrra team</span><span>24 November 2026</span><span>12 min read</span></div>
       </div>
     </section>
 
@@ -365,7 +365,7 @@
         </details>
         <details>
           <summary>Do ADaM datasets get annotated on the CRF?</summary>
-          <p>No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM, and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our <a href="../preflight.html">ADaM Preflight</a> tool is for.</p>
+          <p>No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM (see <a href="sdtm-vs-adam.html">SDTM vs ADaM</a>), and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our <a href="../preflight.html">ADaM Preflight</a> tool is for.</p>
         </details>
         <details>
           <summary>What's the difference between a blank CRF and an annotated CRF?</summary>

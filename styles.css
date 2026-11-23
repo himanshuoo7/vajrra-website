@@ -670,3 +670,33 @@ section { position: relative; }
   .steps-list > li { padding-left: 0; padding-top: 34px; }
 }
 .post .platforms.data td { white-space: nowrap; }
+
+/* blog: data pipeline diagram */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 8px; }
+.flow-step { position: relative; padding: 22px 20px 22px; border: 1px solid var(--line-2); background: var(--bg-2); }
+.flow-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.flow-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.flow-step + .flow-step { border-left: 0; }
+.flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); z-index: 1; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; line-height: 1; }
+.flow-step.key { background: radial-gradient(280px 200px at 50% 0%, rgba(91, 76, 240, 0.18), transparent 70%), var(--bg-2); }
+.flow-step small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+.flow-step b { display: block; margin-top: 8px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; color: var(--text); }
+.flow-step p { margin: 10px 0 0 !important; font-size: 14.5px !important; line-height: 1.5 !important; }
+.flow-step code { font-size: 12px !important; }
+/* derived values in example tables */
+.post .platforms td.d { color: var(--gold); font-weight: 500; }
+.post .platforms th.d { color: var(--gold); }
+.post .platforms tr.derived td { background: rgba(227, 166, 59, 0.06); }
+.post .platforms tr.muted td { opacity: 0.55; }
+.table-note { margin: 12px auto 0 !important; font-size: 14px !important; color: var(--faint) !important; line-height: 1.5 !important; }
+.table-note .d { color: var(--gold); }
+@media (max-width: 860px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow-step, .flow-step:first-child, .flow-step:last-child { border-radius: 0; }
+  .flow-step:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+  .flow-step:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+  .flow-step + .flow-step { border-left: 1px solid var(--line-2); border-top: 0; }
+  .flow-step:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -14px; transform: translateX(50%); }
+}
+.post .platforms.data th, .post .platforms.data td { padding: 13px 8px; }
+.post .platforms.data th { letter-spacing: 0.04em; }
