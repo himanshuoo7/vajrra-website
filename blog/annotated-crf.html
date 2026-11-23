@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What is an annotated CRF (aCRF)? A practical guide with examples · Vajrra</title>
+  <meta name="description" content="What an annotated CRF (aCRF) is, why FDA and PMDA submissions need one, how it's prepared, and the logic behind SDTM annotations, with blank and annotated CRF pages side by side." />
+  <meta name="theme-color" content="#0e0e11" />
+  <link rel="canonical" href="https://vajrra.ai/blog/annotated-crf.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vajrra" />
+  <meta property="og:title" content="What is an annotated CRF (aCRF)? A practical guide with examples" />
+  <meta property="og:description" content="What an annotated CRF (aCRF) is, why FDA and PMDA submissions need one, how it's prepared, and the logic behind SDTM annotations, with blank and annotated CRF pages side by side." />
+  <meta property="og:url" content="https://vajrra.ai/blog/annotated-crf.html" />
+  <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=11" />
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What is an annotated CRF? The logic behind every box", "description": "What an annotated CRF (aCRF) is, why FDA and PMDA submissions need one, how it's prepared, and the logic behind SDTM annotations, with blank and annotated CRF pages side by side.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "mainEntityOfPage": "https://vajrra.ai/blog/annotated-crf.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an annotated CRF required for FDA submissions?", "acceptedAnswer": {"@type": "Answer", "text": "For studies submitted with SDTM data, yes. The FDA's Study Data Technical Conformance Guide asks for an annotated CRF (acrf.pdf) alongside the SDTM datasets and define.xml. PMDA in Japan has the same expectation."}}, {"@type": "Question", "name": "Do ADaM datasets get annotated on the CRF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM, and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our ADaM Preflight tool is for."}}, {"@type": "Question", "name": "What's the difference between a blank CRF and an annotated CRF?", "acceptedAnswer": {"@type": "Answer", "text": "A blank CRF shows the questions and empty answer fields. An annotated CRF is the same document with SDTM dataset and variable names added beside each question, so it doubles as a map from collected data to submitted data."}}, {"@type": "Question", "name": "Who prepares the aCRF, and when?", "acceptedAnswer": {"@type": "Answer", "text": "Usually SDTM programmers or a clinical data standards team. The best time is during study build, once the CRF is final, so the annotations double as a mapping spec. It's then updated with each CRF amendment and finalised before submission."}}, {"@type": "Question", "name": "What does [NOT SUBMITTED] mean?", "acceptedAnswer": {"@type": "Answer", "text": "The question was collected but its answer isn't in any submitted dataset, typically an EDC gate such as \"Were any adverse events experienced?\". Marking it shows the field was considered, not forgotten."}}, {"@type": "Question", "name": "Can AI annotate a CRF on its own?", "acceptedAnswer": {"@type": "Answer", "text": "It can draft one quickly and accurately enough to save most of the manual work, but the result still needs review by someone who knows SDTM and the study. Judgement calls, like where an \"ongoing\" flag belongs, are a sponsor decision. Good tools make those calls visible instead of hiding them."}}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html" aria-label="Vajrra home"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../trust.html">Trust</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-controls="products-menu">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="products-menu">
+            <div class="nav-menu-inner">
+              <div class="menu-group">
+                <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="../acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
+                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Any business</span>
+                <a class="menu-link" href="../audit.html"><strong>Website Audit <em class="badge">New</em></strong><small>A scored SEO, speed and security report for any site.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Customer support</span>
+                <a class="menu-link soon" href="../index.html#customer-support"><strong>Support agents <em class="badge soon">Releasing soon</em></strong><small>Resolve tickets from your own docs, with approvals.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Healthcare</span>
+                <a class="menu-link soon" href="../index.html#healthcare"><strong>Care admin agents <em class="badge soon">Releasing soon</em></strong><small>Referrals, summaries and prior-auth packets, drafted.</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#story">Our story</a>
+        <a href="../client-ss-women-child-hospital.html">Clients</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
+        <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+        <a class="btn btn-primary" href="../acrf.html#demo">Request a demo</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="mobile-label">Products</span>
+      <a href="../acrf.html">aCRF Gen <em class="badge">Early access</em></a>
+      <a href="../preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="../audit.html">Website Audit <em class="badge">New</em></a>
+      <a href="../index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
+      <a href="../index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
+      <span class="mobile-label">Account</span>
+      <a href="https://accounts.vajrra.ai/signin">Sign in</a>
+      <a href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+      <span class="mobile-label">Company</span>
+      <a href="../trust.html">Trust</a>
+      <a href="../index.html#story">Our story</a>
+      <a href="../client-ss-women-child-hospital.html">Clients</a>
+      <a href="../blog/">Blog</a>
+      <a href="../acrf.html#demo">Request a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero post-hero">
+      <div class="wrap">
+        <span class="eyebrow">Guide · SDTM submissions</span>
+        <h1 class="display">What is an annotated CRF? <em>The logic behind every box.</em></h1>
+        <p class="lede">An annotated case report form (aCRF) shows a regulator where every piece of collected data ended up in your SDTM datasets. This guide covers what it is, why submissions need one, how it's prepared, and how annotations are worked out, with blank and annotated pages side by side.</p>
+        <div class="post-meta"><span>By the Vajrra team</span><span>24 November 2026</span><span>14 min read</span></div>
+      </div>
+    </section>
+
+    <article class="post">
+      <nav class="toc" aria-label="In this guide">
+        <b>In this guide</b>
+        <ol>
+          <li><a href="#what">What an annotated CRF is</a></li>
+          <li><a href="#why">Why submissions need one</a></li>
+          <li><a href="#anatomy">Anatomy of an annotation</a></li>
+          <li><a href="#logic">The logic, page by page</a></li>
+          <li><a href="#patterns">Annotation patterns cheat sheet</a></li>
+          <li><a href="#how">How an aCRF is prepared</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#automation">Drafting aCRFs with AI</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <p>A regulatory reviewer opens your vital signs dataset and sees a row with <code>VSTESTCD = SYSBP</code> and <code>VSORRES = 128</code>. Which question on which form produced that number? Was it typed in by a site, or derived by a program? Was the patient sitting or lying down?</p>
+      <p>The reviewer shouldn't have to email you to find out. The answer is in a single PDF that travels with every SDTM submission: the <strong>annotated case report form</strong>.</p>
+
+      <h2 id="what">What an annotated CRF <em>is</em></h2>
+      <p>A <strong>case report form (CRF)</strong> is the set of forms a clinical trial site fills in for each participant: demographics, vital signs, adverse events, medications, labs, and so on. Today most CRFs are electronic screens in an EDC (electronic data capture) system, but they can always be printed as a <em>blank CRF</em>: every form and every question, with empty answer fields.</p>
+      <p>An <strong>annotated CRF (aCRF)</strong> is that blank CRF with labels added beside each question. Each label names the SDTM dataset and variable where the answer is stored once the data has been converted to CDISC's Study Data Tabulation Model (SDTM). Questions that are collected but not submitted are marked as such, so every field on the form is accounted for.</p>
+      <p>Put simply, it's a map from the paper (or the screen) to the dataset:</p>
+      <ul>
+        <li><strong>The form</strong> says what was asked: "Systolic blood pressure ___ mmHg".</li>
+        <li><strong>The annotation</strong> says where the answer went: <code>VSORRES</code> in the VS dataset, on the row where <code>VSTESTCD = SYSBP</code>.</li>
+        <li><strong>The dataset</strong> holds the value: 128.</li>
+      </ul>
+      <p>In a submission the aCRF is a PDF named <code>acrf.pdf</code>, filed in the eCTD next to the SDTM datasets and their <code>define.xml</code> (under <code>m5/datasets/&lt;study&gt;/tabulations/sdtm/</code>). The two documents work together: define.xml describes each variable, and for collected variables it points to the aCRF page where the question appears.</p>
+
+      <h2 id="why">Why submissions <em>need one</em></h2>
+      <h3>Regulators expect it</h3>
+      <p>The FDA's <em>Study Data Technical Conformance Guide</em> asks sponsors to include an annotated CRF with SDTM data, and Japan's PMDA has the same expectation for its electronic study data submissions. A missing, incomplete or inconsistent aCRF is a common reason for questions back from a review division, and it slows the review of everything else.</p>
+      <h3>Traceability</h3>
+      <p>Regulators need to be able to trace any number in a clinical study report back to where it was collected. The chain runs: analysis results ← ADaM datasets ← SDTM datasets ← <strong>CRF</strong>. The aCRF is the last link. Without it, a reviewer can see a value but can't confirm what question produced it, which matters most when a result looks surprising.</p>
+      <h3>It keeps your own team honest</h3>
+      <ul>
+        <li><strong>SDTM programmers</strong> use it as a visual mapping spec: every field should have a home, and every home should have a field.</li>
+        <li><strong>Data managers</strong> use it to check that the EDC build collects what the datasets need.</li>
+        <li><strong>Sponsors and CROs</strong> use it to hand studies over cleanly, and to reuse standard forms (and their annotations) across studies.</li>
+        <li><strong>QA and inspectors</strong> use it to check that what was collected is what was submitted, and nothing was quietly dropped.</li>
+      </ul>
+      <div class="callout">
+        <p><strong>aCRF vs CDASH-annotated CRF.</strong> Some teams annotate CRFs during study build with CDASH variable names, which describe how data is <em>collected</em>. The submission aCRF shows <em>SDTM</em> names, which describe how data is <em>tabulated</em>. They are often close, but they are different documents for different audiences.</p>
+      </div>
+
+      <h2 id="anatomy">Anatomy of <em>an annotation</em></h2>
+      <p>Most annotations are short, but the longer ones carry three parts. Here's the annotation for the systolic blood pressure question:</p>
+      <div class="anatomy" role="img" aria-label="An annotation broken into parts: VSORRES is the variable, VS is the dataset, and 'when VSTESTCD = SYSBP' is the condition that picks out the row.">
+        <div class="anatomy-row">
+          <div class="anatomy-part"><span class="anno vs">VSORRES</span><small><b>Variable</b>The column the answer lands in: the result as collected.</small></div>
+          <span class="anatomy-join">when</span>
+          <div class="anatomy-part"><span class="anno vs">VSTESTCD = SYSBP</span><small><b>Condition</b>Which row: the one for the systolic blood pressure test.</small></div>
+        </div>
+        <div class="anatomy-row" style="margin-top: 22px">
+          <div class="anatomy-part"><span class="anno vs head">VS (Vital Signs)</span><small><b>Dataset</b>Named once at the top of the page, in that dataset's colour.</small></div>
+        </div>
+      </div>
+      <p>The conventions most teams follow come from CDISC's <em>Metadata Submission Guidelines</em> (MSG) and the FDA's PDF specifications:</p>
+      <ul>
+        <li><strong>Name each dataset once per page</strong> at the top, with its label, e.g. "DM (Demographics)". Variables beneath it can then be written without the prefix.</li>
+        <li><strong>One colour per dataset.</strong> When a page feeds more than one dataset, each gets its own colour, used for its header and all of its variables, so a reviewer can tell at a glance which answer goes where.</li>
+        <li><strong>Write variable names exactly</strong> as they appear in the datasets, in upper case.</li>
+        <li><strong>Use "when" for conditions</strong>, typically the test code in Findings datasets (<code>VSORRES when VSTESTCD = PULSE</code>) or a category.</li>
+        <li><strong>Supplemental qualifiers</strong> are written as <code>QNAM in SUPP--</code>, e.g. <code>RACEOTH in SUPPDM</code>.</li>
+        <li><strong>Mark fields that aren't submitted</strong> with <code>[NOT SUBMITTED]</code>, so nothing looks forgotten.</li>
+        <li><strong>Don't cover the form.</strong> Boxes sit beside questions, never on top of them, and the text must be searchable.</li>
+        <li><strong>Bookmark the PDF</strong> two ways: by form (topic) and by visit, so reviewers can jump straight to "Vital Signs" or "Week 4".</li>
+      </ul>
+      <p>Some teams prefix every variable with its dataset instead (<code>AE.AETERM</code>). That's acceptable too, as long as one style is used throughout. You'll see that style in the real example further down.</p>
+
+      <h2 id="logic">The logic, <em>page by page</em></h2>
+      <p>The hard part of annotation isn't drawing boxes. It's deciding, for each question, which SDTM dataset and variable is correct. That depends on what the question is <em>about</em> (an event, a treatment, a measurement, a fact about the subject) and on the structure of the target dataset. Three examples cover most of the reasoning.</p>
+
+      <h3 id="ex-demographics">Example 1: Demographics, one page feeding two datasets</h3>
+      <p>Demographics looks simple: one question, one variable. Almost all of it is. But look at the informed consent date and the "Other, specify" race field.</p>
+    </article>
+
+    <figure class="post-figure wide wrap" style="max-width: 1100px">
+      <div class="sheet-pair annotated-wide">
+        <div class="sheet" role="img" aria-label="Blank Demographics form with six questions: subject number, informed consent date, date of birth, sex, ethnicity and race with an Other specify field.">
+          <div class="sheet-tag"><b>Blank CRF</b><span>Page 3</span></div>
+          <div class="sheet-body">
+            <div class="sheet-head"><b>Demographics</b></div>
+            <div class="sheet-sub"><span>Visit: Screening</span><span>Site ____ Subject ____</span></div>
+            <div class="q"><div><span class="q-text">Subject number</span><span class="q-resp">[ _ _ _ - _ _ _ ]</span></div></div>
+            <div class="q"><div><span class="q-text">Date informed consent signed</span><span class="q-resp">DD-MMM-YYYY</span></div></div>
+            <div class="q"><div><span class="q-text">Date of birth</span><span class="q-resp">DD-MMM-YYYY</span></div></div>
+            <div class="q"><div><span class="q-text">Sex</span><span class="q-resp">○ Male ○ Female</span></div></div>
+            <div class="q"><div><span class="q-text">Ethnicity</span><span class="q-resp">○ Hispanic or Latino ○ Not Hispanic or Latino</span></div></div>
+            <div class="q"><div><span class="q-text">Race (tick one)</span><span class="q-resp">○ White ○ Black or African American ○ Asian ○ Other</span></div></div>
+            <div class="q"><div><span class="q-text">If Other, specify</span><span class="q-resp">________________</span></div></div>
+          </div>
+        </div>
+        <div class="sheet annotated" role="img" aria-label="The same Demographics form annotated: DM and DS headers, SUBJID, RFICDTC plus DSSTDTC when DSDECOD is informed consent obtained, BRTHDTC, SEX, ETHNIC, RACE, and RACEOTH in SUPPDM.">
+          <div class="sheet-tag"><b>Annotated CRF</b><span>Page 3</span></div>
+          <div class="sheet-body">
+            <div class="sheet-head"><b>Demographics</b><span class="heads"><span class="anno dm head">DM (Demographics)</span><span class="anno ds head">DS (Disposition)</span></span></div>
+            <div class="sheet-sub"><span>Visit: Screening</span><span>Site ____ Subject ____</span></div>
+            <div class="q"><div><span class="q-text">Subject number</span><span class="q-resp">[ _ _ _ - _ _ _ ]</span></div><div class="q-annos"><span class="anno dm">SUBJID</span></div></div>
+            <div class="q"><div><span class="q-text">Date informed consent signed</span><span class="q-resp">DD-MMM-YYYY</span></div><div class="q-annos"><span class="anno dm">RFICDTC</span><span class="anno ds">DSSTDTC when DSDECOD = "INFORMED CONSENT OBTAINED"</span></div></div>
+            <div class="q"><div><span class="q-text">Date of birth</span><span class="q-resp">DD-MMM-YYYY</span></div><div class="q-annos"><span class="anno dm">BRTHDTC</span></div></div>
+            <div class="q"><div><span class="q-text">Sex</span><span class="q-resp">○ Male ○ Female</span></div><div class="q-annos"><span class="anno dm">SEX</span></div></div>
+            <div class="q"><div><span class="q-text">Ethnicity</span><span class="q-resp">○ Hispanic or Latino ○ Not Hispanic or Latino</span></div><div class="q-annos"><span class="anno dm">ETHNIC</span></div></div>
+            <div class="q"><div><span class="q-text">Race (tick one)</span><span class="q-resp">○ White ○ Black or African American ○ Asian ○ Other</span></div><div class="q-annos"><span class="anno dm">RACE</span></div></div>
+            <div class="q"><div><span class="q-text">If Other, specify</span><span class="q-resp">________________</span></div><div class="q-annos"><span class="anno supp">RACEOTH in SUPPDM</span></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Figure 1. An illustrative Demographics page, blank (left) and annotated (right). Two datasets on one page get two colours.</figcaption>
+    </figure>
+
+    <article class="post">
+      <p>What the annotations are saying:</p>
+      <ul>
+        <li><strong>Most fields map one-to-one.</strong> Sex goes to <code>SEX</code>, date of birth to <code>BRTHDTC</code>. The site types "12-MAR-1961"; the dataset stores the ISO 8601 form "1961-03-12". The annotation names the variable, not the format conversion.</li>
+        <li><strong>One answer can feed two datasets.</strong> The informed consent date is a reference date on the subject record (<code>RFICDTC</code> in DM) <em>and</em> a protocol milestone in Disposition (<code>DSSTDTC</code> on the row where <code>DSDECOD = "INFORMED CONSENT OBTAINED"</code>). Both are annotated, in their own colours.</li>
+        <li><strong>Free text that has no standard variable goes to a supplemental qualifier.</strong> SDTM has no DM variable for "other race, specified", so it's stored in SUPPDM with the qualifier name <code>RACEOTH</code>.</li>
+        <li><strong>Derived variables aren't annotated.</strong> If age is computed from date of birth, <code>AGE</code> doesn't appear on the page, because no one wrote it there. If the form asked for age directly, it would be.</li>
+      </ul>
+
+      <h3 id="ex-vital-signs">Example 2: Vital signs, where one row of the form becomes many rows of data</h3>
+      <p>This is the example that trips up newcomers. A vital signs form is laid out <em>horizontally</em>: one line for systolic pressure, one for diastolic, one for pulse. SDTM Findings datasets (VS, LB, EG and others) are <em>vertical</em>: one row per test, with the test named in <code>--TESTCD</code> and the answer in <code>--ORRES</code>. So every measurement on the form is annotated with the same variable, <code>VSORRES</code>, and the "when" condition says which test row it belongs to.</p>
+    </article>
+
+    <figure class="post-figure wide wrap" style="max-width: 1100px">
+      <div class="sheet-pair annotated-wide">
+        <div class="sheet" role="img" aria-label="Blank Vital Signs form: not done checkbox, date, position, systolic and diastolic blood pressure, pulse, and temperature with a unit choice.">
+          <div class="sheet-tag"><b>Blank CRF</b><span>Page 7</span></div>
+          <div class="sheet-body">
+            <div class="sheet-head"><b>Vital signs</b></div>
+            <div class="sheet-sub"><span>Visit: Week 4</span><span>Site ____ Subject ____</span></div>
+            <div class="q"><div><span class="q-text">Were vital signs collected?</span><span class="q-resp">○ Yes ○ No</span></div></div>
+            <div class="q"><div><span class="q-text">Date of assessment</span><span class="q-resp">DD-MMM-YYYY</span></div></div>
+            <div class="q"><div><span class="q-text">Position</span><span class="q-resp">○ Sitting ○ Supine ○ Standing</span></div></div>
+            <div class="q"><div><span class="q-text">Systolic blood pressure</span><span class="q-resp">___ mmHg</span></div></div>
+            <div class="q"><div><span class="q-text">Diastolic blood pressure</span><span class="q-resp">___ mmHg</span></div></div>
+            <div class="q"><div><span class="q-text">Pulse rate</span><span class="q-resp">___ beats/min</span></div></div>
+            <div class="q"><div><span class="q-text">Temperature</span><span class="q-resp">___ . _  ○ °C ○ °F</span></div></div>
+          </div>
+        </div>
+        <div class="sheet annotated" role="img" aria-label="The same Vital Signs form annotated: VISIT, NOT SUBMITTED for the collected question, VSDTC, VSPOS, and VSORRES with VSORRESU for each test code SYSBP, DIABP, PULSE and TEMP.">
+          <div class="sheet-tag"><b>Annotated CRF</b><span>Page 7</span></div>
+          <div class="sheet-body">
+            <div class="sheet-head"><b>Vital signs</b><span class="heads"><span class="anno vs head">VS (Vital Signs)</span></span></div>
+            <div class="sheet-sub"><span>Visit: Week 4 <span class="anno vs" style="margin-left: 6px">VISIT</span></span><span>Site ____ Subject ____</span></div>
+            <div class="q"><div><span class="q-text">Were vital signs collected?</span><span class="q-resp">○ Yes ○ No</span></div><div class="q-annos"><span class="anno note">[NOT SUBMITTED]</span></div></div>
+            <div class="q"><div><span class="q-text">Date of assessment</span><span class="q-resp">DD-MMM-YYYY</span></div><div class="q-annos"><span class="anno vs">VSDTC</span></div></div>
+            <div class="q"><div><span class="q-text">Position</span><span class="q-resp">○ Sitting ○ Supine ○ Standing</span></div><div class="q-annos"><span class="anno vs">VSPOS</span></div></div>
+            <div class="q"><div><span class="q-text">Systolic blood pressure</span><span class="q-resp">___ mmHg</span></div><div class="q-annos"><span class="anno vs">VSORRES / VSORRESU when VSTESTCD = SYSBP</span></div></div>
+            <div class="q"><div><span class="q-text">Diastolic blood pressure</span><span class="q-resp">___ mmHg</span></div><div class="q-annos"><span class="anno vs">VSORRES / VSORRESU when VSTESTCD = DIABP</span></div></div>
+            <div class="q"><div><span class="q-text">Pulse rate</span><span class="q-resp">___ beats/min</span></div><div class="q-annos"><span class="anno vs">VSORRES / VSORRESU when VSTESTCD = PULSE</span></div></div>
+            <div class="q"><div><span class="q-text">Temperature</span><span class="q-resp">___ . _  ○ °C ○ °F</span></div><div class="q-annos"><span class="anno vs">VSORRES when VSTESTCD = TEMP</span><span class="anno vs">VSORRESU</span></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Figure 2. An illustrative Vital Signs page. Every measurement is <code>VSORRES</code>; the "when" condition picks the row. The units are pre-printed for blood pressure and pulse, and chosen by the site for temperature.</figcaption>
+    </figure>
+
+    <article class="post">
+      <p>Here's what that one form becomes in the VS dataset for a single subject at Week 4:</p>
+      <div class="table-scroll">
+        <table class="platforms data">
+          <thead><tr><th>USUBJID</th><th>VISIT</th><th>VSTESTCD</th><th>VSPOS</th><th>VSORRES</th><th>VSORRESU</th><th>VSDTC</th></tr></thead>
+          <tbody>
+            <tr><td>STUDY1-101-004</td><td>WEEK 4</td><td>SYSBP</td><td>SITTING</td><td>128</td><td>mmHg</td><td>2026-03-02</td></tr>
+            <tr><td>STUDY1-101-004</td><td>WEEK 4</td><td>DIABP</td><td>SITTING</td><td>82</td><td>mmHg</td><td>2026-03-02</td></tr>
+            <tr><td>STUDY1-101-004</td><td>WEEK 4</td><td>PULSE</td><td>SITTING</td><td>71</td><td>beats/min</td><td>2026-03-02</td></tr>
+            <tr><td>STUDY1-101-004</td><td>WEEK 4</td><td>TEMP</td><td>SITTING</td><td>36.8</td><td>C</td><td>2026-03-02</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Four questions became four rows. Notice that the date and position, asked once on the form, repeat on every row: the annotation on "Position" means "this answer fills <code>VSPOS</code> on every row this page creates".</p>
+      <p>And the first question, "Were vital signs collected?", is marked <code>[NOT SUBMITTED]</code>. It's an operational question that controls the EDC screen, and once the measurements exist it adds nothing. Some studies submit it instead as <code>VSSTAT = "NOT DONE"</code> on a summary row when the answer is No. Either way, the annotation must match what is actually in the dataset.</p>
+
+      <h3 id="ex-adverse-events">Example 3: A real Adverse Events page</h3>
+      <p>Illustrations are tidy. Real CRFs aren't. Below is the Adverse Events form from an independent, openly licensed test trial, on the left as printed and on the right as annotated by <a href="../acrf.html">aCRF Gen</a>, our drafting agent, without manual edits. This draft uses the <code>DATASET.VARIABLE</code> style.</p>
+    </article>
+
+    <figure class="post-figure wide wrap" style="max-width: 1100px">
+      <div class="compare">
+        <figure><a href="../assets/proof/ae-blank.png" target="_blank" rel="noopener"><img src="../assets/proof/ae-blank.png" alt="Blank Adverse Events form from the test trial, with numbered questions in a table: any adverse events, group ID, term, identifier, start date, ongoing, end date, toxicity grade, serious, and seriousness criteria." width="1075" height="1012" loading="lazy" /></a><figcaption>Blank CRF</figcaption></figure>
+        <figure><a href="../assets/proof/ae-vajrra.png" target="_blank" rel="noopener"><img src="../assets/proof/ae-vajrra.png" alt="The same Adverse Events form annotated: an AE (Adverse Events) header, NOT SUBMITTED on the first question, then AE.AEGRPID, AE.AETERM, AE.AESPID, AE.AESTDTC, AE.AEENRF, AE.AEENDTC, AE.AETOXGR, AE.AESER and the seriousness flags AESCONG, AESDISAB, AESDTH and AESHOSP." width="1075" height="1012" loading="lazy" /></a><figcaption>Annotated (aCRF Gen draft)</figcaption></figure>
+      </div>
+      <figcaption>Figure 3. Click either page to enlarge. Test Trial example © 2020 Jørgen Mangor Iversen, <a href="../assets/proof/LICENSE-test-trial.txt">MIT License</a>. See the full study, scored against its author's own annotations, on our <a href="../proof.html">proof page</a>.</figcaption>
+    </figure>
+
+    <article class="post">
+      <p>Reading the right-hand page top to bottom:</p>
+      <ul>
+        <li><strong>"Were any adverse events experienced?"</strong> is <code>[NOT SUBMITTED]</code>. In SDTM, an AE record exists only if an event happened, so the yes/no gate doesn't need a home of its own.</li>
+        <li><strong>Adverse Events is an Events dataset</strong>, which is horizontal: one row per event, one column per question. So unlike vital signs, there are no "when" conditions; each question has its own variable (<code>AETERM</code>, <code>AESTDTC</code>, <code>AESER</code>).</li>
+        <li><strong>The toxicity grade</strong> goes to <code>AETOXGR</code>. The site ticks "Moderate (2)"; the dataset stores the code, "2".</li>
+        <li><strong>Each seriousness checkbox</strong> (congenital anomaly, disability, death, hospitalisation) has its own Y/N flag: <code>AESCONG</code>, <code>AESDISAB</code>, <code>AESDTH</code>, <code>AESHOSP</code>.</li>
+        <li><strong>"Is the adverse event still ongoing?"</strong> is a judgement call. This draft chose <code>AEENRF</code> (end relative to the reference period); the trial's author annotated <code>AEENTPT</code>, a reference to a named time point instead. Both are defensible, and that's exactly the kind of decision a reviewer should make, not a tool. Good drafting flags it.</li>
+      </ul>
+
+      <h2 id="patterns">Annotation patterns <em>cheat sheet</em></h2>
+      <p>Most of the reasoning above generalises. The SDTM <em>class</em> of the target dataset largely decides the annotation shape:</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>What the question asks</th><th>Typical target</th><th>Annotation shape</th></tr></thead>
+          <tbody>
+            <tr><td>A fact about the subject (sex, date of birth)</td><td>DM</td><td><code>SEX</code>, <code>BRTHDTC</code></td></tr>
+            <tr><td>Something that happened (adverse event, medical history)</td><td>Events: AE, MH, DS</td><td>One variable per question: <code>AETERM</code>, <code>AESTDTC</code></td></tr>
+            <tr><td>Something given or taken (medication, study drug)</td><td>Interventions: CM, EX</td><td>One variable per question: <code>CMTRT</code>, <code>CMDOSE</code></td></tr>
+            <tr><td>A measurement or assessment (vitals, labs, ECG, questionnaires)</td><td>Findings: VS, LB, EG, QS</td><td><code>--ORRES</code> (and <code>--ORRESU</code>) <code>when --TESTCD = …</code></td></tr>
+            <tr><td>A pre-printed "Was X taken?" question</td><td>CM, MH, AE</td><td><code>CMOCCUR when CMTRT = "…"</code> (with <code>CMPRESP = "Y"</code>)</td></tr>
+            <tr><td>"Not done" or "reason not done"</td><td>Findings</td><td><code>--STAT</code>, <code>--REASND</code></td></tr>
+            <tr><td>Extra detail with no standard variable</td><td>SUPP-- dataset</td><td><code>QNAM in SUPP--</code>, e.g. <code>RACEOTH in SUPPDM</code></td></tr>
+            <tr><td>Visit name or date in the page header</td><td>Any dataset</td><td><code>VISIT</code>, <code>--DTC</code></td></tr>
+            <tr><td>An EDC gate or operational field</td><td>Nowhere</td><td><code>[NOT SUBMITTED]</code></td></tr>
+            <tr><td>A link between records (AE treated with a medication)</td><td>RELREC</td><td>A note that the records are linked in <code>RELREC</code>, naming the linking variable (e.g. <code>CMSPID</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="how">How an aCRF <em>is prepared</em></h2>
+      <p>Whether it's done by hand in a PDF editor, with a SAS or Python macro, or drafted by a tool, the work follows the same steps.</p>
+      <ol class="steps-list">
+        <li><strong>Collect the inputs.</strong> The final blank CRF PDF (every form, including log forms and unscheduled visits), the EDC study design export (CDISC ODM-XML, or a Medidata Rave ALS), the SDTM mapping specification, and the SDTMIG and controlled terminology versions the study uses.</li>
+        <li><strong>Assign datasets to forms.</strong> Decide which SDTM dataset(s) each form feeds. Most forms feed one; some (demographics, end of study, death details) feed several.</li>
+        <li><strong>Map every field.</strong> Work question by question: the variable, any "when" condition, supplemental qualifiers, or <code>[NOT SUBMITTED]</code>. Nothing on the page should be left without a decision.</li>
+        <li><strong>Place the annotations.</strong> Dataset headers at the top of each page, variable boxes beside their questions, one colour per dataset, without covering the form.</li>
+        <li><strong>Handle repeats.</strong> The same form often appears at many visits. Teams usually annotate each unique form once and make sure bookmarks reach every visit; whichever approach you take, apply it consistently.</li>
+        <li><strong>Bookmark and build the PDF.</strong> Bookmarks by form and by visit, embedded fonts, searchable text, no security settings, and the file named <code>acrf.pdf</code>.</li>
+        <li><strong>Cross-check against the data and define.xml.</strong> Every annotated variable should exist in the datasets, every collected variable in define.xml should point to a real aCRF page, and the page numbers should match.</li>
+        <li><strong>Independent QC and sign-off.</strong> A second programmer or standards lead reviews the mapping decisions, especially the judgement calls, before it goes into the submission.</li>
+        <li><strong>Keep it current.</strong> Every CRF amendment means re-checking the affected pages. An aCRF built in month one and forgotten is a common source of late-stage rework.</li>
+      </ol>
+      <p>Done by hand, a CRF of a hundred-odd pages can take an experienced SDTM programmer several days to annotate, and longer to QC. Most of that time goes on the repetitive majority of fields, which leaves less attention for the handful of decisions that actually need an expert.</p>
+
+      <h2 id="mistakes">Common <em>mistakes</em></h2>
+      <ul>
+        <li><strong>Annotating variables that aren't in the datasets</strong>, often left over from an earlier mapping plan or a reused standard form.</li>
+        <li><strong>Leaving fields unannotated</strong> instead of marking them <code>[NOT SUBMITTED]</code>. A reviewer can't tell "not needed" from "forgotten".</li>
+        <li><strong>Annotating derived variables</strong> such as <code>AGE</code> (when computed), <code>--DY</code> or <code>EPOCH</code>. They're documented in define.xml, not on the form.</li>
+        <li><strong>Wrong or missing "when" conditions</strong> on Findings pages, so two questions appear to map to the same cell.</li>
+        <li><strong>Test codes that don't match controlled terminology</strong> or the values actually in the dataset (<code>SBP</code> on the page, <code>SYSBP</code> in the data).</li>
+        <li><strong>define.xml page references that point to the wrong page</strong> after pages were added or reordered.</li>
+        <li><strong>Boxes covering question text</strong>, inconsistent colours, or a mix of annotation styles across pages.</li>
+        <li><strong>PDF problems</strong>: fonts not embedded, no bookmarks, scanned images instead of text, or security settings that stop reviewers searching or copying.</li>
+      </ul>
+
+      <h2 id="automation">Drafting aCRFs <em>with AI</em></h2>
+      <p>Most annotation work is pattern-matching against well-documented standards, which is the kind of work software is good at. The judgement calls are where people are needed. So the useful split is: <strong>let a tool draft, let an expert decide.</strong></p>
+      <p>That's how we built <a href="../acrf.html">aCRF Gen</a>. You upload the blank CRF with its EDC export (ODM-XML or Rave ALS), and a specialist agent drafts the annotations: dataset headers, variables, "when" conditions, supplemental qualifiers and <code>[NOT SUBMITTED]</code> marks, laid out to the conventions above. Then:</p>
+      <ul>
+        <li><strong>It flags rather than guesses.</strong> Fields it can't map with confidence are marked for your reviewer.</li>
+        <li><strong>Every annotation shows its source</strong> (a CDISC rule, the model, or a fuzzy match) in a review workbook.</li>
+        <li><strong>You edit in plain English</strong>: change, remove, add or move any annotation.</li>
+        <li><strong>The PDF is checked</strong> against the FDA's PDF specifications on every run, and an audit trail records every upload, run and edit.</li>
+      </ul>
+      <p>On an independent public test trial, it gave a proposed mapping for all 77 fields, matched the author's own SDTM dataset and variable on 35 of the 42 fields the author annotated, and produced a draft in about five minutes. The full comparison, including where it disagreed, is on the <a href="../proof.html">proof page</a>.</p>
+      <p>It's a draft for qualified review, not a replacement for one. But it means your SDTM programmer starts from a filled-in page and spends their time on the decisions that matter.</p>
+
+      <h2 id="faq">Frequently asked <em>questions</em></h2>
+      <div class="faq">
+        <details>
+          <summary>Is an annotated CRF required for FDA submissions?</summary>
+          <p>For studies submitted with SDTM data, yes. The FDA's Study Data Technical Conformance Guide asks for an annotated CRF (<code>acrf.pdf</code>) alongside the SDTM datasets and define.xml. PMDA in Japan has the same expectation.</p>
+        </details>
+        <details>
+          <summary>Do ADaM datasets get annotated on the CRF?</summary>
+          <p>No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM, and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our <a href="../preflight.html">ADaM Preflight</a> tool is for.</p>
+        </details>
+        <details>
+          <summary>What's the difference between a blank CRF and an annotated CRF?</summary>
+          <p>A blank CRF shows the questions and empty answer fields. An annotated CRF is the same document with SDTM dataset and variable names added beside each question, so it doubles as a map from collected data to submitted data.</p>
+        </details>
+        <details>
+          <summary>Who prepares the aCRF, and when?</summary>
+          <p>Usually SDTM programmers or a clinical data standards team. The best time is during study build, once the CRF is final, so the annotations double as a mapping spec. It's then updated with each CRF amendment and finalised before submission.</p>
+        </details>
+        <details>
+          <summary>What does [NOT SUBMITTED] mean?</summary>
+          <p>The question was collected but its answer isn't in any submitted dataset, typically an EDC gate such as "Were any adverse events experienced?". Marking it shows the field was considered, not forgotten.</p>
+        </details>
+        <details>
+          <summary>Can AI annotate a CRF on its own?</summary>
+          <p>It can draft one quickly and accurately enough to save most of the manual work, but the result still needs review by someone who knows SDTM and the study. Judgement calls, like where an "ongoing" flag belongs, are a sponsor decision. Good tools make those calls visible instead of hiding them.</p>
+        </details>
+      </div>
+
+      <div class="post-cta">
+        <span class="eyebrow">Try it on your CRF</span>
+        <h2 class="h2">Your first aCRF draft <em>is on us.</em></h2>
+        <p>Sign up and request a free trial. Upload a blank CRF with its EDC export, and get a draft aCRF, review workbook, FDA PDF check and audit trail in minutes. Study metadata only, no patient data.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://accounts.vajrra.ai/signin?mode=signup&amp;next=%2Facrf">Request a free trial <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="../acrf.html">About aCRF Gen</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+          <p>Specialist AI agents for customer support, healthcare and life sciences.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
+        </div>
+        <div>
+          <h4>Industries</h4>
+          <ul><li><a href="../index.html#life-sciences">Life sciences</a></li><li><a href="../index.html#healthcare">Healthcare</a></li><li><a href="../index.html#customer-support">Customer support</a></li><li><a href="../index.html#website-audit">Any business</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="../index.html#story">Our story</a></li><li><a href="../index.html#principles">Principles</a></li><li><a href="../trust.html">Trust and security</a></li><li><a href="../blog/">Blog</a></li><li><a href="../client-ss-women-child-hospital.html">Clients</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></li></ul>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">Vajrra</div>
+      <div class="footer-base">
+        <span>© <span data-year>2026</span> Vajrra. All rights reserved.</span>
+        <span>vajrra.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=8" defer></script>
+</body>
+</html>
