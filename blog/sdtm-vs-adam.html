@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDTM vs ADaM: the difference, with a worked example · Vajrra</title>
+  <meta name="description" content="SDTM vs ADaM explained: what each CDISC standard is for, how ADaM is derived from SDTM, and one subject's data followed from SDTM VS into ADVS, ADSL and ADAE." />
+  <meta name="theme-color" content="#0e0e11" />
+  <link rel="canonical" href="https://vajrra.ai/blog/sdtm-vs-adam.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vajrra" />
+  <meta property="og:title" content="SDTM vs ADaM: what happened, and what it means" />
+  <meta property="og:description" content="SDTM vs ADaM explained: what each CDISC standard is for, how ADaM is derived from SDTM, and one subject's data followed from SDTM VS into ADVS, ADSL and ADAE." />
+  <meta property="og:url" content="https://vajrra.ai/blog/sdtm-vs-adam.html" />
+  <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=12" />
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SDTM vs ADaM: what happened, and what it means", "description": "SDTM vs ADaM explained: what each CDISC standard is for, how ADaM is derived from SDTM, and one subject's data followed from SDTM VS into ADVS, ADSL and ADAE.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "mainEntityOfPage": "https://vajrra.ai/blog/sdtm-vs-adam.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main difference between SDTM and ADaM?", "acceptedAnswer": {"@type": "Answer", "text": "SDTM is a standardised record of the data collected in a clinical trial, organised by topic. ADaM is built from SDTM and prepares that data for statistical analysis: it adds baselines, changes from baseline, analysis visits, population flags and imputations defined in the statistical analysis plan, while keeping every value traceable to SDTM."}}, {"@type": "Question", "name": "Is ADaM derived from SDTM?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For submissions, ADaM datasets are built from SDTM datasets (and from other ADaM datasets, such as ADSL), never directly from raw EDC data, so that every analysis value can be traced back to the submitted SDTM."}}, {"@type": "Question", "name": "Does the FDA require both SDTM and ADaM?", "acceptedAnswer": {"@type": "Answer", "text": "For NDA, BLA and ANDA submissions of studies that started after 17 December 2016, yes: the FDA requires CDISC standards, including SDTM and ADaM, in the versions listed in its Data Standards Catalog. PMDA in Japan has similar requirements."}}, {"@type": "Question", "name": "What is ADSL?", "acceptedAnswer": {"@type": "Answer", "text": "The Subject-Level Analysis Dataset: one row per subject, with demographics, treatment assignment, key dates such as first and last dose, and population flags. Every ADaM submission includes it, and other ADaM datasets take subject-level variables from it."}}, {"@type": "Question", "name": "What does \"one PROC away\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "That a result in the study report can be produced from the ADaM dataset with a single statistical procedure, such as one SAS PROC or one R function call, without further merging, deriving or reshaping. All the preparation has already been done in the dataset."}}, {"@type": "Question", "name": "How do CDASH and SEND relate to SDTM and ADaM?", "acceptedAnswer": {"@type": "Answer", "text": "CDASH is CDISC's standard for designing data collection (the CRF), built to map cleanly to SDTM. SEND is the version of SDTM for nonclinical (animal) studies. SDTM and ADaM cover clinical tabulation and analysis."}}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html" aria-label="Vajrra home"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../trust.html">Trust</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-controls="products-menu">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="products-menu">
+            <div class="nav-menu-inner">
+              <div class="menu-group">
+                <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="../acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
+                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Any business</span>
+                <a class="menu-link" href="../audit.html"><strong>Website Audit <em class="badge">New</em></strong><small>A scored SEO, speed and security report for any site.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Customer support</span>
+                <a class="menu-link soon" href="../index.html#customer-support"><strong>Support agents <em class="badge soon">Releasing soon</em></strong><small>Resolve tickets from your own docs, with approvals.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Healthcare</span>
+                <a class="menu-link soon" href="../index.html#healthcare"><strong>Care admin agents <em class="badge soon">Releasing soon</em></strong><small>Referrals, summaries and prior-auth packets, drafted.</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#story">Our story</a>
+        <a href="../client-ss-women-child-hospital.html">Clients</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
+        <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+        <a class="btn btn-primary" href="../acrf.html#demo">Request a demo</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="mobile-label">Products</span>
+      <a href="../acrf.html">aCRF Gen <em class="badge">Early access</em></a>
+      <a href="../preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="../audit.html">Website Audit <em class="badge">New</em></a>
+      <a href="../index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
+      <a href="../index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
+      <span class="mobile-label">Account</span>
+      <a href="https://accounts.vajrra.ai/signin">Sign in</a>
+      <a href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+      <span class="mobile-label">Company</span>
+      <a href="../trust.html">Trust</a>
+      <a href="../index.html#story">Our story</a>
+      <a href="../client-ss-women-child-hospital.html">Clients</a>
+      <a href="../blog/">Blog</a>
+      <a href="../acrf.html#demo">Request a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero post-hero">
+      <div class="wrap">
+        <span class="eyebrow">Guide · CDISC standards</span>
+        <h1 class="display">SDTM vs ADaM: <em>what happened, and what it means.</em></h1>
+        <p class="lede">Every regulatory submission carries clinical data twice: once as collected (SDTM) and once ready for analysis (ADaM). This guide explains the difference, why both exist, and how one becomes the other, following one subject's real-looking data from the CRF to the analysis.</p>
+        <div class="post-meta"><span>By the Vajrra team</span><span>24 November 2026</span><span>14 min read</span></div>
+      </div>
+    </section>
+
+    <article class="post">
+      <nav class="toc" aria-label="In this guide">
+        <b>In this guide</b>
+        <ol>
+          <li><a href="#short">The short answer</a></li>
+          <li><a href="#pipeline">Where each one sits</a></li>
+          <li><a href="#sdtm">SDTM: the record of what happened</a></li>
+          <li><a href="#adam">ADaM: the data the analysis needs</a></li>
+          <li><a href="#example">One subject, both shapes</a></li>
+          <li><a href="#side-by-side">Side by side</a></li>
+          <li><a href="#why-both">Why not just one?</a></li>
+          <li><a href="#traceability">Traceability</a></li>
+          <li><a href="#workflow">Who builds what, and when</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#checking">Checking ADaM early</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <p>A statistician reads a table in a clinical study report: mean change from baseline in systolic blood pressure at Week 12, −11.3 mmHg in the treatment arm. A reviewer at the FDA wants to reproduce that number, and then check where each value in it came from.</p>
+      <p>To do both, the submission carries the data in two forms, built to two CDISC standards. <strong>SDTM</strong> holds what was collected. <strong>ADaM</strong> holds what the analysis used. Knowing why they're different, and how they connect, is most of what it takes to understand clinical data standards.</p>
+
+      <h2 id="short">The short <em>answer</em></h2>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th></th><th>SDTM</th><th>ADaM</th></tr></thead>
+          <tbody>
+            <tr><td>Stands for</td><td>Study Data Tabulation Model</td><td>Analysis Data Model</td></tr>
+            <tr><td>Answers</td><td>What happened to each subject?</td><td>What does it mean for the study's questions?</td></tr>
+            <tr><td>Built from</td><td>The CRF and other collected data (labs, ECGs, diaries)</td><td>SDTM, following the statistical analysis plan (SAP)</td></tr>
+            <tr><td>Shaped by</td><td>The SDTM Implementation Guide (SDTMIG)</td><td>The ADaM Implementation Guide (ADaMIG) and the SAP</td></tr>
+            <tr><td>Main users</td><td>Reviewers looking up, listing and cross-checking data</td><td>Statisticians and reviewers re-running analyses</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>SDTM is a faithful, standardised <em>record</em>. ADaM is that record <em>prepared for analysis</em>: baselines picked, changes calculated, visits windowed, populations flagged, gaps filled as the SAP specifies. Both are required, and ADaM must always trace back to SDTM.</p>
+
+      <h2 id="pipeline">Where each one <em>sits</em></h2>
+      <p>Clinical data moves through four stages. SDTM and ADaM are the two in the middle.</p>
+    </article>
+
+    <figure class="post-figure wide wrap" style="max-width: 1100px">
+      <div class="flow" role="img" aria-label="Data flow: CRF and EDC collect the data, SDTM tabulates it, ADaM prepares it for analysis, and tables, listings and figures report the results.">
+        <div class="flow-step"><small>Collect</small><b>CRF / EDC</b><p>Sites answer the questions on each form. Often designed with CDASH, CDISC's standard for collection.</p></div>
+        <div class="flow-step key"><small>Tabulate</small><b>SDTM</b><p>Collected data, standardised into datasets by topic: <code>DM</code>, <code>AE</code>, <code>VS</code>, <code>LB</code>…</p></div>
+        <div class="flow-step key"><small>Analyse</small><b>ADaM</b><p>Analysis-ready datasets built from SDTM: <code>ADSL</code>, <code>ADAE</code>, <code>ADVS</code>…</p></div>
+        <div class="flow-step"><small>Report</small><b>TLFs</b><p>Tables, listings and figures for the clinical study report.</p></div>
+      </div>
+      <figcaption>Figure 1. The path from a form on a site's screen to a number in the study report.</figcaption>
+    </figure>
+
+    <article class="post">
+      <p>Each stage has a document that explains its link to the stage before: the <a href="annotated-crf.html">annotated CRF</a> maps the CRF to SDTM, each standard's <code>define.xml</code> describes every dataset and variable and how it was derived, and the reviewer's guides (the cSDRG for SDTM, the ADRG for ADaM) explain anything a reviewer would otherwise have to ask about.</p>
+
+      <h2 id="sdtm">SDTM: the record of <em>what happened</em></h2>
+      <p>SDTM organises collected data into <strong>domains</strong>, one dataset per topic, each with a two-letter name. Most domains fall into one of three classes:</p>
+      <ul>
+        <li><strong>Interventions</strong>: what the subject received. Study drug exposure (<code>EX</code>), concomitant medications (<code>CM</code>).</li>
+        <li><strong>Events</strong>: what happened to the subject. Adverse events (<code>AE</code>), medical history (<code>MH</code>), disposition (<code>DS</code>).</li>
+        <li><strong>Findings</strong>: what was measured or assessed. Vital signs (<code>VS</code>), labs (<code>LB</code>), ECGs (<code>EG</code>), questionnaires (<code>QS</code>).</li>
+      </ul>
+      <p>Alongside them sit special-purpose domains such as Demographics (<code>DM</code>, one row per subject), plus trial design datasets that describe the study itself (arms, visits, inclusion criteria).</p>
+      <p>SDTM's rules are about <strong>fidelity and consistency</strong>. Values are stored as collected, plus a standardised copy (<code>--STRESC</code>, <code>--STRESN</code>) in consistent units. Dates become ISO 8601. Variable names, labels and controlled terms are fixed by the standard, so an AE dataset from one sponsor looks like an AE dataset from any other. And SDTM deliberately avoids <strong>analysis decisions</strong>: it doesn't impute missing dates, pick an analysis baseline, or decide which of two readings at a visit "counts".</p>
+      <div class="callout">
+        <p><strong>A few derivations do live in SDTM.</strong> Study day (<code>--DY</code>), standardised results and units, and reference dates in DM are calculated, not collected. The difference is that they're the same for every analysis. Anything that depends on the SAP belongs in ADaM.</p>
+      </div>
+
+      <h2 id="adam">ADaM: the data <em>the analysis needs</em></h2>
+      <p>ADaM's guiding idea is that datasets should be <strong>analysis-ready</strong>: a reviewer should be able to produce each result with one statistical procedure, without further data manipulation. CDISC calls this being "one PROC away". To get there, ADaM datasets carry every value the analysis needs, already derived, along with the flags that say which records to use.</p>
+      <p>ADaM defines a small number of structures, not a dataset per topic:</p>
+      <ul>
+        <li><strong>ADSL</strong> (Subject-Level Analysis Dataset): one row per subject, holding everything known about that subject as a whole: demographics, planned and actual treatment, treatment start and end dates, and population flags (safety, intent-to-treat, per-protocol). Every submission with ADaM has one.</li>
+        <li><strong>BDS</strong> (Basic Data Structure): one row per subject, per parameter, per analysis time point. The workhorse for measurements: vital signs, labs, efficacy scores, time-to-event. Built around <code>PARAM</code>/<code>PARAMCD</code> and <code>AVAL</code>.</li>
+        <li><strong>OCCDS</strong> (Occurrence Data Structure): for counting things that happen, like adverse events and medications. <code>ADAE</code> is the classic example.</li>
+        <li><strong>Other</strong>: for analyses that fit none of the above.</li>
+      </ul>
+      <p>Unlike SDTM, ADaM lets sponsors add the variables their analysis needs, within naming rules. And it can add <strong>rows</strong> SDTM never had: an average of triplicate readings, a last-observation-carried-forward value, a derived total score. Each derived row is labelled with <code>DTYPE</code> so it can't be mistaken for collected data.</p>
+
+      <h2 id="example">One subject, <em>both shapes</em></h2>
+      <p>Here's one subject's systolic blood pressure, the same subject whose Week 4 reading of 128 mmHg we followed from the CRF in <a href="annotated-crf.html">our annotated CRF guide</a>. The subject was dosed from 2 February 2026, had readings at screening, Day 1, Week 4 and Week 8, plus an unscheduled reading, and then left the study after an adverse event.</p>
+
+      <h3>In SDTM: five rows, as collected</h3>
+      <div class="table-scroll">
+        <table class="platforms data">
+          <thead><tr><th>VSSEQ</th><th>VSTESTCD</th><th>VISIT</th><th>VISITNUM</th><th>VSDTC</th><th>VSDY</th><th>VSSTRESN</th><th>VSSTRESU</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>SYSBP</td><td>SCREENING</td><td>1</td><td>2026-01-26</td><td>-7</td><td>144</td><td>mmHg</td></tr>
+            <tr><td>5</td><td>SYSBP</td><td>DAY 1</td><td>2</td><td>2026-02-02</td><td>1</td><td>142</td><td>mmHg</td></tr>
+            <tr><td>9</td><td>SYSBP</td><td>WEEK 4</td><td>3</td><td>2026-03-02</td><td>29</td><td>128</td><td>mmHg</td></tr>
+            <tr><td>13</td><td>SYSBP</td><td>UNSCHEDULED 3.1</td><td>3.1</td><td>2026-03-13</td><td>40</td><td>136</td><td>mmHg</td></tr>
+            <tr><td>15</td><td>SYSBP</td><td>WEEK 8</td><td>4</td><td>2026-03-30</td><td>57</td><td>131</td><td>mmHg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Systolic rows only; the gaps in VSSEQ are the subject's other vital signs at each visit. Note there's no Day 0: study day jumps from −1 to 1.</p>
+      <p>This is the truth as collected, and nothing more. It doesn't say which reading is the baseline, what the change was, or which of the two readings near Week 4 should be analysed. Those answers are in the SAP, and they go into ADaM.</p>
+
+      <h3>In ADaM (ADVS): six rows, analysis-ready</h3>
+      <p>Suppose the SAP says: <em>baseline is the last value on or before the first dose; visits are windowed by study day, and if two values fall in one window the one closest to the target day is analysed; missing post-baseline visits are imputed by last observation carried forward (LOCF).</em> Then ADVS looks like this:</p>
+      <div class="table-scroll">
+        <table class="platforms data">
+          <thead><tr><th>PARAMCD</th><th>AVISIT</th><th>ADY</th><th>AVAL</th><th class="d">BASE</th><th class="d">CHG</th><th class="d">ABLFL</th><th class="d">ANL01FL</th><th class="d">DTYPE</th><th>VSSEQ</th></tr></thead>
+          <tbody>
+            <tr><td>SYSBP</td><td>Screening</td><td>-7</td><td>144</td><td class="d">142</td><td></td><td></td><td></td><td></td><td>1</td></tr>
+            <tr><td>SYSBP</td><td class="d">Baseline</td><td>1</td><td>142</td><td class="d">142</td><td></td><td class="d">Y</td><td class="d">Y</td><td></td><td>5</td></tr>
+            <tr><td>SYSBP</td><td>Week 4</td><td>29</td><td>128</td><td class="d">142</td><td class="d">-14</td><td></td><td class="d">Y</td><td></td><td>9</td></tr>
+            <tr class="muted"><td>SYSBP</td><td class="d">Week 4</td><td>40</td><td>136</td><td class="d">142</td><td class="d">-6</td><td></td><td></td><td></td><td>13</td></tr>
+            <tr><td>SYSBP</td><td>Week 8</td><td>57</td><td>131</td><td class="d">142</td><td class="d">-11</td><td></td><td class="d">Y</td><td></td><td>15</td></tr>
+            <tr class="derived"><td>SYSBP</td><td class="d">Week 12</td><td>57</td><td class="d">131</td><td class="d">142</td><td class="d">-11</td><td></td><td class="d">Y</td><td class="d">LOCF</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Every row also carries <code>USUBJID</code>, <code>PARAM</code> ("Systolic Blood Pressure (mmHg)") and treatment variables from ADSL. <span class="d">Gold</span> values are derived by the analysis rules above.</p>
+      <p>Reading it row by row:</p>
+      <ul>
+        <li><strong>Baseline is a decision, recorded.</strong> Both screening (144) and Day 1 (142) came before dosing. The SAP says "last value before dose", so the Day 1 row gets <code>ABLFL = "Y"</code> and its value is copied to <code>BASE</code> on every row. A different SAP (say, the average of pre-dose values) would give a different baseline from the same SDTM.</li>
+        <li><strong>Change from baseline is pre-computed.</strong> <code>CHG = AVAL − BASE</code>: −14 at Week 4. A reviewer doesn't have to work it out, or wonder how you did.</li>
+        <li><strong>The unscheduled reading is kept, but not analysed.</strong> Day 40 falls in the Week 4 window, so it gets <code>AVISIT = "Week 4"</code>. The scheduled reading on Day 29 is closer to the target day, so only that one gets the analysis flag <code>ANL01FL = "Y"</code>. Nothing is deleted; the data shows exactly which value was used and why.</li>
+        <li><strong>A row SDTM never had.</strong> The subject left before Week 12. Under LOCF, the Week 8 value is carried forward into a new Week 12 row, marked <code>DTYPE = "LOCF"</code>. It has no <code>VSSEQ</code>, because no SDTM record produced it.</li>
+        <li><strong>The source is never lost.</strong> <code>VSSEQ</code> points every collected row back to its SDTM record.</li>
+      </ul>
+      <p>Now the Week 12 summary in the study report is one procedure: take the rows where <code>PARAMCD = "SYSBP"</code>, <code>AVISIT = "Week 12"</code> and <code>ANL01FL = "Y"</code>, and summarise <code>CHG</code> by treatment. That's "one PROC away".</p>
+
+      <h3>ADSL: one row that every other dataset leans on</h3>
+      <p>The same subject's row in ADSL pulls from several SDTM domains, and adds the decisions every analysis shares:</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Variable</th><th>Value</th><th>Where it comes from</th></tr></thead>
+          <tbody>
+            <tr><td><code>USUBJID</code></td><td>STUDY1-101-004</td><td>DM</td></tr>
+            <tr><td><code>AGE</code> / <code>SEX</code></td><td>64 / F</td><td>DM, copied unchanged</td></tr>
+            <tr><td><code>AGEGR1</code></td><td class="d">&lt;65</td><td>Derived: age group defined in the SAP</td></tr>
+            <tr><td><code>TRT01P</code> / <code>TRT01A</code></td><td>Drug X 10 mg</td><td>Planned and actual arm (DM <code>ARM</code>, <code>ACTARM</code>)</td></tr>
+            <tr><td><code>TRTSDT</code> / <code>TRTEDT</code></td><td class="d">2026-02-02 / 2026-03-30</td><td>Derived: first and last dose dates in EX</td></tr>
+            <tr><td><code>TRTDURD</code></td><td class="d">57</td><td>Derived: <code>TRTEDT − TRTSDT + 1</code></td></tr>
+            <tr><td><code>SAFFL</code></td><td class="d">Y</td><td>Derived: received at least one dose (EX)</td></tr>
+            <tr><td><code>ITTFL</code></td><td class="d">Y</td><td>Derived: randomised (DM, DS)</td></tr>
+            <tr><td><code>EOSSTT</code> / <code>DCSREAS</code></td><td>DISCONTINUED / ADVERSE EVENT</td><td>End-of-study status and reason (DS)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>TRTSDT</code> is the first-dose date that ADVS used to choose the baseline, and ADAE uses to decide which adverse events count as treatment-emergent. Define it once in ADSL, and every dataset uses the same date.</p>
+
+      <h3>ADAE: the same events, with the analysis questions answered</h3>
+      <div class="table-scroll">
+        <table class="platforms data">
+          <thead><tr><th>AESEQ</th><th>AEDECOD</th><th class="d">ASTDT</th><th class="d">ASTDY</th><th class="d">TRTEMFL</th><th>AESER</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Headache</td><td class="d">2026-01-30</td><td class="d">-3</td><td></td><td>N</td></tr>
+            <tr><td>2</td><td>Nausea</td><td class="d">2026-02-10</td><td class="d">9</td><td class="d">Y</td><td>N</td></tr>
+            <tr><td>3</td><td>Dizziness</td><td class="d">2026-03-20</td><td class="d">47</td><td class="d">Y</td><td>N</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>SDTM AE says three events happened. ADAE answers the question the safety tables ask: <em>which ones started on or after the first dose?</em> The headache started three days before dosing, so it isn't treatment-emergent. Note that its flag is <strong>empty, not "N"</strong>: ADaM's population and record-selection flags like <code>TRTEMFL</code> take "Y" or null. It's an easy rule to break, and we found it broken in 65 records of CDISC's own published pilot study (more on that <a href="#checking">below</a>).</p>
+      <p>If the start date had been partial, say "2026-02" with no day, SDTM would keep it exactly as collected, and ADaM would impute a full date by the SAP's rule and record that it did so in <code>ASTDTF</code>.</p>
+
+      <h2 id="side-by-side">Side <em>by side</em></h2>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th></th><th>SDTM</th><th>ADaM</th></tr></thead>
+          <tbody>
+            <tr><td>Purpose</td><td>Standardised tabulation of collected data</td><td>Analysis-ready data with traceability</td></tr>
+            <tr><td>Organised by</td><td>Topic: one domain per kind of data (DM, AE, VS, LB…)</td><td>Analysis need: ADSL, BDS, OCCDS, Other</td></tr>
+            <tr><td>Rows</td><td>One per collected observation</td><td>Collected rows plus derived ones (<code>DTYPE</code>)</td></tr>
+            <tr><td>Variables</td><td>A fixed set per domain; extras go to SUPP-- datasets</td><td>Standard core plus sponsor-defined variables, within naming rules</td></tr>
+            <tr><td>Derivations</td><td>Minimal and analysis-independent: study day, standard units, ISO dates</td><td>Whatever the SAP needs: baseline, change, windows, imputation, flags</td></tr>
+            <tr><td>Missing or partial data</td><td>Left as collected</td><td>Imputed when the SAP says so, with imputation flags</td></tr>
+            <tr><td>Subject-level data</td><td>DM, plus details spread across domains</td><td>ADSL, merged onto every analysis dataset as needed</td></tr>
+            <tr><td>Built from</td><td>Raw EDC and external data</td><td>SDTM (and other ADaM datasets)</td></tr>
+            <tr><td>Built by</td><td>SDTM programmers, data standards teams</td><td>Statistical programmers, with statisticians</td></tr>
+            <tr><td>Documents</td><td>define.xml, aCRF, cSDRG</td><td>define.xml (optionally with analysis results metadata), ADRG</td></tr>
+            <tr><td>Validated against</td><td>SDTM conformance rules, FDA and PMDA validation rules</td><td>ADaM Conformance Rules, FDA and PMDA validation rules</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="why-both">Why not <em>just one?</em></h2>
+      <h3>Why not analyse SDTM directly?</h3>
+      <p>You can, and for a quick look people do. But every analysis would have to repeat the same decisions (what's baseline, which visit counts, what to do with missing values), and each programmer might make them slightly differently. ADaM makes those decisions <strong>once, visibly, in data</strong>, where they can be reviewed, validated and reused by every table that needs them. And it lets a reviewer reproduce your results without reverse-engineering your programs.</p>
+      <h3>Why not skip SDTM and build ADaM from raw data?</h3>
+      <p>Because the analysis is an interpretation, and a reviewer needs to see what it interpreted. SDTM is the neutral record that every analysis, including ones the reviewer runs on their own, starts from. It also follows the same model across sponsors and studies, which is what lets regulators pool and compare studies and build standard review tools.</p>
+      <h3>And regulators require both</h3>
+      <p>The FDA has required CDISC standards in NDA, BLA and ANDA submissions for studies that started after 17 December 2016, with accepted versions listed in its Data Standards Catalog. Japan's PMDA has required electronic study data in CDISC formats for new drug applications since April 2020, after a transition period. In both, SDTM and ADaM are submitted together.</p>
+
+      <h2 id="traceability">Traceability: <em>the thread between them</em></h2>
+      <p>The single most important property of ADaM is that every value can be traced back to SDTM. ADaM gives you two kinds of traceability:</p>
+      <ul>
+        <li><strong>Data-point traceability</strong>: a record points to the exact SDTM record it came from. In the examples above, <code>VSSEQ</code> and <code>AESEQ</code> do this. When a record is built from another dataset, <code>SRCDOM</code>, <code>SRCVAR</code> and <code>SRCSEQ</code> name the source domain, variable and sequence number.</li>
+        <li><strong>Metadata traceability</strong>: when a value is computed from several records (an average, a carried-forward value, a derived total score), define.xml describes the derivation so a reviewer can repeat it.</li>
+      </ul>
+      <p>Values copied from SDTM must also stay <em>identical</em>. If ADSL says the subject is 64 and DM says 65, a reviewer can no longer trust either. These cross-dataset checks are exactly the kind of thing worth automating.</p>
+
+      <h2 id="workflow">Who builds what, <em>and when</em></h2>
+      <ol class="steps-list">
+        <li><strong>Protocol and SAP.</strong> The protocol defines what's collected; the SAP defines how it's analysed. The SAP is the source of truth for everything in ADaM.</li>
+        <li><strong>CRF and EDC build.</strong> Forms are designed, often with CDASH so they map cleanly to SDTM.</li>
+        <li><strong>SDTM specification and aCRF.</strong> Data standards or SDTM programmers map every collected field to SDTM and annotate the CRF.</li>
+        <li><strong>SDTM datasets.</strong> Programmed from the raw data, usually double-programmed or independently reviewed, and validated against the SDTM conformance rules.</li>
+        <li><strong>ADaM specification.</strong> Statistical programmers turn the SAP into dataset and variable definitions: sources, derivations, flags and value-level rules. This is the cheapest point to catch mistakes.</li>
+        <li><strong>ADaM datasets.</strong> Programmed from SDTM, double-programmed for key variables, and validated against the ADaM Conformance Rules.</li>
+        <li><strong>TLFs.</strong> The tables, listings and figures for the clinical study report, each one procedure away from ADaM.</li>
+        <li><strong>Submission package.</strong> SDTM and ADaM datasets (as SAS XPT files), their define.xml files, the aCRF, the cSDRG and ADRG, and the programs that produced the key results.</li>
+      </ol>
+      <p>In practice steps 3 to 7 overlap and repeat. Data arrives over months, the SAP is amended, and every dry run of the tables flushes out a few more issues in the datasets.</p>
+
+      <h2 id="mistakes">Common <em>mistakes</em></h2>
+      <p>On the SDTM side:</p>
+      <ul>
+        <li><strong>Analysis decisions in SDTM</strong>: imputed dates, analysis visits, or a "baseline" that depends on the SAP.</li>
+        <li><strong>Inconsistent controlled terminology</strong>: units, test codes or yes/no values that differ from the CDISC terminology release the study uses.</li>
+      </ul>
+      <p>On the ADaM side, these are the ones reviewers catch most often:</p>
+      <ul>
+        <li><strong>Values that don't match their source</strong>: an age, an AE term or a treatment code in ADaM that differs from SDTM.</li>
+        <li><strong>Records that can't be traced</strong>: no <code>--SEQ</code> or <code>SRCSEQ</code>, or a sequence number that doesn't exist in the SDTM domain.</li>
+        <li><strong>Baseline inconsistencies</strong>: two baseline records for one subject and parameter, or <code>BASE</code> that doesn't equal the baseline record's <code>AVAL</code>.</li>
+        <li><strong>Wrong flag values</strong>: "N" in a Y/null flag, or a population flag left empty for some subjects.</li>
+        <li><strong>Subject-level variables that drift</strong>: <code>TRT01P</code> or <code>ITTFL</code> with different labels or values in different datasets, or subjects missing from ADSL.</li>
+        <li><strong>Non-standard labels and names</strong>: "Parameter Description" where the standard label is "Parameter".</li>
+        <li><strong>A spec that disagrees with the data</strong>, usually because the spec was written early and never updated, or written late to describe whatever the programs did.</li>
+      </ul>
+      <p>None of these are exotic. Nearly all of them turn up in the results below, in CDISC's own pilot data.</p>
+
+      <h2 id="checking">Checking ADaM <em>early</em></h2>
+      <p>Most teams find ADaM problems late, when they run a validator on finished datasets close to database lock. By then, a wrong derivation in the spec has already been programmed, double-programmed, and used in table dry runs. Fixing it means redoing all three.</p>
+      <p>That's why we built <a href="../preflight.html">ADaM Preflight</a> to start with the <strong>specification</strong>. Point it at your ADaM spec workbook or define.xml, choose the ADaMIG version and terminology release, and it checks the spec against the CDISC ADaM Conformance Rules before a single dataset exists. When datasets do exist, it checks those too, including whether they match the spec and their SDTM sources.</p>
+      <ul>
+        <li><strong>Every finding cites its rule</strong>: the CDISC rule number and IG section, and how PMDA rates it, including the ones that make PMDA reject a submission.</li>
+        <li><strong>Controlled terminology and define.xml</strong> are checked line by line against the CT release your study uses.</li>
+        <li><strong>It runs on your own machine.</strong> Specs and datasets are read locally and never uploaded. It also works inside Claude as an MCP server, so you can ask it to check a folder and explain the findings.</li>
+      </ul>
+      <p>We tested it on CDISC's public pilot study by planting twelve errors, one of each kind in the list above. It caught all twelve, each with the right CDISC rule, across 89,156 records in about three seconds. It also found real issues in the published pilot itself, including the 65 adverse events with <code>TRTEMFL = "N"</code>. The full results are on the <a href="../preflight-proof.html">proof page</a>.</p>
+      <p>It supports qualified review rather than replacing it. A clean report means the rules found nothing, not that the analysis is right.</p>
+
+      <h2 id="faq">Frequently asked <em>questions</em></h2>
+      <div class="faq">
+        <details>
+          <summary>What is the main difference between SDTM and ADaM?</summary>
+          <p>SDTM is a standardised record of the data collected in a clinical trial, organised by topic. ADaM is built from SDTM and prepares that data for statistical analysis: it adds baselines, changes from baseline, analysis visits, population flags and imputations defined in the statistical analysis plan, while keeping every value traceable to SDTM.</p>
+        </details>
+        <details>
+          <summary>Is ADaM derived from SDTM?</summary>
+          <p>Yes. For submissions, ADaM datasets are built from SDTM datasets (and from other ADaM datasets, such as ADSL), never directly from raw EDC data, so that every analysis value can be traced back to the submitted SDTM.</p>
+        </details>
+        <details>
+          <summary>Does the FDA require both SDTM and ADaM?</summary>
+          <p>For NDA, BLA and ANDA submissions of studies that started after 17 December 2016, yes: the FDA requires CDISC standards, including SDTM and ADaM, in the versions listed in its Data Standards Catalog. PMDA in Japan has similar requirements.</p>
+        </details>
+        <details>
+          <summary>What is ADSL?</summary>
+          <p>The Subject-Level Analysis Dataset: one row per subject, with demographics, treatment assignment, key dates such as first and last dose, and population flags. Every ADaM submission includes it, and other ADaM datasets take subject-level variables from it.</p>
+        </details>
+        <details>
+          <summary>What does "one PROC away" mean?</summary>
+          <p>That a result in the study report can be produced from the ADaM dataset with a single statistical procedure, such as one SAS PROC or one R function call, without further merging, deriving or reshaping. All the preparation has already been done in the dataset.</p>
+        </details>
+        <details>
+          <summary>How do CDASH and SEND relate to SDTM and ADaM?</summary>
+          <p>CDASH is CDISC's standard for designing data collection (the CRF), built to map cleanly to SDTM. SEND is the version of SDTM for nonclinical (animal) studies. SDTM and ADaM cover clinical tabulation and analysis.</p>
+        </details>
+      </div>
+
+      <div class="post-cta">
+        <span class="eyebrow">Early access</span>
+        <h2 class="h2">Catch ADaM errors <em>in the spec.</em></h2>
+        <p>ADaM Preflight checks your ADaM specification and datasets against the CDISC rules, on your own machine, with every finding tied to its rule. It's invite-only while we work with a first group of statistical programming teams.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../preflight.html#access">Request early access <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="../preflight-proof.html">See the proof</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+          <p>Specialist AI agents for customer support, healthcare and life sciences.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
+        </div>
+        <div>
+          <h4>Industries</h4>
+          <ul><li><a href="../index.html#life-sciences">Life sciences</a></li><li><a href="../index.html#healthcare">Healthcare</a></li><li><a href="../index.html#customer-support">Customer support</a></li><li><a href="../index.html#website-audit">Any business</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="../index.html#story">Our story</a></li><li><a href="../index.html#principles">Principles</a></li><li><a href="../trust.html">Trust and security</a></li><li><a href="../blog/">Blog</a></li><li><a href="../client-ss-women-child-hospital.html">Clients</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></li></ul>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">Vajrra</div>
+      <div class="footer-base">
+        <span>© <span data-year>2026</span> Vajrra. All rights reserved.</span>
+        <span>vajrra.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=8" defer></script>
+</body>
+</html>
