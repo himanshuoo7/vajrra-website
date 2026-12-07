@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDTM Copilot proof — compared with the CDISC pilot’s SDTM · Vajrra</title>
+  <meta name="description" content="SDTM Copilot built the public CDISC pilot study from its raw data. Every record and value compared with the pilot’s own SDTM, every difference explained, with the datasets and R programs to download." />
+  <meta name="theme-color" content="#0e0e11" />
+  <link rel="canonical" href="https://vajrra.ai/sdtm-copilot-proof.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vajrra" />
+  <meta property="og:title" content="SDTM Copilot proof — compared with the CDISC pilot’s SDTM" />
+  <meta property="og:description" content="Spec, R programs and SDTM datasets from raw EDC data, checked by CDISC CORE and reviewed by your team." />
+  <meta property="og:url" content="https://vajrra.ai/sdtm-copilot-proof.html" />
+  <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Vajrra home"><img src="assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="trust.html">Trust</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-controls="products-menu">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="products-menu">
+            <div class="nav-menu-inner">
+              <div class="menu-group">
+                <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
+                <a class="menu-link" href="acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
+                <a class="menu-link" href="preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Any business</span>
+                <a class="menu-link" href="audit.html"><strong>Website Audit <em class="badge">New</em></strong><small>A scored SEO, speed and security report for any site.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Customer support</span>
+                <a class="menu-link soon" href="index.html#customer-support"><strong>Support agents <em class="badge soon">Releasing soon</em></strong><small>Resolve tickets from your own docs, with approvals.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Healthcare</span>
+                <a class="menu-link soon" href="index.html#healthcare"><strong>Care admin agents <em class="badge soon">Releasing soon</em></strong><small>Referrals, summaries and prior-auth packets, drafted.</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="index.html#story">Our story</a>
+        <a href="client-ss-women-child-hospital.html">Clients</a>
+        <a href="blog/">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
+        <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+        <a class="btn btn-primary" href="sdtm-copilot.html#access">Book a demo</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="mobile-label">Products</span>
+      <a href="sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
+      <a href="acrf.html">aCRF Gen <em class="badge">Early access</em></a>
+      <a href="preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="audit.html">Website Audit <em class="badge">New</em></a>
+      <a href="index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
+      <a href="index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
+      <span class="mobile-label">Account</span>
+      <a href="https://accounts.vajrra.ai/signin">Sign in</a>
+      <a href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+      <span class="mobile-label">Company</span>
+      <a href="trust.html">Trust</a>
+      <a href="index.html#story">Our story</a>
+      <a href="client-ss-women-child-hospital.html">Clients</a>
+      <a href="blog/">Blog</a>
+      <a href="sdtm-copilot.html#access">Book a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">SDTM Copilot · Proof</span>
+        <h1 class="display">Built from the raw data. <em>Compared value by value.</em></h1>
+        <p class="lede">We gave SDTM Copilot the public CDISC pilot study’s raw data and protocol, let it draft the spec and build the datasets, then compared every record and every value with the pilot’s own SDTM. The datasets here are a first draft: nobody had reviewed the spec yet. This is also the study we developed on, so read it as a first proof, not an independent benchmark.</p>
+        <div class="proof-stats">
+          <div><b>7 / 7</b><span>domains built clean, each program running in under 2 seconds</span></div>
+          <div><b>99.8%</b><span>of the pilot’s DM, AE, EC and VS records matched one to one</span></div>
+          <div><b>57 of 78</b><span>variables identical in every matched record; every other difference explained below</span></div>
+          <div><b>604</b><span>CDISC CORE checks passed on the built datasets</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(30px, 5vw, 60px)">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Records</span>
+          <h2 class="h2">The same subjects, <em>the same events.</em></h2>
+          <p class="lede">Records matched on subject plus each domain’s natural key: term and start date for AE, test, date, position and timepoint for VS.</p>
+        </div>
+        <div class="table-scroll reveal">
+          <table class="platforms">
+            <thead><tr><th>Domain</th><th>Built</th><th>Pilot’s SDTM</th><th>Matched</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>DM</td><td>306</td><td>306</td><td>306</td><td></td></tr>
+              <tr><td>AE</td><td>1,191</td><td>1,191</td><td>1,176</td><td>15 events have no start date in the raw data; the pilot filled them from data we weren’t given</td></tr>
+              <tr><td>EC</td><td>591</td><td>591 (EX)</td><td>591</td><td>The pilot submits EX; the same dosing records</td></tr>
+              <tr><td>VS</td><td>29,635</td><td>29,643</td><td>29,595</td><td>The pilot also keeps 8 “not done” records without a result; 40 records repeat their key on both sides and were matched once</td></tr>
+              <tr><td>DS</td><td>850</td><td>596</td><td>596</td><td>Our spec also keeps the RANDOMIZED milestone, 254 records</td></tr>
+              <tr><td>SUPPAE</td><td>1,191</td><td>1,191</td><td>—</td><td>Different qualifier: we keep the collection date, the pilot a derived treatment-emergent flag</td></tr>
+              <tr><td>SE, SV</td><td>660, 2,820</td><td>—</td><td>—</td><td>Not in the pilot package, so nothing to compare</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Values</span>
+          <h2 class="h2">57 variables identical. <em>21 explained.</em></h2>
+          <p class="lede">Identical in every matched record: the AE term, MedDRA hierarchy, seriousness and all eight criteria, severity, outcome, dates and study days; age, sex, race, ethnicity, country, site, arm codes and the reference, exposure and death dates in DM; all twelve EC variables; the VS tests, results as collected, units and location. Case is ignored (“Placebo” and “PLACEBO” count as equal) and numbers are compared as numbers.</p>
+        </div>
+        <div class="table-scroll reveal">
+          <table class="platforms">
+            <thead><tr><th>What differs</th><th>Agree</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td colspan="3"><strong>The draft spec chose differently. One reviewer edit each.</strong></td></tr>
+              <tr><td>DM.ARM, ACTARM</td><td>45%</td><td>Arm names as collected (“Xan High”) where the pilot uses the protocol’s (“Xanomeline High Dose”)</td></tr>
+              <tr><td>DM.SUBJID</td><td>0%</td><td>701-1015 where the pilot uses 1015</td></tr>
+              <tr><td>DM.RFENDTC</td><td>84%</td><td>For 41 subjects the draft took the last disposition record (the final visit); the pilot uses the date of the disposition event itself</td></tr>
+              <tr><td>AE.AEREL</td><td>73%</td><td>NOT RELATED where the pilot uses NONE</td></tr>
+              <tr><td>DS.DSCAT</td><td>51%</td><td>Final visits as PROTOCOL MILESTONE where the pilot uses OTHER EVENT</td></tr>
+              <tr><td>VS.VSBLFL</td><td>91%</td><td>The baseline definition also flags height taken at screening</td></tr>
+              <tr><td>AESEQ, DSSEQ, VSSEQ</td><td>4–56%</td><td>Sequence numbers in a different sort order; unique within each subject either way</td></tr>
+              <tr><td>VS.VSTPTNUM</td><td>0%</td><td>Timepoints numbered 1–3 where the pilot uses 815–817</td></tr>
+              <tr><td colspan="3"><strong>We have data the pilot left empty, or it has data we weren’t given</strong></td></tr>
+              <tr><td>AE.AELLTCD, AESOCCD, AEBDSYCD</td><td>0%</td><td>The pilot leaves the MedDRA codes empty; we carry them from the raw data</td></tr>
+              <tr><td>DM.RFICDTC</td><td>0%</td><td>The pilot leaves informed consent empty; we derive it for 254 subjects</td></tr>
+              <tr><td>DM.RFPENDTC</td><td>25%</td><td>The pilot takes the last contact across data we weren’t given (labs, questionnaires) and adds times</td></tr>
+              <tr><td>AE.AESTDY</td><td>99.9%</td><td>One record</td></tr>
+              <tr><td colspan="3"><strong>Our errors</strong></td></tr>
+              <tr><td>VS.VSSTRESN, VSSTRESC</td><td>86%</td><td>The program rounded converted units to one decimal (36.06 °C became 36.1). Fixed: programs no longer round unless the spec says how, and a rebuilt VS agrees with the pilot within rounding for 99.3% of results; the rest use a different pound-to-kilogram factor</td></tr>
+              <tr><td>VS.VISITNUM, VISITDY</td><td>0–10%</td><td>The VS program numbered visits itself instead of using SV’s visit map. Now flagged in the spec and in the program rules; numbered through the map, 85% agree, the rest being unscheduled and ECG visits numbered differently, and planned days from our trial design one day off</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="download-note reveal">Most differences are choices a reviewer makes in the spec, and SDTM Copilot flags several of them for review. The point of the review step is that your conventions win.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">CDISC CORE</span>
+          <h2 class="h2">Conformance, <em>side by side.</em></h2>
+          <p class="lede">CDISC CORE on the datasets SDTM Copilot built: 604 rule-and-dataset checks passed and 11 rules reported findings. Run on the pilot’s own published SDTM, CORE reports 13 rules. Seven of our eleven also fire on the pilot’s own datasets.</p>
+        </div>
+        <div class="table-scroll reveal">
+          <table class="platforms">
+            <thead><tr><th>Finding on the built datasets only</th><th>Rule</th><th>Cause</th></tr></thead>
+            <tbody>
+              <tr><td>VISITNUM not in SV (VS, EC)</td><td>CORE-000168</td><td>Our visit-numbering error above</td></tr>
+              <tr><td>AEBDSYCD and AEBODSYS not one to one</td><td>CORE-000184</td><td>9 raw events have no body-system code; the pilot leaves the codes out altogether</td></tr>
+              <tr><td>End timepoint populated, start missing (AE)</td><td>CORE-000892</td><td>The events with no start date in the raw data</td></tr>
+              <tr><td>EC variables not in the model’s order</td><td>CORE-000852</td><td>VISIT and VISITNUM placed last. Fixed: timing variables now go where the SDTM model puts them</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">A program, as written</span>
+          <h2 class="h2">Readable R, <em>reviewed like a spec.</em></h2>
+          <p class="lede">The start of the DM program the model wrote. It never saw a record: it worked from the draft spec and the raw datasets’ column metadata.</p>
+        </div>
+        <pre class="code-block reveal" style="max-width: 880px"><code>ec_dates &lt;- ec_raw %&gt;%
+  mutate(
+    st_dt = iso_dtc(`IT.ECSTDAT`),
+    en_dt = iso_dtc(`IT.ECENDAT`)
+  ) %&gt;%
+  group_by(STUDY, PATNUM) %&gt;%
+  summarise(
+    RFXSTDTC = if (all(is.na(st_dt))) NA_character_ else min(st_dt, na.rm = TRUE),
+    RFXENDTC = if (all(is.na(en_dt))) NA_character_ else max(en_dt, na.rm = TRUE),
+    .groups = "drop"
+  )</code></pre>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Check it yourself</span>
+          <h2 class="h2">The inputs, <em>and our output.</em></h2>
+        </div>
+        <div class="downloads reveal">
+          <a class="download-card primary" href="assets/proof/sdtm-copilot/cdiscpilot01-sdtm-copilot-build.zip" download><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 15l3 3 3-3"/></svg></span><span><strong>The datasets and programs</strong><small>XPT, Dataset-JSON, the seven R programs and the build manifest (zip, 1 MB)</small></span><span class="arrow">↓</span></a>
+          <a class="download-card" href="assets/proof/sdtm-copilot/cdiscpilot01-scorecard.csv" download><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><strong>The scorecard</strong><small>All 78 variables: records compared, agreement and why (CSV)</small></span><span class="arrow">↓</span></a>
+          <a class="download-card" href="https://github.com/pharmaverse/pharmaverseraw" target="_blank" rel="noopener"><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span><strong>The raw data</strong><small>pharmaverseraw on GitHub (Apache-2.0)</small></span><span class="arrow">↗</span></a>
+          <a class="download-card" href="https://github.com/cdisc-org/sdtm-adam-pilot-project" target="_blank" rel="noopener"><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span><strong>The pilot’s own SDTM</strong><small>CDISC on GitHub</small></span><span class="arrow">↗</span></a>
+        </div>
+        <h3 class="proof-h3 reveal">How we ran it</h3>
+        <ul class="proof-list reveal">
+          <li>Inputs: the five raw datasets of the CDISC pilot (DM, AE, DS, EC, VS) from pharmaverseraw, and the pilot protocol. SDTMIG 3.4, CDISC Controlled Terminology and CDISC CORE open rules, each pinned to a release.</li>
+          <li>The model (Gemini Flash) drafted the trial design, the spec and one R program per domain. The spec was not reviewed before the build, so these are first-draft results; a reviewer would change several of the choices above in minutes.</li>
+          <li>Comparison: each built dataset against the pilot’s published SDTM, matching records on subject and natural keys, ignoring case, comparing numbers as numbers, and counting a value only where at least one side has it.</li>
+          <li>One study, cleaner than most real EDC data, and the one we developed on. We are now running pilots on sponsors’ and CROs’ completed studies.</li>
+        </ul>
+        <p class="download-note reveal">Raw data from pharmaverseraw (Apache-2.0). CDISC pilot study © CDISC. CDISC standards and rules © CDISC; they are not reproduced here.</p>
+      </div>
+    </section>
+
+    <section class="section final" id="access">
+      <div class="wrap reveal">
+        <span class="eyebrow">Your turn</span>
+        <h2 class="h2">Run it on <em>your own study.</em></h2>
+        <p class="lede">Bring one completed study under NDA: raw data and your final SDTM. We’ll build it and show you, variable by variable, where SDTM Copilot matches your team and where it doesn’t.</p>
+        <div class="cta-row" style="justify-content: center">
+          <a class="btn btn-primary" href="sdtm-copilot.html#access">Book a demo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="sdtm-copilot.html">About SDTM Copilot</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+          <p>Specialist AI agents for customer support, healthcare and life sciences.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul><li><a href="sdtm-copilot.html">SDTM Copilot</a></li><li><a href="sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="acrf.html">aCRF Gen</a></li><li><a href="preflight.html">ADaM Preflight</a></li><li><a href="preflight-proof.html">ADaM Preflight proof</a></li><li><a href="audit.html">Website Audit</a></li><li><a href="sample-report.html">Sample audit report</a></li><li><a href="proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="index.html#customer-support">Support agents · soon</a></li><li><a href="index.html#healthcare">Care admin agents · soon</a></li></ul>
+        </div>
+        <div>
+          <h4>Industries</h4>
+          <ul><li><a href="index.html#life-sciences">Life sciences</a></li><li><a href="index.html#healthcare">Healthcare</a></li><li><a href="index.html#customer-support">Customer support</a></li><li><a href="index.html#website-audit">Any business</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="index.html#story">Our story</a></li><li><a href="index.html#principles">Principles</a></li><li><a href="trust.html">Trust and security</a></li><li><a href="blog/">Blog</a></li><li><a href="client-ss-women-child-hospital.html">Clients</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></li></ul>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">Vajrra</div>
+      <div class="footer-base">
+        <span>© <span data-year>2026</span> Vajrra. All rights reserved.</span>
+        <span>vajrra.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=8" defer></script>
+</body>
+</html>

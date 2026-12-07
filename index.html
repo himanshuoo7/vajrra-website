@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vajrra.ai/#org","name":"Vajrra","url":"https://vajrra.ai/","logo":"https://vajrra.ai/assets/logo-mark.png","email":"hello@vajrra.ai","description":"Vajrra builds specialist AI agents for customer support, healthcare and life sciences."},{"@type":"WebSite","@id":"https://vajrra.ai/#site","url":"https://vajrra.ai/","name":"Vajrra","publisher":{"@id":"https://vajrra.ai/#org"}}]}
   </script>
@@ -37,6 +37,7 @@
             <div class="nav-menu-inner">
               <div class="menu-group">
                 <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
                 <a class="menu-link" href="acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
                 <a class="menu-link" href="preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
               </div>
@@ -72,6 +73,7 @@
     </div>
     <div class="mobile-menu" id="mobile-menu">
       <span class="mobile-label">Products</span>
+      <a href="sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
       <a href="acrf.html">aCRF Gen <em class="badge">Early access</em></a>
       <a href="preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
       <a href="audit.html">Website Audit <em class="badge">New</em></a>
@@ -97,10 +99,10 @@
         <div class="hero-copy">
           <span class="eyebrow">Applied AI company</span>
           <h1 class="display">Specialist AI agents, <em>swift as a thunderbolt.</em></h1>
-          <p class="lede">Vajrra builds AI that does one job deeply well. Use it today to draft SDTM-annotated CRFs in minutes, or to get a scored audit of any website. Every agent drafts; a person decides.</p>
+          <p class="lede">Vajrra builds AI that does one job deeply well. Use it today to turn raw clinical trial data into a reviewed SDTM spec and datasets, to draft SDTM-annotated CRFs in minutes, or to get a scored audit of any website. Every agent drafts; a person decides.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#contact">Talk to sales <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="acrf.html">Explore aCRF Gen</a>
+            <a class="btn btn-ghost" href="sdtm-copilot.html">Explore SDTM Copilot</a>
           </div>
           <ul class="hero-trust">
             <li>Human approval on consequential actions</li>
@@ -125,6 +127,27 @@
         </div>
 
         <div class="live-grid">
+          <article class="live-card wide reveal" id="sdtm-copilot">
+            <div class="astra-top"><span class="pill"><span class="live"></span>New · Early access</span><span class="astra-for">Life sciences</span></div>
+            <h3>SDTM Copilot</h3>
+            <p>From raw EDC data and the protocol to a reviewed SDTM spec, readable R programs and the SDTM datasets themselves, checked by code and by CDISC CORE. Your team approves every step; the AI never sees a patient record.</p>
+            <div class="mini-crf" aria-hidden="true">
+              <div class="mini-crf-title"><b>CDISC pilot · built from raw</b><span class="anno vs">7 / 7 clean</span></div>
+              <div class="mini-crf-row"><span>DM · 306 subjects</span><span class="anno vs">same as the pilot’s SDTM</span></div>
+              <div class="mini-crf-row"><span>AE · 1,191 events, MedDRA coded</span><span class="anno vs">AE · SUPPAE</span></div>
+              <div class="mini-crf-row"><span>VS · 29,635 results, units converted</span><span class="anno dm">R program, ready to review</span></div>
+            </div>
+            <ul class="facts">
+              <li>Spec, R programs, XPT and Dataset-JSON</li>
+              <li>CDISC CORE on every build</li>
+              <li>Audit trail and e-signatures</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="sdtm-copilot.html">Explore SDTM Copilot <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="text-link" href="sdtm-copilot-proof.html">See the proof →</a>
+            </div>
+          </article>
+
           <article class="live-card reveal" id="life-sciences">
             <div class="astra-top"><span class="pill"><span class="live"></span>Early access</span><span class="astra-for">Life sciences</span></div>
             <h3>aCRF Gen</h3>
@@ -305,7 +328,7 @@
         </div>
         <div>
           <h4>Products</h4>
-          <ul><li><a href="acrf.html">aCRF Gen</a></li><li><a href="preflight.html">ADaM Preflight</a></li><li><a href="preflight-proof.html">ADaM Preflight proof</a></li><li><a href="audit.html">Website Audit</a></li><li><a href="sample-report.html">Sample audit report</a></li><li><a href="proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="#customer-support">Support agents · soon</a></li><li><a href="#healthcare">Care admin agents · soon</a></li></ul>
+          <ul><li><a href="sdtm-copilot.html">SDTM Copilot</a></li><li><a href="sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="acrf.html">aCRF Gen</a></li><li><a href="preflight.html">ADaM Preflight</a></li><li><a href="preflight-proof.html">ADaM Preflight proof</a></li><li><a href="audit.html">Website Audit</a></li><li><a href="sample-report.html">Sample audit report</a></li><li><a href="proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="#customer-support">Support agents · soon</a></li><li><a href="#healthcare">Care admin agents · soon</a></li></ul>
         </div>
         <div>
           <h4>Industries</h4>

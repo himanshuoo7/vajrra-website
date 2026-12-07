@@ -384,6 +384,7 @@ section { position: relative; }
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 .live-card:hover { border-color: rgba(168, 160, 255, 0.45); transform: translateY(-2px); }
+.live-card.wide { grid-column: 1 / -1; }
 .live-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 3.8vw, 50px); line-height: 1; letter-spacing: -0.015em; margin: 20px 0 0; }
 .live-card > p { color: var(--muted); margin: 12px 0 0; }
 .facts { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; font-size: 14.5px; }
