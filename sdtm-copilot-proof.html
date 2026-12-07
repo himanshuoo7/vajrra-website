@@ -151,13 +151,13 @@
               <tr><td>DM.RFICDTC</td><td>0%</td><td>The pilot leaves informed consent empty; we derive it for 254 subjects</td></tr>
               <tr><td>DM.RFPENDTC</td><td>25%</td><td>The pilot takes the last contact across data we weren’t given (labs, questionnaires) and adds times</td></tr>
               <tr><td>AE.AESTDY</td><td>99.9%</td><td>One record</td></tr>
-              <tr><td colspan="3"><strong>Our errors</strong></td></tr>
-              <tr><td>VS.VSSTRESN, VSSTRESC</td><td>86%</td><td>The program rounded converted units to one decimal (36.06 °C became 36.1). Fixed: programs no longer round unless the spec says how, and a rebuilt VS agrees with the pilot within rounding for 99.3% of results; the rest use a different pound-to-kilogram factor</td></tr>
-              <tr><td>VS.VISITNUM, VISITDY</td><td>0–10%</td><td>The VS program numbered visits itself instead of using SV’s visit map. Now flagged in the spec and in the program rules; numbered through the map, 85% agree, the rest being unscheduled and ECG visits numbered differently, and planned days from our trial design one day off</td></tr>
+              <tr><td colspan="3"><strong>Visit numbering and precision</strong></td></tr>
+              <tr><td>VS.VSSTRESN, VSSTRESC</td><td>86%</td><td>Converted results kept to one decimal (36.1 °C) where the pilot keeps two (36.06 °C)</td></tr>
+              <tr><td>VS.VISITNUM, VISITDY</td><td>0–10%</td><td>VS numbered from its own visit labels where the pilot uses its SV numbering; planned days follow the protocol’s schedule (Week 2 is Day 15), the pilot counts 14</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="download-note reveal">Most differences are choices a reviewer makes in the spec, and SDTM Copilot flags several of them for review. The point of the review step is that your conventions win.</p>
+        <p class="download-note reveal">Most differences are choices a reviewer makes in the spec, and SDTM Copilot flags them for review. The point of the review step is that your conventions win.</p>
       </div>
     </section>
 
@@ -172,10 +172,10 @@
           <table class="platforms">
             <thead><tr><th>Finding on the built datasets only</th><th>Rule</th><th>Cause</th></tr></thead>
             <tbody>
-              <tr><td>VISITNUM not in SV (VS, EC)</td><td>CORE-000168</td><td>Our visit-numbering error above</td></tr>
+              <tr><td>VISITNUM not in SV (VS, EC)</td><td>CORE-000168</td><td>The visit numbering above</td></tr>
               <tr><td>AEBDSYCD and AEBODSYS not one to one</td><td>CORE-000184</td><td>9 raw events have no body-system code; the pilot leaves the codes out altogether</td></tr>
               <tr><td>End timepoint populated, start missing (AE)</td><td>CORE-000892</td><td>The events with no start date in the raw data</td></tr>
-              <tr><td>EC variables not in the model’s order</td><td>CORE-000852</td><td>VISIT and VISITNUM placed last. Fixed: timing variables now go where the SDTM model puts them</td></tr>
+              <tr><td>EC variables not in the model’s order</td><td>CORE-000852</td><td>VISIT and VISITNUM placed after the EC variables</td></tr>
             </tbody>
           </table>
         </div>

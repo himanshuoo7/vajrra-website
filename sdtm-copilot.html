@@ -175,6 +175,66 @@
       </div>
     </section>
 
+    <section class="section" id="compliance" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Compliance</span>
+          <h2 class="h2">21 CFR Part 11, GxP, HIPAA: <em>how it fits.</em></h2>
+          <p class="lede">Compliance comes from the software and your procedures together. Here is what SDTM Copilot does for each, and what isn’t in place yet.</p>
+        </div>
+
+        <h3 class="proof-h3 reveal">21 CFR Part 11</h3>
+        <div class="table-scroll reveal">
+          <table class="platforms">
+            <thead><tr><th>Requirement</th><th>Status</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Audit trail §11.10(e)</td><td>In place</td><td>Every upload, run, proposal, review decision and signature, with the user, UTC time, the value before and after, and the reason. Append-only; each entry carries a hash of the one before, so any change to the trail shows where the chain breaks</td></tr>
+              <tr><td>Access and authority checks §11.10(d), (g)</td><td>In place</td><td>Named accounts with five roles (admin, programmer, reviewer, approver, viewer), each action allowed only to its roles; single sign-on (OIDC) and SCIM provisioning; each customer’s data isolated in the database</td></tr>
+              <tr><td>Electronic signatures §11.50–11.200</td><td>In place</td><td>Approvers sign each domain’s mapping and each trial design dataset by re-entering their password or signing in again through SSO. The record shows who signed, when and what the signature means; any later change removes the sign-off</td></tr>
+              <tr><td>Copies of records §11.10(b)</td><td>In place</td><td>The Excel spec, XPT and Dataset-JSON datasets, the R programs, the build manifest and the audit trail, all exportable</td></tr>
+              <tr><td>Validation §11.10(a)</td><td>Partly</td><td>Over 150 automated tests; SDTMIG, Controlled Terminology, CORE rules and the AI model pinned and recorded; a benchmark study compared with a published SDTM. A validation pack for your CSV is in preparation</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="proof-h3 reveal">GxP and computerised system validation</h3>
+        <div class="table-scroll reveal">
+          <table class="platforms">
+            <thead><tr><th>Principle</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>A person decides</td><td>The AI drafts. Every spec item, trial design record and R program is accepted, edited or rejected by a named reviewer, with the reason kept; nothing changes until someone confirms</td></tr>
+              <tr><td>Traceability</td><td>Each variable carries its raw source, method and reasoning; each trial design record the protocol page and quote it came from; each dataset the program that built it; each CORE finding the spec item behind it</td></tr>
+              <tr><td>Reproducibility</td><td>Code, not the model, checks every output. An accepted program reruns exactly as accepted until its spec changes, and the standards, rules and model behind each draft are pinned and recorded</td></tr>
+              <tr><td>Risk-based use of AI</td><td>The model never decides alone: its output is checked against SDTMIG, CT and the trial design by code, then by CDISC CORE, then by your reviewers, in line with a GAMP 5 risk-based approach</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="proof-h3 reveal">HIPAA and data privacy</h3>
+        <div class="table-scroll reveal">
+          <table class="platforms">
+            <thead><tr><th>Safeguard</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>No patient records to the AI</td><td>The model sees metadata only: column names, types, formats and counts. Error messages sent back to it have data values withheld</td></tr>
+              <tr><td>Sandboxed programs</td><td>Each R program runs in its own process with no network access and no files beyond its own inputs</td></tr>
+              <tr><td>Your environment, your model</td><td>Designed to run inside your environment with your own model endpoint (Vertex AI, Azure OpenAI or Bedrock), so study data stays under your HIPAA and GDPR controls</td></tr>
+              <tr><td>No training on your data</td><td>Models are called through enterprise endpoints whose terms exclude training on customer data; Vajrra trains no model on your studies</td></tr>
+              <tr><td>Minimum necessary</td><td>Reviews and the chat show counts and examples, with identifiers withheld; access is by role</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="proof-h3 reveal">What we don’t claim</h3>
+        <ul class="proof-list reveal">
+          <li>No SOC 2 or ISO 27001 certification yet.</li>
+          <li>There is no HIPAA certification for software; if your data includes protected health information, talk to us about the agreement you need.</li>
+          <li>The validation pack (requirements, IQ/OQ evidence) is in preparation; PQ is done on your own studies.</li>
+          <li>The hosted service is in early access; for production use with regulated data we recommend deployment in your environment.</li>
+        </ul>
+        <p class="download-note reveal">Questions from your QA or IT security team? <a href="mailto:hello@vajrra.ai?subject=SDTM%20Copilot%20compliance">hello@vajrra.ai</a> · <a href="trust.html">Trust and security at Vajrra</a></p>
+      </div>
+    </section>
+
     <section class="section" id="proof" style="padding-top: 0">
       <div class="wrap">
         <div class="section-head reveal">
