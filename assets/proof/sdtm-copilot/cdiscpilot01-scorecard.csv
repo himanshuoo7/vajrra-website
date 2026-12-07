@@ -1,0 +1,79 @@
+domain,variable,records_matched,records_compared,agreement_pct,why_it_differs
+DM,ACTARM,306,306,45.1,Spec choice: as ARM
+DM,ACTARMCD,306,306,100.0,
+DM,AGE,306,306,100.0,
+DM,AGEU,306,306,100.0,
+DM,ARM,306,306,45.1,Spec choice: arm names as collected (Xan High) where the pilot uses the protocol names (Xanomeline High Dose)
+DM,ARMCD,306,306,100.0,
+DM,COUNTRY,306,306,100.0,
+DM,DMDTC,306,306,100.0,
+DM,DMDY,306,254,100.0,
+DM,DTHDTC,306,3,100.0,
+DM,DTHFL,306,3,100.0,
+DM,ETHNIC,306,306,100.0,
+DM,RACE,306,306,100.0,
+DM,RFENDTC,306,254,83.9,Spec wording: for 41 subjects the draft took the last disposition record (the final visit); the pilot uses the date of the disposition event. Fixed by editing the method
+DM,RFICDTC,306,254,0.0,The pilot leaves it empty; we derive the informed consent date from the raw data
+DM,RFPENDTC,306,306,24.5,"The pilot takes the last contact across data we weren't given (labs, questionnaires) and adds times"
+DM,RFSTDTC,306,254,100.0,
+DM,RFXENDTC,306,252,100.0,
+DM,RFXSTDTC,306,254,100.0,
+DM,SEX,306,306,100.0,
+DM,SITEID,306,306,100.0,
+DM,SUBJID,306,306,0.0,Spec choice: 701-1015 where the pilot uses 1015
+AE,AEBDSYCD,870,865,0.0,The pilot leaves MedDRA codes empty; we carry them from the raw data
+AE,AEBODSYS,870,870,100.0,
+AE,AEDECOD,870,870,100.0,
+AE,AEENDTC,870,466,100.0,
+AE,AEENDY,870,466,100.0,
+AE,AEHLGT,870,870,100.0,
+AE,AEHLT,870,870,100.0,
+AE,AELLT,870,870,100.0,
+AE,AELLTCD,870,865,0.0,As AEBDSYCD
+AE,AEOUT,870,870,100.0,
+AE,AEREL,870,867,72.7,Spec choice: NOT RELATED where the pilot uses NONE
+AE,AESCAN,870,870,100.0,
+AE,AESCONG,870,870,100.0,
+AE,AESDISAB,870,870,100.0,
+AE,AESDTH,870,870,100.0,
+AE,AESEQ,870,870,56.2,Sequence numbers in a different sort order (both unique per subject)
+AE,AESER,870,870,100.0,
+AE,AESEV,870,870,100.0,
+AE,AESHOSP,870,870,100.0,
+AE,AESLIFE,870,870,100.0,
+AE,AESOC,870,870,100.0,
+AE,AESOCCD,870,865,0.0,As AEBDSYCD
+AE,AESOD,870,870,100.0,
+AE,AESTDY,870,862,99.9,One record
+AE,AETERM,870,870,100.0,
+DS,DSCAT,596,596,51.3,Spec choice: final visits as PROTOCOL MILESTONE where the pilot uses OTHER EVENT
+DS,DSDTC,596,596,100.0,
+DS,DSSEQ,596,596,13.1,Sequence numbers shift because our DS also keeps the RANDOMIZED milestone
+DS,DSSTDY,596,544,100.0,
+DS,DSTERM,596,596,100.0,
+EC,ECDOSE,591,591,100.0,
+EC,ECDOSFRM,591,591,100.0,
+EC,ECDOSFRQ,591,591,100.0,
+EC,ECDOSU,591,591,100.0,
+EC,ECENDTC,591,585,100.0,
+EC,ECENDY,591,585,100.0,
+EC,ECROUTE,591,591,100.0,
+EC,ECSEQ,591,591,100.0,
+EC,ECSTDY,591,591,100.0,
+EC,ECTRT,591,591,100.0,
+EC,VISIT,591,591,100.0,
+EC,VISITNUM,591,591,100.0,
+VS,VISIT,29595,29595,100.0,
+VS,VISITDY,29595,29585,0.0,Follows VISITNUM; our trial design also has planned days one day off the pilot's (15 vs 14)
+VS,VISITNUM,29595,29595,10.3,"Our error: the draft numbered VS visits itself instead of using SV's visit map. Now flagged in the spec; through the map 85% agree, the rest are unscheduled and ECG visit numbering"
+VS,VSBLFL,29595,3048,91.3,Spec choice: baseline also flags height taken at screening
+VS,VSDY,29595,29595,100.0,
+VS,VSLOC,29595,2716,100.0,
+VS,VSORRES,29595,29595,100.0,
+VS,VSORRESU,29595,29595,100.0,
+VS,VSSEQ,29595,29595,4.0,Sequence numbers in a different sort order
+VS,VSSTRESC,29595,29595,85.6,"Our error, fixed: the program rounded converted units to one decimal. After the fix 99.3% agree within rounding; the rest use a different lb-to-kg factor"
+VS,VSSTRESN,29595,29595,85.6,As VSSTRESC
+VS,VSSTRESU,29595,29595,100.0,
+VS,VSTEST,29595,29595,100.0,
+VS,VSTPTNUM,29595,24575,0.0,The pilot numbers timepoints 815-817; we number them 1-3
