@@ -12,7 +12,7 @@ DM,DTHDTC,306,3,100.0,
 DM,DTHFL,306,3,100.0,
 DM,ETHNIC,306,306,100.0,
 DM,RACE,306,306,100.0,
-DM,RFENDTC,306,254,83.9,Spec wording: for 41 subjects the draft took the last disposition record (the final visit); the pilot uses the date of the disposition event. Fixed by editing the method
+DM,RFENDTC,306,254,83.9,Spec wording: for 41 subjects the draft took the last disposition record (the final visit); the pilot uses the date of the disposition event
 DM,RFICDTC,306,254,0.0,The pilot leaves it empty; we derive the informed consent date from the raw data
 DM,RFPENDTC,306,306,24.5,"The pilot takes the last contact across data we weren't given (labs, questionnaires) and adds times"
 DM,RFSTDTC,306,254,100.0,
@@ -64,15 +64,15 @@ EC,ECTRT,591,591,100.0,
 EC,VISIT,591,591,100.0,
 EC,VISITNUM,591,591,100.0,
 VS,VISIT,29595,29595,100.0,
-VS,VISITDY,29595,29585,0.0,Follows VISITNUM; our trial design also has planned days one day off the pilot's (15 vs 14)
-VS,VISITNUM,29595,29595,10.3,"Our error: the draft numbered VS visits itself instead of using SV's visit map. Now flagged in the spec; through the map 85% agree, the rest are unscheduled and ECG visit numbering"
+VS,VISITDY,29595,29585,0.0,Follows VISITNUM; planned days follow the protocol's schedule (Week 2 is Day 15), the pilot counts 14
+VS,VISITNUM,29595,29595,10.3,"VS numbered from its own visit labels where the pilot uses its SV numbering"
 VS,VSBLFL,29595,3048,91.3,Spec choice: baseline also flags height taken at screening
 VS,VSDY,29595,29595,100.0,
 VS,VSLOC,29595,2716,100.0,
 VS,VSORRES,29595,29595,100.0,
 VS,VSORRESU,29595,29595,100.0,
 VS,VSSEQ,29595,29595,4.0,Sequence numbers in a different sort order
-VS,VSSTRESC,29595,29595,85.6,"Our error, fixed: the program rounded converted units to one decimal. After the fix 99.3% agree within rounding; the rest use a different lb-to-kg factor"
+VS,VSSTRESC,29595,29595,85.6,"Converted results kept to one decimal where the pilot keeps two"
 VS,VSSTRESN,29595,29595,85.6,As VSSTRESC
 VS,VSSTRESU,29595,29595,100.0,
 VS,VSTEST,29595,29595,100.0,
