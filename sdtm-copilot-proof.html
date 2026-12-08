@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SDTM Copilot proof — compared with the CDISC pilot’s SDTM · Vajrra</title>
-  <meta name="description" content="SDTM Copilot built the public CDISC pilot study from its raw data. Every record and value compared with the pilot’s own SDTM, every difference explained, with the datasets and R programs to download." />
+  <meta name="description" content="Download free SDTM datasets and raw datasets for the CDISC pilot study (CDISCPILOT01): SAS XPT, Dataset-JSON and R programs, compared record by record with the pilot’s own SDTM." />
   <meta name="theme-color" content="#0e0e11" />
   <link rel="canonical" href="https://vajrra.ai/sdtm-copilot-proof.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -20,6 +20,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=13" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "CDISC pilot study (CDISCPILOT01) SDTM datasets built by SDTM Copilot",
+    "description": "SDTM datasets for the public CDISC pilot study, built from its raw EDC data by SDTM Copilot: DM, AE, SUPPAE, DS, EC, SE, SV and VS as SAS XPT (v5 transport) and CDISC Dataset-JSON, with the R program for each domain, a build manifest and a scorecard comparing every variable with the pilot's own SDTM.",
+    "url": "https://vajrra.ai/sdtm-copilot-proof.html#download",
+    "keywords": ["SDTM datasets", "sample SDTM data", "CDISC pilot", "CDISCPILOT01", "raw clinical trial data", "XPT", "Dataset-JSON", "SDTMIG 3.4"],
+    "isAccessibleForFree": true,
+    "isBasedOn": "https://github.com/pharmaverse/pharmaverseraw",
+    "creator": { "@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai" },
+    "distribution": [
+      { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://vajrra.ai/assets/proof/sdtm-copilot/cdiscpilot01-sdtm-copilot-build.zip" },
+      { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://vajrra.ai/assets/proof/sdtm-copilot/cdiscpilot01-scorecard.csv" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -203,17 +220,18 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0">
+    <section class="section" id="download" style="padding-top: 0">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Check it yourself</span>
           <h2 class="h2">The inputs, <em>and our output.</em></h2>
+          <p class="lede">Download the SDTM datasets and the raw datasets for the CDISC pilot study (CDISCPILOT01), free. Both are here: the raw clinical trial data, the SDTM datasets SDTM Copilot built from it (DM, AE, SUPPAE, DS, EC, SE, SV and VS, as SAS XPT and Dataset-JSON, with their R programs) and the pilot’s own reference SDTM.</p>
         </div>
         <div class="downloads reveal">
-          <a class="download-card primary" href="assets/proof/sdtm-copilot/cdiscpilot01-sdtm-copilot-build.zip" download><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 15l3 3 3-3"/></svg></span><span><strong>The datasets and programs</strong><small>XPT, Dataset-JSON, the seven R programs and the build manifest (zip, 1 MB)</small></span><span class="arrow">↓</span></a>
+          <a class="download-card primary" href="assets/proof/sdtm-copilot/cdiscpilot01-sdtm-copilot-build.zip" download><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 15l3 3 3-3"/></svg></span><span><strong>Download the SDTM datasets</strong><small>SAS XPT and Dataset-JSON for eight domains, the seven R programs and the build manifest (zip, 1 MB)</small></span><span class="arrow">↓</span></a>
           <a class="download-card" href="assets/proof/sdtm-copilot/cdiscpilot01-scorecard.csv" download><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><strong>The scorecard</strong><small>All 78 variables: records compared, agreement and why (CSV)</small></span><span class="arrow">↓</span></a>
-          <a class="download-card" href="https://github.com/pharmaverse/pharmaverseraw" target="_blank" rel="noopener"><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span><strong>The raw data</strong><small>pharmaverseraw on GitHub (Apache-2.0)</small></span><span class="arrow">↗</span></a>
-          <a class="download-card" href="https://github.com/cdisc-org/sdtm-adam-pilot-project" target="_blank" rel="noopener"><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span><strong>The pilot’s own SDTM</strong><small>CDISC on GitHub</small></span><span class="arrow">↗</span></a>
+          <a class="download-card" href="https://github.com/pharmaverse/pharmaverseraw" target="_blank" rel="noopener"><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span><strong>Download the raw datasets</strong><small>The pilot’s raw EDC data: pharmaverseraw on GitHub (Apache-2.0)</small></span><span class="arrow">↗</span></a>
+          <a class="download-card" href="https://github.com/cdisc-org/sdtm-adam-pilot-project" target="_blank" rel="noopener"><span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span><strong>The pilot’s own SDTM</strong><small>CDISC’s reference SDTM datasets on GitHub</small></span><span class="arrow">↗</span></a>
         </div>
         <h3 class="proof-h3 reveal">How we ran it</h3>
         <ul class="proof-list reveal">
