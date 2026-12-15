@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Annotated CRF (aCRF) in clinical trials: guide and examples · Vajrra</title>
-  <meta name="description" content="What an annotated CRF (aCRF) is in clinical trials, and how to annotate a CRF with SDTM variables: worked examples, CDISC conventions, dual bookmarking and a free PDF." />
+  <meta name="description" content="What an annotated CRF (aCRF) is in clinical trials, and how CRF annotation works step by step: SDTM examples, CDISC conventions, dual bookmarking and a free PDF." />
   <meta name="theme-color" content="#0e0e11" />
   <link rel="canonical" href="https://vajrra.ai/blog/annotated-crf.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Vajrra" />
   <meta property="og:title" content="What is an annotated CRF? The logic behind every box" />
-  <meta property="og:description" content="What an annotated CRF (aCRF) is in clinical trials, and how to annotate a CRF with SDTM variables: worked examples, CDISC conventions, dual bookmarking and a free PDF." />
+  <meta property="og:description" content="What an annotated CRF (aCRF) is in clinical trials, and how CRF annotation works step by step: SDTM examples, CDISC conventions, dual bookmarking and a free PDF." />
   <meta property="og:url" content="https://vajrra.ai/blog/annotated-crf.html" />
   <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,10 +21,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=14" />
   <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What is an annotated CRF? The logic behind every box", "description": "What an annotated CRF (aCRF) is in clinical trials, and how to annotate a CRF with SDTM variables: worked examples, CDISC conventions, dual bookmarking and a free PDF.", "datePublished": "2026-11-24", "dateModified": "2026-12-16", "mainEntityOfPage": "https://vajrra.ai/blog/annotated-crf.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
+    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What is an annotated CRF? The logic behind every box", "description": "What an annotated CRF (aCRF) is in clinical trials, and how CRF annotation works step by step: SDTM examples, CDISC conventions, dual bookmarking and a free PDF.", "datePublished": "2026-11-24", "dateModified": "2026-12-16", "mainEntityOfPage": "https://vajrra.ai/blog/annotated-crf.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
   </script>
   <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an annotated CRF required for FDA submissions?", "acceptedAnswer": {"@type": "Answer", "text": "For studies submitted with SDTM data, yes. The FDA's Study Data Technical Conformance Guide asks for an annotated CRF ( acrf.pdf ) alongside the SDTM datasets and define.xml. PMDA in Japan has the same expectation."}}, {"@type": "Question", "name": "Do ADaM datasets get annotated on the CRF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM (see SDTM vs ADaM ), and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our ADaM Preflight tool is for."}}, {"@type": "Question", "name": "What's the difference between a blank CRF and an annotated CRF?", "acceptedAnswer": {"@type": "Answer", "text": "A blank CRF shows the questions and empty answer fields. An annotated CRF is the same document with SDTM dataset and variable names added beside each question, so it doubles as a map from collected data to submitted data."}}, {"@type": "Question", "name": "Who prepares the aCRF, and when?", "acceptedAnswer": {"@type": "Answer", "text": "Usually SDTM programmers or a clinical data standards team. The best time is during study build, once the CRF is final, so the annotations double as a mapping spec. It's then updated with each CRF amendment and finalised before submission."}}, {"@type": "Question", "name": "What does [NOT SUBMITTED] mean?", "acceptedAnswer": {"@type": "Answer", "text": "The question was collected but its answer isn't in any submitted dataset, typically an EDC gate such as \"Were any adverse events experienced?\". Marking it shows the field was considered, not forgotten."}}, {"@type": "Question", "name": "Can AI annotate a CRF on its own?", "acceptedAnswer": {"@type": "Answer", "text": "It can draft one quickly and accurately enough to save most of the manual work, but the result still needs review by someone who knows SDTM and the study. Judgement calls, like where an \"ongoing\" flag belongs, are a sponsor decision. Good tools make those calls visible instead of hiding them."}}]}
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is CRF annotation?", "acceptedAnswer": {"@type": "Answer", "text": "CRF annotation is the process of labelling each question on a blank case report form with the SDTM dataset and variable where its answer is stored. Questions whose answers aren't submitted are marked as not submitted. The finished document is the annotated CRF, or aCRF."}}, {"@type": "Question", "name": "Is an annotated CRF required for FDA submissions?", "acceptedAnswer": {"@type": "Answer", "text": "For studies submitted with SDTM data, yes. The FDA's Study Data Technical Conformance Guide asks for an annotated CRF ( acrf.pdf ) alongside the SDTM datasets and define.xml. PMDA in Japan has the same expectation."}}, {"@type": "Question", "name": "Do ADaM datasets get annotated on the CRF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The aCRF maps collected data to SDTM. ADaM datasets are derived from SDTM (see SDTM vs ADaM ), and their traceability is documented in the ADaM define.xml and the Analysis Data Reviewer's Guide (ADRG). Checking those is what our ADaM Preflight tool is for."}}, {"@type": "Question", "name": "What's the difference between a blank CRF and an annotated CRF?", "acceptedAnswer": {"@type": "Answer", "text": "A blank CRF shows the questions and empty answer fields. An annotated CRF is the same document with SDTM dataset and variable names added beside each question, so it doubles as a map from collected data to submitted data."}}, {"@type": "Question", "name": "Who prepares the aCRF, and when?", "acceptedAnswer": {"@type": "Answer", "text": "Usually SDTM programmers or a clinical data standards team. The best time is during study build, once the CRF is final, so the annotations double as a mapping spec. It's then updated with each CRF amendment and finalised before submission."}}, {"@type": "Question", "name": "What does [NOT SUBMITTED] mean?", "acceptedAnswer": {"@type": "Answer", "text": "The question was collected but its answer isn't in any submitted dataset, typically an EDC gate such as \"Were any adverse events experienced?\". Marking it shows the field was considered, not forgotten."}}, {"@type": "Question", "name": "Can AI annotate a CRF on its own?", "acceptedAnswer": {"@type": "Answer", "text": "It can draft one quickly and accurately enough to save most of the manual work, but the result still needs review by someone who knows SDTM and the study. Judgement calls, like where an \"ongoing\" flag belongs, are a sponsor decision. Good tools make those calls visible instead of hiding them."}}]}
   </script>
 </head>
 <body>
@@ -112,7 +112,7 @@
           <li><a href="#anatomy">Anatomy of an annotation</a></li>
           <li><a href="#logic">The logic, page by page</a></li>
           <li><a href="#patterns">Annotation patterns cheat sheet</a></li>
-          <li><a href="#how">How an aCRF is prepared</a></li>
+          <li><a href="#how">CRF annotation, step by step</a></li>
           <li><a href="#bookmarks">Dual bookmarking</a></li>
           <li><a href="#mistakes">Common mistakes</a></li>
           <li><a href="#automation">Drafting aCRFs with AI</a></li>
@@ -325,8 +325,23 @@
         </table>
       </div>
 
-      <h2 id="how">How an aCRF <em>is prepared</em></h2>
-      <p>Whether it's done by hand in a PDF editor, with a SAS or Python macro, or drafted by a tool, the work follows the same steps.</p>
+      <h2 id="how">CRF annotation, <em>step by step</em></h2>
+      <p><strong>CRF annotation</strong> is the work of labelling every question on a blank CRF with the SDTM dataset and variable that will hold its answer. The result is the annotated CRF. Whether it's done by hand in a PDF editor, with a SAS or Python macro, or drafted by a tool, the work follows the same steps.</p>
+      <h3 id="annotate-one-field">How to annotate one field</h3>
+      <p>Most of the effort is the same few decisions, repeated for every question. Take "Weight ___ kg" on a vital signs form:</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Ask</th><th>For "Weight ___ kg"</th></tr></thead>
+          <tbody>
+            <tr><td>Will the answer be submitted?</td><td>Yes. If not, write <code>[NOT SUBMITTED]</code> and stop.</td></tr>
+            <tr><td>What is the question about?</td><td>A measurement, so a Findings dataset: VS.</td></tr>
+            <tr><td>Which variable holds the answer?</td><td><code>VSORRES</code> for the result, <code>VSORRESU</code> for the unit. If no standard variable fits, use a supplemental qualifier.</td></tr>
+            <tr><td>Does that variable hold other answers too?</td><td>Yes, every vital sign. So add the condition that picks out this one: <code>VSTESTCD = WEIGHT</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The finished annotations are <code>VSORRES when VSTESTCD = WEIGHT</code> beside the result and <code>VSORRESU when VSTESTCD = WEIGHT</code> beside the unit.</p>
+      <h3 id="annotate-whole-crf">How to annotate the whole CRF</h3>
       <ol class="steps-list">
         <li><strong>Collect the inputs.</strong> The final blank CRF PDF (every form, including log forms and unscheduled visits), the EDC study design export (CDISC ODM-XML, or a Medidata Rave ALS), the SDTM mapping specification, and the SDTMIG and controlled terminology versions the study uses.</li>
         <li><strong>Assign datasets to forms.</strong> Decide which SDTM dataset(s) each form feeds. Most forms feed one; some (demographics, end of study, death details) feed several.</li>
@@ -375,6 +390,10 @@
 
       <h2 id="faq">Frequently asked <em>questions</em></h2>
       <div class="faq">
+        <details>
+          <summary>What is CRF annotation?</summary>
+          <p>CRF annotation is the process of labelling each question on a blank case report form with the SDTM dataset and variable where its answer is stored. Questions whose answers aren't submitted are marked as not submitted. The finished document is the annotated CRF, or aCRF.</p>
+        </details>
         <details>
           <summary>Is an annotated CRF required for FDA submissions?</summary>
           <p>For studies submitted with SDTM data, yes. The FDA's Study Data Technical Conformance Guide asks for an annotated CRF (<code>acrf.pdf</code>) alongside the SDTM datasets and define.xml. PMDA in Japan has the same expectation.</p>
