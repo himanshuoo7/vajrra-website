@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDTM mapping: raw data to SDTM datasets, with an example · Vajrra</title>
+  <meta name="description" content="How SDTM mapping and dataset creation work: seven steps, eleven mapping patterns, and one vital signs form taken from raw data to spec, R program and VS dataset." />
+  <meta name="theme-color" content="#0e0e11" />
+  <link rel="canonical" href="https://vajrra.ai/blog/sdtm-mapping.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vajrra" />
+  <meta property="og:title" content="SDTM mapping: from raw data to SDTM datasets, with a worked example" />
+  <meta property="og:description" content="How SDTM mapping and dataset creation work: seven steps, eleven mapping patterns, and one vital signs form taken from raw data to spec, R program and VS dataset." />
+  <meta property="og:url" content="https://vajrra.ai/blog/sdtm-mapping.html" />
+  <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SDTM mapping: from raw data to SDTM datasets, with a worked example", "description": "How SDTM mapping and dataset creation work: seven steps, eleven mapping patterns, and one vital signs form taken from raw data to spec, R program and VS dataset.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "mainEntityOfPage": "https://vajrra.ai/blog/sdtm-mapping.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SDTM mapping?", "acceptedAnswer": {"@type": "Answer", "text": "Deciding how each field collected in a clinical trial becomes a variable in an SDTM dataset: which domain it belongs to, which variable holds it, and how the value must change to meet the standard."}}, {"@type": "Question", "name": "What is an SDTM mapping specification?", "acceptedAnswer": {"@type": "Answer", "text": "The document, usually a spreadsheet, that lists every variable in every SDTM dataset with its source, its rule and its terminology. Programmers build from it, reviewers check against it, and define.xml is based on it."}}, {"@type": "Question", "name": "How do you create SDTM datasets from raw data?", "acceptedAnswer": {"@type": "Answer", "text": "Profile the raw data, assign each raw dataset to its SDTM domains, write a mapping specification, program one domain at a time in SAS or R, then check the result with a conformance tool and an independent review. Build DM early, because other domains depend on its dates."}}, {"@type": "Question", "name": "Which is better for SDTM programming, SAS or R?", "acceptedAnswer": {"@type": "Answer", "text": "Both work. What matters to a regulator is the datasets and their documentation. SAS has decades of existing macros behind it, while R has open-source packages such as sdtm.oak. Most teams choose by what their programmers know and what their environment is validated for."}}, {"@type": "Question", "name": "Where do fields with no SDTM variable go?", "acceptedAnswer": {"@type": "Answer", "text": "Usually in a supplemental qualifier dataset, such as SUPPAE or SUPPDM, linked to the parent record. If the field has its own date or unit it may belong in Findings About (FA). If it was only used to run the study, it may not be submitted at all."}}, {"@type": "Question", "name": "Can AI do SDTM mapping?", "acceptedAnswer": {"@type": "Answer", "text": "It can draft most of it. The judgement calls still need someone who knows the study and the standard, so look for a tool that shows the source and reasoning for each mapping and leaves the decision to a reviewer."}}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html" aria-label="Vajrra home"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../trust.html">Trust</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-controls="products-menu">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="products-menu">
+            <div class="nav-menu-inner">
+              <div class="menu-group">
+                <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="../sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
+                <a class="menu-link" href="../acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
+                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Any business</span>
+                <a class="menu-link" href="../audit.html"><strong>Website Audit <em class="badge">New</em></strong><small>A scored SEO, speed and security report for any site.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Customer support</span>
+                <a class="menu-link soon" href="../index.html#customer-support"><strong>Support agents <em class="badge soon">Releasing soon</em></strong><small>Resolve tickets from your own docs, with approvals.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Healthcare</span>
+                <a class="menu-link soon" href="../index.html#healthcare"><strong>Care admin agents <em class="badge soon">Releasing soon</em></strong><small>Referrals, summaries and prior-auth packets, drafted.</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#story">Our story</a>
+        <a href="../client-ss-women-child-hospital.html">Clients</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
+        <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+        <a class="btn btn-primary" href="../acrf.html#demo">Request a demo</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="mobile-label">Products</span>
+      <a href="../sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
+      <a href="../acrf.html">aCRF Gen <em class="badge">Early access</em></a>
+      <a href="../preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="../audit.html">Website Audit <em class="badge">New</em></a>
+      <a href="../index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
+      <a href="../index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
+      <span class="mobile-label">Account</span>
+      <a href="https://accounts.vajrra.ai/signin">Sign in</a>
+      <a href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+      <span class="mobile-label">Company</span>
+      <a href="../trust.html">Trust</a>
+      <a href="../index.html#story">Our story</a>
+      <a href="../client-ss-women-child-hospital.html">Clients</a>
+      <a href="../blog/">Blog</a>
+      <a href="../acrf.html#demo">Request a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero post-hero">
+      <div class="wrap">
+        <span class="eyebrow">Guide · SDTM programming</span>
+        <h1 class="display">SDTM mapping: <em>from raw data to finished dataset.</em></h1>
+        <p class="lede">How collected data becomes SDTM: the process, the eleven patterns nearly every variable follows, and one vital signs form taken all the way from raw export to specification, R program and dataset.</p>
+        <div class="post-meta"><span>By the Vajrra team</span><span>16 December 2026</span><span>10 min read</span></div>
+      </div>
+    </section>
+
+    <article class="post">
+      <nav class="toc" aria-label="In this guide">
+        <b>In this guide</b>
+        <ol>
+          <li><a href="#steps">The process in seven steps</a></li>
+          <li><a href="#patterns">Eleven mapping patterns</a></li>
+          <li><a href="#example">A worked example: vital signs</a></li>
+          <li><a href="#hard">Where mappings go wrong</a></li>
+          <li><a href="#checklist">A checklist</a></li>
+          <li><a href="#tools">Doing it faster</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <p>A site types "128" into a box labelled "Systolic blood pressure". Weeks later, that number has to appear in a dataset called VS, in a column called <code>VSORRES</code>, on a row where <code>VSTESTCD</code> is <code>SYSBP</code>, with a unit, a standard date and a study day beside it. Deciding all of that is <strong>SDTM mapping</strong>. Writing and running the program that does it is <strong>SDTM dataset creation</strong>.</p>
+      <p>We'll take one vital signs form from raw export to finished dataset. If you're new to the standard, read <a href="what-is-sdtm.html">what SDTM is</a> first.</p>
+
+      <h2 id="steps">The process <em>in seven steps</em></h2>
+      <ol class="steps-list">
+        <li><strong>Gather the inputs.</strong> The protocol, the CRF, the raw datasets with their column names and codelists, any external data such as labs, and the SDTMIG and controlled terminology versions the study will use.</li>
+        <li><strong>Profile the raw data.</strong> Look at what's really there: partial dates, mixed units, unexpected codes, duplicate visits. The CRF tells you what should be in the data. The data tells you what is.</li>
+        <li><strong>Send each raw dataset to its domains.</strong> Often it's one to one. But a demographics form can feed both DM and DS, and several lab files can feed one LB. Our <a href="sdtm-domains.html">SDTM domains list</a> covers the close calls.</li>
+        <li><strong>Map every variable.</strong> For each SDTM variable, write down the source, the rule and the terminology. For each raw field, record where it went, or that it isn't submitted. This is the mapping specification.</li>
+        <li><strong>Write the programs.</strong> One per domain, in SAS or R. Build DM early, because the other domains need its reference start date to calculate study days.</li>
+        <li><strong>Check the datasets.</strong> Run a conformance checker such as CDISC CORE or Pinnacle 21, have a second person program or review each domain independently, and compare records with the raw data.</li>
+        <li><strong>Document.</strong> Define.xml, the <a href="annotated-crf.html">annotated CRF</a> and the reviewer's guide should all say what the programs actually do.</li>
+      </ol>
+      <p>Steps 3 to 6 repeat. Data keeps arriving, checks turn up surprises, and the specification changes. Keep it current, or it ends up describing a dataset nobody built.</p>
+
+      <h2 id="patterns">Eleven <em>mapping patterns</em></h2>
+      <p>Nearly every variable is one of these. Name the pattern and the rule is usually easy to write.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Pattern</th><th>Raw</th><th>SDTM</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Copy</strong>: same meaning, same value</td><td><code>AETERM</code> = FEELING SICK</td><td><code>AETERM</code> = FEELING SICK</td></tr>
+            <tr><td><strong>Rename</strong>: same value, new name</td><td><code>MEDNAME</code> = IBUPROFEN</td><td><code>CMTRT</code> = IBUPROFEN</td></tr>
+            <tr><td><strong>Constant</strong>: the same on every row</td><td>(not collected)</td><td><code>STUDYID</code> = STUDY1</td></tr>
+            <tr><td><strong>Controlled term</strong>: translate to CDISC's value</td><td><code>GENDER</code> = Female</td><td><code>SEX</code> = F</td></tr>
+            <tr><td><strong>Reformat</strong>: same fact, standard format</td><td><code>AESTDAT</code> = 10-FEB-2026</td><td><code>AESTDTC</code> = 2026-02-10</td></tr>
+            <tr><td><strong>Combine or split</strong></td><td><code>SUBJECT</code> = 101-004</td><td><code>USUBJID</code> = STUDY1-101-004</td></tr>
+            <tr><td><strong>Transpose</strong>: columns become rows</td><td><code>SYSBP</code> = 128, <code>DIABP</code> = 82</td><td>Two VS rows, by <code>VSTESTCD</code></td></tr>
+            <tr><td><strong>Convert</strong>: collected unit to standard unit</td><td><code>TEMP</code> = 98.1 °F</td><td><code>VSSTRESN</code> = 36.7, <code>VSSTRESU</code> = C</td></tr>
+            <tr><td><strong>Look up</strong>: code against a dictionary</td><td>FEELING SICK</td><td><code>AEDECOD</code> = Nausea (MedDRA)</td></tr>
+            <tr><td><strong>Derive</strong>: calculate from other data</td><td>Visit date and first dose date</td><td><code>VSDY</code> = 29</td></tr>
+            <tr><td><strong>Supplement</strong>: no standard variable exists</td><td><code>RACEOTH</code> free text</td><td>A row in <code>SUPPDM</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>There's also a twelfth outcome: <strong>not submitted</strong>. Operational fields, such as "Were vital signs collected?", may have no place in SDTM. Record that decision too, or the next person will wonder whether it was missed.</p>
+
+      <h2 id="example">A worked example: <em>vital signs</em></h2>
+      <h3>The raw data</h3>
+      <p>This is how an EDC system might export the vital signs form for one subject: one row per visit, one column per question. The first dose was on 2 February 2026.</p>
+      <div class="table-scroll">
+        <table class="platforms data">
+          <thead><tr><th>SUBJECT</th><th>VISIT</th><th>VSDAT</th><th>VSPOS</th><th>SYSBP</th><th>DIABP</th><th>PULSE</th><th>TEMP</th><th>TEMPU</th></tr></thead>
+          <tbody>
+            <tr><td>101-004</td><td>Screening</td><td>26-JAN-2026</td><td>Sitting</td><td>144</td><td>90</td><td>76</td><td>98.1</td><td>F</td></tr>
+            <tr><td>101-004</td><td>Day 1</td><td>02-FEB-2026</td><td>Sitting</td><td>142</td><td>89</td><td>74</td><td>36.7</td><td>C</td></tr>
+            <tr><td>101-004</td><td>Week 4</td><td>02-MAR-2026</td><td>Sitting</td><td>128</td><td>82</td><td>71</td><td>36.8</td><td>C</td></tr>
+            <tr><td>101-004</td><td>Unscheduled</td><td>13-MAR-2026</td><td>Sitting</td><td>136</td><td>85</td><td></td><td></td><td></td></tr>
+            <tr><td>101-004</td><td>Week 8</td><td>30-MAR-2026</td><td>Sitting</td><td>131</td><td>83</td><td>72</td><td>36.6</td><td>C</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fictional data, for the subject used throughout our guides.</p>
+      <p>Two things need care before any code is written. The screening temperature is in Fahrenheit and the rest are in Celsius. And the unscheduled visit has no pulse or temperature, so it must not produce empty rows.</p>
+
+      <h3>The mapping specification</h3>
+      <p>The specification says, for every variable in the target dataset, where the value comes from and what happens to it:</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Variable</th><th>Pattern</th><th>Source</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td><code>STUDYID</code></td><td>Constant</td><td>—</td><td>STUDY1</td></tr>
+            <tr><td><code>DOMAIN</code></td><td>Constant</td><td>—</td><td>VS</td></tr>
+            <tr><td><code>USUBJID</code></td><td>Combine</td><td>SUBJECT</td><td>STUDYID, a hyphen, then SUBJECT. Must match DM</td></tr>
+            <tr><td><code>VSSEQ</code></td><td>Derive</td><td>—</td><td>1, 2, 3… within the subject, ordered by visit then test</td></tr>
+            <tr><td><code>VSTESTCD</code>, <code>VSTEST</code></td><td>Transpose</td><td>Column name</td><td>SYSBP, DIABP, PULSE, TEMP. One row per non-missing result</td></tr>
+            <tr><td><code>VSPOS</code></td><td>Controlled term</td><td>VSPOS</td><td>Sitting becomes SITTING</td></tr>
+            <tr><td><code>VSORRES</code></td><td>Copy</td><td>SYSBP, DIABP, PULSE, TEMP</td><td>As collected</td></tr>
+            <tr><td><code>VSORRESU</code></td><td>Constant or copy</td><td>CRF; TEMPU</td><td>mmHg and beats/min are printed on the form. Temperature unit is collected</td></tr>
+            <tr><td><code>VSSTRESC</code>, <code>VSSTRESN</code>, <code>VSSTRESU</code></td><td>Convert</td><td>VSORRES, VSORRESU</td><td>F to C, one decimal place. Others unchanged</td></tr>
+            <tr><td><code>VSLOBXFL</code></td><td>Derive</td><td>VSDTC, DM.RFXSTDTC</td><td>Y on the last result before first dose. Day 1 vitals are taken before dosing in this protocol</td></tr>
+            <tr><td><code>VISITNUM</code>, <code>VISIT</code></td><td>Controlled term</td><td>VISIT</td><td>From the study's visit table. Unscheduled after Week 4 is 3.1</td></tr>
+            <tr><td><code>VSDTC</code></td><td>Reformat</td><td>VSDAT</td><td>ISO 8601</td></tr>
+            <tr><td><code>VSDY</code></td><td>Derive</td><td>VSDTC, DM.RFSTDTC</td><td>On or after the reference date: difference + 1. Before it: difference. There is no day 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The rule for <code>VSLOBXFL</code> shows why a specification needs the protocol and not just the data. The Day 1 reading and the first dose share a date, and no times were collected. Only the protocol says which came first.</p>
+
+      <h3>The program</h3>
+      <p>The same specification as an R program, using dplyr and tidyr. Each numbered comment matches one or more rows above. In SAS the steps are the same, with <code>PROC TRANSPOSE</code> for the first and a data step for most of the rest.</p>
+      <pre class="code-block"><code style="padding: 0; background: none; font-size: 13px">library(dplyr)
+library(tidyr)
+
+raw &lt;- read.csv("vs_raw.csv", colClasses = "character", na.strings = "")
+dm  &lt;- read.csv("dm.csv", colClasses = "character")   # USUBJID, RFSTDTC, RFXSTDTC
+
+tests &lt;- tribble(
+  ~VSTESTCD, ~VSTEST,                    ~unit,
+  "SYSBP",   "Systolic Blood Pressure",  "mmHg",
+  "DIABP",   "Diastolic Blood Pressure", "mmHg",
+  "PULSE",   "Pulse Rate",               "beats/min",
+  "TEMP",    "Temperature",              NA           # unit is collected
+)
+visits &lt;- tribble(
+  ~VISIT,            ~VISITNUM,
+  "SCREENING",       1,
+  "DAY 1",           2,
+  "WEEK 4",          3,
+  "UNSCHEDULED 3.1", 3.1,
+  "WEEK 8",          4
+)
+
+vs &lt;- raw %&gt;%
+  # 1. One column per test becomes one row per test
+  pivot_longer(all_of(tests$VSTESTCD), names_to = "VSTESTCD",
+               values_to = "VSORRES", values_drop_na = TRUE) %&gt;%
+  left_join(tests, by = "VSTESTCD") %&gt;%
+  mutate(
+    # 2. Constants and identifiers
+    STUDYID = "STUDY1", DOMAIN = "VS",
+    USUBJID = paste(STUDYID, SUBJECT, sep = "-"),
+    # 3. Collected values, in controlled terms
+    VSPOS    = toupper(VSPOS),
+    VSORRESU = coalesce(unit, TEMPU),
+    VISIT    = recode(toupper(VISIT), "UNSCHEDULED" = "UNSCHEDULED 3.1"),
+    # 4. Dates in ISO 8601
+    VSDTC = format(as.Date(VSDAT, "%d-%b-%Y"), "%Y-%m-%d"),
+    # 5. Standard units: Fahrenheit to Celsius
+    VSSTRESN = as.numeric(VSORRES),
+    VSSTRESN = if_else(VSORRESU == "F", round((VSSTRESN - 32) * 5 / 9, 1), VSSTRESN),
+    VSSTRESC = as.character(VSSTRESN),
+    VSSTRESU = if_else(VSORRESU == "F", "C", VSORRESU)
+  ) %&gt;%
+  left_join(visits, by = "VISIT") %&gt;%
+  left_join(dm, by = "USUBJID") %&gt;%
+  # 6. Study day: there is no day 0
+  mutate(
+    days = as.integer(as.Date(VSDTC) - as.Date(RFSTDTC)),
+    VSDY = if_else(days &gt;= 0, days + 1L, days)
+  ) %&gt;%
+  # 7. Last value before first dose (this protocol takes Day 1 vitals pre-dose)
+  group_by(USUBJID, VSTESTCD) %&gt;%
+  mutate(VSLOBXFL = if_else(
+    VSDTC == max(VSDTC[VSDTC &lt;= RFXSTDTC]), "Y", NA_character_)) %&gt;%
+  # 8. Sequence number, unique within the subject
+  group_by(USUBJID) %&gt;%
+  arrange(VISITNUM, match(VSTESTCD, tests$VSTESTCD), .by_group = TRUE) %&gt;%
+  mutate(VSSEQ = row_number()) %&gt;%
+  ungroup() %&gt;%
+  select(STUDYID, DOMAIN, USUBJID, VSSEQ, VSTESTCD, VSTEST, VSPOS,
+         VSORRES, VSORRESU, VSSTRESC, VSSTRESN, VSSTRESU, VSLOBXFL,
+         VISITNUM, VISIT, VSDTC, VSDY)</code></pre>
+
+      <h3>The result</h3>
+      <p>Five raw rows become eighteen SDTM records: four at each scheduled visit, and two at the unscheduled one. Here are seven of them:</p>
+      <div class="table-scroll">
+        <table class="platforms data">
+          <thead><tr><th>VSSEQ</th><th>VSTESTCD</th><th>VSORRES</th><th>VSORRESU</th><th>VSSTRESN</th><th>VSLOBXFL</th><th>VISIT</th><th>VSDTC</th><th>VSDY</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>SYSBP</td><td>144</td><td>mmHg</td><td>144</td><td></td><td>SCREENING</td><td>2026-01-26</td><td>-7</td></tr>
+            <tr><td>4</td><td>TEMP</td><td>98.1</td><td>F</td><td>36.7</td><td></td><td>SCREENING</td><td>2026-01-26</td><td>-7</td></tr>
+            <tr><td>5</td><td>SYSBP</td><td>142</td><td>mmHg</td><td>142</td><td>Y</td><td>DAY 1</td><td>2026-02-02</td><td>1</td></tr>
+            <tr><td>9</td><td>SYSBP</td><td>128</td><td>mmHg</td><td>128</td><td></td><td>WEEK 4</td><td>2026-03-02</td><td>29</td></tr>
+            <tr><td>12</td><td>TEMP</td><td>36.8</td><td>C</td><td>36.8</td><td></td><td>WEEK 4</td><td>2026-03-02</td><td>29</td></tr>
+            <tr><td>13</td><td>SYSBP</td><td>136</td><td>mmHg</td><td>136</td><td></td><td>UNSCHEDULED 3.1</td><td>2026-03-13</td><td>40</td></tr>
+            <tr><td>15</td><td>SYSBP</td><td>131</td><td>mmHg</td><td>131</td><td></td><td>WEEK 8</td><td>2026-03-30</td><td>57</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Output of the program above, with some columns left out. Every row also has STUDYID, DOMAIN, USUBJID, VSTEST, VSPOS, VSSTRESC, VSSTRESU and VISITNUM.</p>
+      <ul>
+        <li><strong>Nothing collected was lost.</strong> The 98.1 °F reading is still there in <code>VSORRES</code>, next to its converted value.</li>
+        <li><strong>Nothing was decided for the statistician.</strong> Both readings around Week 4 are kept. Choosing between them is ADaM's job, and <a href="sdtm-vs-adam.html#example">our SDTM vs ADaM guide</a> picks up these same five systolic records to show how.</li>
+      </ul>
+      <p>A production program does more: variable labels and lengths, the XPT export, checks that every subject exists in DM, and a defined response to values it doesn't recognise. Note what this one does with an unknown visit name: it leaves <code>VISITNUM</code> empty without a word. In real work, make it stop.</p>
+
+      <h2 id="hard">Where mappings <em>really go wrong</em></h2>
+      <p>The patterns are easy. These are the decisions that get reworked. Several come from our own experience: we had <a href="../sdtm-copilot.html">SDTM Copilot</a> draft the CDISC pilot study from raw data, then compared each value with the pilot's own SDTM and <a href="../sdtm-copilot-proof.html">published every difference</a>.</p>
+      <ul>
+        <li><strong>Which date is the end date?</strong> For 41 of 306 subjects, our draft filled <code>RFENDTC</code> from the last disposition record, the final visit. The pilot used the date of the disposition event itself. Both are dates from DS, and only one is what the study meant.</li>
+        <li><strong>Names as collected, or as planned?</strong> The raw data said "Xan High". The pilot's <code>ARM</code> used the protocol's wording, "Xanomeline High Dose".</li>
+        <li><strong>Almost the right term.</strong> Our draft had NOT RELATED in <code>AEREL</code> where the pilot had NONE. The meaning is close, but the values no longer match.</li>
+        <li><strong>Two sources for one fact.</strong> Our draft numbered VS visits from their own labels instead of the subject visits dataset, and CDISC CORE flagged that <code>VISITNUM</code> didn't match SV.</li>
+        <li><strong>Precision.</strong> Converting 97 °F gives 36.11 °C. One decimal place or two? Pick a rule, write it in the specification, and use it everywhere.</li>
+        <li><strong>Partial dates.</strong> If a site recorded only "February 2026", <code>AESTDTC</code> is <code>2026-02</code>. Don't fill in a day. That's imputation, and it belongs in ADaM.</li>
+      </ul>
+      <div class="callout">
+        <p><strong>A validator won't catch most of these.</strong> An <code>RFENDTC</code> from the wrong record is still a valid date. Conformance checks tell you the shape is right. Only a reviewer who knows the study can tell you the content is.</p>
+      </div>
+
+      <h2 id="checklist">A checklist <em>before you call it done</em></h2>
+      <ul>
+        <li>Every raw field is mapped or marked as not submitted.</li>
+        <li>Every required variable is filled on every record, and every expected variable is present.</li>
+        <li>Every <code>USUBJID</code> exists in DM.</li>
+        <li><code style="white-space: nowrap">--SEQ</code> is unique within each subject.</li>
+        <li>Record counts reconcile with the raw data, and you can explain each difference.</li>
+        <li>Values match the controlled terminology version the study declared.</li>
+        <li>Visits agree with SV, and study days have no day 0.</li>
+        <li>The specification, define.xml and annotated CRF match the final programs.</li>
+      </ul>
+
+      <h2 id="tools">Doing it <em>faster</em></h2>
+      <p><strong>Standardise the source.</strong> Forms designed with CDASH and reused across studies bring their mappings with them. It often saves more than any tool.</p>
+      <p><strong>Use open-source building blocks.</strong> The R package <a href="https://pharmaverse.github.io/sdtm.oak/" rel="noopener">sdtm.oak</a>, part of pharmaverse, has ready-made functions for patterns like the ones above. <a href="https://github.com/cdisc-org/cdisc-rules-engine" rel="noopener">CDISC CORE</a> runs CDISC's conformance rules and is also open source.</p>
+      <p><strong>Let software draft, and people decide.</strong> That's how we built <a href="../sdtm-copilot.html">SDTM Copilot</a>. It reads the raw data's structure and the protocol, drafts the mapping specification with a source and method for every variable, and writes a readable R program for each domain. Code checks the result against SDTMIG 3.4 and controlled terminology, and CDISC CORE checks the datasets. Your team accepts, edits or rejects each item, and the AI never sees a patient record.</p>
+      <p>On the pilot study, 57 of the 78 variables compared were identical in every matched record before anyone had reviewed the draft. It's also the study we developed on, so treat that as a first proof rather than an independent benchmark. You can <a href="../sdtm-copilot-proof.html#download">download the SDTM datasets and the R programs</a> and judge for yourself.</p>
+
+      <h2 id="faq">Frequently asked <em>questions</em></h2>
+      <div class="faq">
+        <details>
+          <summary>What is SDTM mapping?</summary>
+          <p>Deciding how each field collected in a clinical trial becomes a variable in an SDTM dataset: which domain it belongs to, which variable holds it, and how the value must change to meet the standard.</p>
+        </details>
+        <details>
+          <summary>What is an SDTM mapping specification?</summary>
+          <p>The document, usually a spreadsheet, that lists every variable in every SDTM dataset with its source, its rule and its terminology. Programmers build from it, reviewers check against it, and define.xml is based on it.</p>
+        </details>
+        <details>
+          <summary>How do you create SDTM datasets from raw data?</summary>
+          <p>Profile the raw data, assign each raw dataset to its SDTM domains, write a mapping specification, program one domain at a time in SAS or R, then check the result with a conformance tool and an independent review. Build DM early, because other domains depend on its dates.</p>
+        </details>
+        <details>
+          <summary>Which is better for SDTM programming, SAS or R?</summary>
+          <p>Both work. What matters to a regulator is the datasets and their documentation. SAS has decades of existing macros behind it, while R has open-source packages such as sdtm.oak. Most teams choose by what their programmers know and what their environment is validated for.</p>
+        </details>
+        <details>
+          <summary>Where do fields with no SDTM variable go?</summary>
+          <p>Usually in a supplemental qualifier dataset, such as SUPPAE or SUPPDM, linked to the parent record. If the field has its own date or unit it may belong in Findings About (FA). If it was only used to run the study, it may not be submitted at all.</p>
+        </details>
+        <details>
+          <summary>Can AI do SDTM mapping?</summary>
+          <p>It can draft most of it. The judgement calls still need someone who knows the study and the standard, so look for a tool that shows the source and reasoning for each mapping and leaves the decision to a reviewer.</p>
+        </details>
+      </div>
+
+      <div class="post-cta">
+        <span class="eyebrow">SDTM Copilot</span>
+        <h2 class="h2">See it on <em>your own study.</em></h2>
+        <p>Bring one completed study under NDA. We'll build it with SDTM Copilot and show you, variable by variable, where it matches your team's SDTM and where it doesn't.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../sdtm-copilot.html#access">Book a demo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="../sdtm-copilot-proof.html">See the proof</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+          <p>Specialist AI agents for customer support, healthcare and life sciences.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul><li><a href="../sdtm-copilot.html">SDTM Copilot</a></li><li><a href="../sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
+        </div>
+        <div>
+          <h4>Industries</h4>
+          <ul><li><a href="../index.html#life-sciences">Life sciences</a></li><li><a href="../index.html#healthcare">Healthcare</a></li><li><a href="../index.html#customer-support">Customer support</a></li><li><a href="../index.html#website-audit">Any business</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="../index.html#story">Our story</a></li><li><a href="../index.html#principles">Principles</a></li><li><a href="../trust.html">Trust and security</a></li><li><a href="../blog/">Blog</a></li><li><a href="../client-ss-women-child-hospital.html">Clients</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></li></ul>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">Vajrra</div>
+      <div class="footer-base">
+        <span>© <span data-year>2026</span> Vajrra. All rights reserved.</span>
+        <span>vajrra.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=8" defer></script>
+</body>
+</html>

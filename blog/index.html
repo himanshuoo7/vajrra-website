@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Blog · Vajrra</title>
+  <title>SDTM, annotated CRF and ADaM guides · Vajrra</title>
   <meta name="description" content="Practical guides on clinical data standards, SDTM, ADaM and regulatory submissions from the Vajrra team." />
   <meta name="theme-color" content="#0e0e11" />
   <link rel="canonical" href="https://vajrra.ai/blog/" />
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=12" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "Blog", "name": "Vajrra blog", "url": "https://vajrra.ai/blog/", "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "blogPost": [{"@type": "BlogPosting", "headline": "SDTM vs ADaM: what happened, and what it means", "url": "https://vajrra.ai/blog/sdtm-vs-adam.html", "datePublished": "2026-11-24"}, {"@type": "BlogPosting", "headline": "What is an annotated CRF? The logic behind every box", "url": "https://vajrra.ai/blog/annotated-crf.html", "datePublished": "2026-11-24"}]}
   </script>
@@ -101,6 +101,76 @@
     <section class="section" style="padding-top: 0">
       <div class="wrap" style="max-width: 1040px">
         <div class="post-list">
+          <a class="post-card" href="annotated-crf-example.html">
+            <div>
+              <span class="eyebrow">Example · SDTM submissions</span>
+              <h2>Annotated CRF example: <em style="color: var(--gold)">a free PDF, every box explained.</em></h2>
+              <p>Download an annotated CRF and its blank version: eight forms, dual bookmarks and a linked table of contents, with the reasoning behind the annotations.</p>
+              <div class="post-meta"><span>16 December 2026</span><span>7 min read</span></div>
+            </div>
+            <div class="mini-crf" aria-hidden="true">
+              <div class="mini-crf-title"><b>Demographics</b><span class="anno dm">DM</span></div>
+              <div class="mini-crf-row"><span>Date of birth</span><span class="anno dm">BRTHDTC</span></div>
+              <div class="mini-crf-row"><span>Sex</span><span class="anno dm">SEX</span></div>
+              <div class="mini-crf-row"><span>If Other, specify</span><span class="anno dm">RACEOTH in SUPPDM</span></div>
+            </div>
+          </a>
+          <a class="post-card" href="acrf-bookmarks.html">
+            <div>
+              <span class="eyebrow">How-to · SDTM submissions</span>
+              <h2>aCRF dual bookmarking: <em style="color: var(--gold)">by visit and by form.</em></h2>
+              <p>What SDTM-MSG v2.0 says about bookmarks, Running Records and the table of contents, with a checklist and a free script.</p>
+              <div class="post-meta"><span>16 December 2026</span><span>7 min read</span></div>
+            </div>
+            <div class="mini-crf" aria-hidden="true">
+              <div class="mini-crf-title"><b>Bookmarks</b><span class="anno vs">2 sets</span></div>
+              <div class="mini-crf-row"><span>Visits</span><span class="anno vs">Week 4</span></div>
+              <div class="mini-crf-row"><span>Forms</span><span class="anno vs">Vital Signs</span></div>
+              <div class="mini-crf-row"><span>Running Records</span><span class="anno note">Adverse Events</span></div>
+            </div>
+          </a>
+          <a class="post-card" href="what-is-sdtm.html">
+            <div>
+              <span class="eyebrow">Guide · CDISC standards</span>
+              <h2>What is SDTM? <em style="color: var(--gold)">Meaning and examples.</em></h2>
+              <p>What SDTM means, what one real record looks like, how the model differs from the IG, and who requires it.</p>
+              <div class="post-meta"><span>16 December 2026</span><span>8 min read</span></div>
+            </div>
+            <div class="mini-crf" aria-hidden="true">
+              <div class="mini-crf-title"><b>One AE record</b><span class="anno vs">AE</span></div>
+              <div class="mini-crf-row"><span>AETERM</span><span class="anno vs">FEELING SICK</span></div>
+              <div class="mini-crf-row"><span>AEDECOD</span><span class="anno vs">Nausea</span></div>
+              <div class="mini-crf-row"><span>AESTDTC</span><span class="anno vs">2026-02-10</span></div>
+            </div>
+          </a>
+          <a class="post-card" href="sdtm-domains.html">
+            <div>
+              <span class="eyebrow">Reference · SDTMIG 3.4</span>
+              <h2>SDTM domains: <em style="color: var(--gold)">the full list.</em></h2>
+              <p>All 59 domains and four relationship datasets in SDTMIG 3.4, and how to choose between the ones that look alike.</p>
+              <div class="post-meta"><span>16 December 2026</span><span>10 min read</span></div>
+            </div>
+            <div class="mini-crf" aria-hidden="true">
+              <div class="mini-crf-title"><b>Domains</b><span class="anno vs">59</span></div>
+              <div class="mini-crf-row"><span>Interventions</span><span class="anno vs">CM, EX, PR …</span></div>
+              <div class="mini-crf-row"><span>Events</span><span class="anno vs">AE, DS, MH …</span></div>
+              <div class="mini-crf-row"><span>Findings</span><span class="anno vs">EG, LB, VS …</span></div>
+            </div>
+          </a>
+          <a class="post-card" href="sdtm-mapping.html">
+            <div>
+              <span class="eyebrow">Guide · SDTM programming</span>
+              <h2>SDTM mapping: <em style="color: var(--gold)">raw data to datasets.</em></h2>
+              <p>One vital signs form, taken from raw export to mapping spec, R program and finished VS dataset.</p>
+              <div class="post-meta"><span>16 December 2026</span><span>10 min read</span></div>
+            </div>
+            <div class="mini-crf" aria-hidden="true">
+              <div class="mini-crf-title"><b>Raw → VS</b><span class="anno vs">VS</span></div>
+              <div class="mini-crf-row"><span>SYSBP = 128</span><span class="anno vs">VSORRES</span></div>
+              <div class="mini-crf-row"><span>02-MAR-2026</span><span class="anno vs">VSDTC</span></div>
+              <div class="mini-crf-row"><span>Sitting</span><span class="anno vs">VSPOS</span></div>
+            </div>
+          </a>
           <a class="post-card" href="sdtm-vs-adam.html">
             <div>
               <span class="eyebrow">Guide · CDISC standards</span>
@@ -120,7 +190,7 @@
               <span class="eyebrow">Guide · SDTM submissions</span>
               <h2>What is an annotated CRF? <em style="color: var(--gold)">The logic behind every box.</em></h2>
               <p>What an aCRF is, why submissions need one, how it's prepared, and how annotations are worked out, with blank and annotated pages side by side.</p>
-              <div class="post-meta"><span>24 November 2026</span><span>12 min read</span></div>
+              <div class="post-meta"><span>24 November 2026</span><span>13 min read</span></div>
             </div>
             <div class="mini-crf" aria-hidden="true">
               <div class="mini-crf-title"><b>Vital signs</b><span class="anno vs">VS</span></div>

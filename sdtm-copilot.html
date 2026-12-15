@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SDTM Copilot — raw data to reviewed SDTM datasets · Vajrra</title>
-  <meta name="description" content="SDTM Copilot drafts the SDTM spec from your raw EDC data and protocol, writes a readable R program per domain that builds the datasets, and checks them with CDISC CORE. A person reviews and approves every step; the AI never sees patient records." />
+  <title>SDTM Copilot — SDTM mapping and dataset creation, reviewed · Vajrra</title>
+  <meta name="description" content="SDTM mapping from raw EDC data: a drafted spec, a readable R program per domain, and SDTM datasets checked with CDISC CORE. People review every step; the AI never sees patient records." />
   <meta name="theme-color" content="#0e0e11" />
   <link rel="canonical" href="https://vajrra.ai/sdtm-copilot.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ADaM Preflight","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux","url":"https://vajrra.ai/sdtm-copilot.html","description":"Validates CDISC ADaM specifications and datasets against the ADaM conformance rules, Controlled Terminology and Define-XML rules.","publisher":{"@type":"Organization","name":"Vajrra","url":"https://vajrra.ai/"}}
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"SDTM Copilot","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://vajrra.ai/sdtm-copilot.html","description":"Drafts the SDTM mapping specification from raw EDC data and the protocol, writes an R program per domain that builds the SDTM datasets, and checks them with CDISC CORE, with every step reviewed by a person.","publisher":{"@type":"Organization","name":"Vajrra","url":"https://vajrra.ai/"}}
   </script>
 </head>
 <body>
@@ -121,13 +121,13 @@
         <div class="section-head reveal">
           <span class="eyebrow">How it works</span>
           <h2 class="h2">The model drafts. <em>Code checks. You decide.</em></h2>
-          <p class="lede">New to SDTM? Read our guide: <a class="text-link" href="blog/sdtm-vs-adam.html">SDTM vs ADaM, with a worked example →</a></p>
+          <p class="lede">New to SDTM? Start with <a class="text-link" style="font-size: inherit" href="blog/what-is-sdtm.html">what SDTM is</a>, the <a class="text-link" style="font-size: inherit" href="blog/sdtm-domains.html">SDTM domains list</a>, or <a class="text-link" style="font-size: inherit" href="blog/sdtm-mapping.html">an SDTM mapping worked example →</a></p>
         </div>
         <div class="steps">
           <div class="step reveal"><h3>Upload the study</h3><p>Raw EDC exports (SAS, CSV, Excel) and the protocol. Code profiles every dataset: subjects, visits, partial dates, mixed units, duplicates.</p></div>
           <div class="step reveal"><h3>Trial design from the protocol</h3><p>TA, TE, TV, TI, TS, TD and TM drafted from the protocol PDF, each record citing the page it came from.</p></div>
-          <div class="step reveal"><h3>The SDTM spec, drafted</h3><p>Raw datasets routed to domains, every variable mapped with its source and method, then checked by code against SDTMIG 3.4, CT and the trial design. Codelists, value-level metadata and methods follow.</p></div>
-          <div class="step reveal"><h3>R programs build the datasets</h3><p>One readable R program per domain, written from the reviewed spec and run on your data in a sandbox. When a check fails, the model fixes its program, up to three tries.</p></div>
+          <div class="step reveal"><h3>The SDTM mapping spec, drafted</h3><p>Raw datasets routed to domains, every variable mapped with its source and method, then checked by code against SDTMIG 3.4, CT and the trial design. Codelists, value-level metadata and methods follow.</p></div>
+          <div class="step reveal"><h3>R programs build the SDTM datasets</h3><p>One readable R program per domain, written from the reviewed spec and run on your data in a sandbox. When a check fails, the model fixes its program, up to three tries.</p></div>
           <div class="step reveal"><h3>CDISC CORE checks them</h3><p>The datasets go through CDISC’s open conformance rules, pinned to a release, with each finding traced back to the variable and spec item behind it.</p></div>
           <div class="step reveal"><h3>Review, sign, export</h3><p>Reviewers accept, edit or reject each item and each program; approvers sign. Export XPT, Dataset-JSON, the Excel spec and the R programs.</p></div>
         </div>

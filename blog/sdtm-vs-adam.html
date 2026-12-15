@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=12" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SDTM vs ADaM: what happened, and what it means", "description": "SDTM vs ADaM explained: what each CDISC standard is for, how ADaM is derived from SDTM, and one subject's data followed from SDTM VS into ADVS, ADSL and ADAE.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "mainEntityOfPage": "https://vajrra.ai/blog/sdtm-vs-adam.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
   </script>
@@ -158,7 +158,7 @@
       <p>Each stage has a document that explains its link to the stage before: the <a href="annotated-crf.html">annotated CRF</a> maps the CRF to SDTM, each standard's <code>define.xml</code> describes every dataset and variable and how it was derived, and the reviewer's guides (the cSDRG for SDTM, the ADRG for ADaM) explain anything a reviewer would otherwise have to ask about.</p>
 
       <h2 id="sdtm">SDTM: the record of <em>what happened</em></h2>
-      <p>SDTM organises collected data into <strong>domains</strong>, one dataset per topic, each with a two-letter name. Most domains fall into one of three classes:</p>
+      <p>This is the short version; <a href="what-is-sdtm.html">What is SDTM?</a> goes further. SDTM organises collected data into <strong>domains</strong>, one dataset per topic, each with a two-letter name (here is <a href="sdtm-domains.html">the full SDTM domains list</a>). Most domains fall into one of three classes:</p>
       <ul>
         <li><strong>Interventions</strong>: what the subject received. Study drug exposure (<code>EX</code>), concomitant medications (<code>CM</code>).</li>
         <li><strong>Events</strong>: what happened to the subject. Adverse events (<code>AE</code>), medical history (<code>MH</code>), disposition (<code>DS</code>).</li>
@@ -301,7 +301,7 @@
         <li><strong>Protocol and SAP.</strong> The protocol defines what's collected; the SAP defines how it's analysed. The SAP is the source of truth for everything in ADaM.</li>
         <li><strong>CRF and EDC build.</strong> Forms are designed, often with CDASH so they map cleanly to SDTM.</li>
         <li><strong>SDTM specification and aCRF.</strong> Data standards or SDTM programmers map every collected field to SDTM and annotate the CRF.</li>
-        <li><strong>SDTM datasets.</strong> Programmed from the raw data, usually double-programmed or independently reviewed, and validated against the SDTM conformance rules.</li>
+        <li><strong>SDTM datasets.</strong> Programmed from the raw data (our <a href="sdtm-mapping.html">SDTM mapping guide</a> shows how), usually double-programmed or independently reviewed, and validated against the SDTM conformance rules.</li>
         <li><strong>ADaM specification.</strong> Statistical programmers turn the SAP into dataset and variable definitions: sources, derivations, flags and value-level rules. This is the cheapest point to catch mistakes.</li>
         <li><strong>ADaM datasets.</strong> Programmed from SDTM, double-programmed for key variables, and validated against the ADaM Conformance Rules.</li>
         <li><strong>TLFs.</strong> The tables, listings and figures for the clinical study report, each one procedure away from ADaM.</li>

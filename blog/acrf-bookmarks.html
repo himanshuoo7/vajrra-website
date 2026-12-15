@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>aCRF dual bookmarking and TOC, per SDTM-MSG v2.0 · Vajrra</title>
+  <meta name="description" content="How to bookmark an annotated CRF by visit and by form, as SDTM-MSG v2.0 recommends: Running Records, the table of contents, a checklist and a free Python script." />
+  <meta name="theme-color" content="#0e0e11" />
+  <link rel="canonical" href="https://vajrra.ai/blog/acrf-bookmarks.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vajrra" />
+  <meta property="og:title" content="aCRF dual bookmarking: by visit and by form." />
+  <meta property="og:description" content="How to bookmark an annotated CRF by visit and by form, as SDTM-MSG v2.0 recommends: Running Records, the table of contents, a checklist and a free Python script." />
+  <meta property="og:url" content="https://vajrra.ai/blog/acrf-bookmarks.html" />
+  <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "aCRF dual bookmarking: by visit and by form.", "description": "How to bookmark an annotated CRF by visit and by form, as SDTM-MSG v2.0 recommends: Running Records, the table of contents, a checklist and a free Python script.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "mainEntityOfPage": "https://vajrra.ai/blog/acrf-bookmarks.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is dual bookmarking in an aCRF?", "acceptedAnswer": {"@type": "Answer", "text": "It means bookmarking the annotated CRF two ways: by chronology, so a reviewer can go visit by visit, and by form, so they can find a form and see every visit where it is collected."}}, {"@type": "Question", "name": "Is a table of contents required in an annotated CRF?", "acceptedAnswer": {"@type": "Answer", "text": "Not by SDTM-MSG v2.0, which says a printable table of contents \"may be included\". If you add one, its entries should link to the CRF pages."}}, {"@type": "Question", "name": "What goes under Running Records?", "acceptedAnswer": {"@type": "Answer", "text": "Forms that aren't tied to a visit. CDISC gives adverse events as an example; concomitant medications are usually there too."}}, {"@type": "Question", "name": "Should the second set be called Domains or Forms?", "acceptedAnswer": {"@type": "Answer", "text": "Forms. SDTM-MSG v1.0 used Domains, and version 2.0 changed it because the bookmarks refer to CRF forms, not SDTM domains."}}, {"@type": "Question", "name": "Do I repeat a form's page for every visit?", "acceptedAnswer": {"@type": "Answer", "text": "CDISC recommends including each unique form once and pointing several bookmarks at it. If two versions of a form collect different data, they count as different forms and both are annotated."}}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html" aria-label="Vajrra home"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../trust.html">Trust</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-controls="products-menu">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="products-menu">
+            <div class="nav-menu-inner">
+              <div class="menu-group">
+                <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="../sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
+                <a class="menu-link" href="../acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
+                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Any business</span>
+                <a class="menu-link" href="../audit.html"><strong>Website Audit <em class="badge">New</em></strong><small>A scored SEO, speed and security report for any site.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Customer support</span>
+                <a class="menu-link soon" href="../index.html#customer-support"><strong>Support agents <em class="badge soon">Releasing soon</em></strong><small>Resolve tickets from your own docs, with approvals.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Healthcare</span>
+                <a class="menu-link soon" href="../index.html#healthcare"><strong>Care admin agents <em class="badge soon">Releasing soon</em></strong><small>Referrals, summaries and prior-auth packets, drafted.</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#story">Our story</a>
+        <a href="../client-ss-women-child-hospital.html">Clients</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
+        <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+        <a class="btn btn-primary" href="../acrf.html#demo">Request a demo</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="mobile-label">Products</span>
+      <a href="../sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
+      <a href="../acrf.html">aCRF Gen <em class="badge">Early access</em></a>
+      <a href="../preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="../audit.html">Website Audit <em class="badge">New</em></a>
+      <a href="../index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
+      <a href="../index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
+      <span class="mobile-label">Account</span>
+      <a href="https://accounts.vajrra.ai/signin">Sign in</a>
+      <a href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+      <span class="mobile-label">Company</span>
+      <a href="../trust.html">Trust</a>
+      <a href="../index.html#story">Our story</a>
+      <a href="../client-ss-women-child-hospital.html">Clients</a>
+      <a href="../blog/">Blog</a>
+      <a href="../acrf.html#demo">Request a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero post-hero">
+      <div class="wrap">
+        <span class="eyebrow">How-to · SDTM submissions</span>
+        <h1 class="display">aCRF dual bookmarking: <em>by visit and by form.</em></h1>
+        <p class="lede">CDISC recommends bookmarking an annotated CRF in two ways. Here is what the guideline says, what it looks like, and a free script that does it from a spreadsheet.</p>
+        <div class="post-meta"><span>By the Vajrra team</span><span>16 December 2026</span><span>7 min read</span></div>
+      </div>
+    </section>
+
+    <article class="post">
+      <nav class="toc" aria-label="In this guide">
+        <b>In this guide</b>
+        <ol>
+          <li><a href="#what">What it looks like</a></li>
+          <li><a href="#rules">What the standards say</a></li>
+          <li><a href="#how">How to create the bookmarks</a></li>
+          <li><a href="#toc">Adding a table of contents</a></li>
+          <li><a href="#checklist">Review checklist</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <p><strong>The short answer:</strong> bookmark the annotated CRF twice. One set follows the study schedule, visit by visit. The other lists every form, with the visits where it's collected. Forms that belong to no visit go last, under "Running Records". A printable, linked table of contents at the front is optional but helpful.</p>
+
+      <h2 id="what">What dual bookmarking <em>looks like</em></h2>
+      <p>This is the bookmark panel of our free <a href="annotated-crf-example.html">annotated CRF example</a>, which you can download and click through.</p>
+      <div class="bm-tree" role="img" aria-label="Bookmark tree with three top-level entries: Table of Contents, Visits and Forms. Visits lists Screening, Baseline, Week 4, Week 8 and Running Records, each with its forms. Forms lists each form alphabetically with its visits.">
+        <ul>
+          <li>Table of Contents</li>
+          <li><b>Visits</b>
+            <ul>
+              <li>Screening<ul><li>Demographics</li><li>Medical History</li><li>Vital Signs</li><li>12-Lead ECG</li></ul></li>
+              <li>Baseline<ul><li>Vital Signs</li><li>Study Drug Administration</li></ul></li>
+              <li>Week 4 <i>…</i></li>
+              <li>Week 8 <i>…</i></li>
+              <li>Running Records<ul><li>Adverse Events</li><li>Concomitant Medications</li></ul></li>
+            </ul>
+          </li>
+        </ul>
+        <ul>
+          <li><b>Forms</b>
+            <ul>
+              <li>12-Lead ECG<ul><li>Screening</li><li>Week 8</li></ul></li>
+              <li>Adverse Events<ul><li>Running Records</li></ul></li>
+              <li>Concomitant Medications <i>…</i></li>
+              <li>Demographics <i>…</i></li>
+              <li>End of Study <i>…</i></li>
+              <li>Medical History <i>…</i></li>
+              <li>Study Drug Administration <i>…</i></li>
+              <li>Vital Signs<ul><li>Screening</li><li>Baseline</li><li>Week 4</li><li>Week 8</li></ul></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <p>The two sets answer different questions. A reviewer asking "what was collected at Week 4?" uses the first. One asking "when were ECGs done?" uses the second. Every bookmark for a form leads to the same page, because each unique form appears in the PDF once.</p>
+
+      <h2 id="rules">What the standards <em>actually say</em></h2>
+      <p>The rules come from section 3.2 of CDISC's <a href="https://www.cdisc.org/standards/foundational/sdtm/sdtm-metadata-submission-guidelines-v2-0" rel="noopener">SDTM Metadata Submission Guidelines v2.0</a> (SDTM-MSG), published on 30 March 2021.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Topic</th><th>SDTM-MSG v2.0</th></tr></thead>
+          <tbody>
+            <tr><td>Two sets</td><td>Bookmarks by chronology, and bookmarks by CRF topic or form</td></tr>
+            <tr><td>Visit order</td><td>The study's schedule of activities</td></tr>
+            <tr><td>Forms within a visit</td><td>The order they appear in the annotated CRF</td></tr>
+            <tr><td>Pages independent of visits</td><td>Last, under a "Running Records" bookmark</td></tr>
+            <tr><td>Order of the form set</td><td>Alphabetical, or the order in the CRF</td></tr>
+            <tr><td>Visits within a form</td><td>Chronological</td></tr>
+            <tr><td>Name of the form set</td><td>"Forms". Version 1.0 used "Domains"</td></tr>
+            <tr><td>Table of contents</td><td>A printable one "may be included" at the start, with linked entries</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The FDA's side is thinner. The annotated CRF section of its <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/study-data-technical-conformance-guide-technical-specifications-document" rel="noopener">Study Data Technical Conformance Guide</a> (4.1.4.6) covers the file name, the content and <code>NOT SUBMITTED</code>; the version we read (v4.7) doesn't mention dual bookmarks there. Its general PDF specifications ask for bookmarks in longer documents, set to keep the reader's zoom. Check the current versions before you submit.</p>
+
+      <h3>Three points people get wrong</h3>
+      <ul>
+        <li><strong>"Domains" is out of date.</strong> CDISC changed the heading to "Forms" because "Domains" suggests SDTM domains. A form and a domain aren't the same thing: one Demographics form can feed both DM and DS.</li>
+        <li><strong>It's "Running Records".</strong> You will also see "Running Logs" in presentations, including a useful <a href="https://www.cdisc.org/sites/default/files/2023-07/2023_CDISC-Integrated%20Process%20of%20aCRF%20with%20Dual%20Bookmarking%20and%20TOC%20for%20SDTM-MSG-V2.0%20-%2020230707.pdf" rel="noopener">CDISC-hosted talk on this process</a>. The guideline itself says "Running Records".</li>
+        <li><strong>The table of contents isn't mandatory.</strong> The guideline says it "may be included". It's still worth adding, since it gives the reviewer an overview they can print.</li>
+      </ul>
+
+      <h2 id="how">How to create <em>the bookmarks</em></h2>
+      <h3>Option 1: by hand</h3>
+      <p>In Adobe Acrobat, go to each page and add a bookmark, then drag them into two trees. It works for a small study. With 40 forms over 12 visits, you could be making several hundred bookmarks, and one late CRF change means checking them all.</p>
+      <h3>Option 2: a spreadsheet and a short script</h3>
+      <p>The whole structure follows from one table: the forms, their pages and the visits where each is collected. That's your schedule of activities. Save it as a CSV, with the visit columns in schedule order. A form with no mark is a running record.</p>
+      <pre class="code-block"><code>form,page,Screening,Baseline,Week 4,Week 8
+Demographics,2,x,,,
+Medical History,3,x,,,
+Vital Signs,4,x,x,x,x
+12-Lead ECG,5,x,,,x
+Study Drug Administration,6,,x,x,
+End of Study,7,,,,x
+Adverse Events,8,,,,
+Concomitant Medications,9,,,,</code></pre>
+      <p>This script turns it into both sets of bookmarks. It's free, needs only Python and PyMuPDF, and leaves your original file alone.</p>
+      <pre class="code-block"><code>import csv
+import sys
+
+import pymupdf
+
+pdf_path, csv_path = sys.argv[1:3]
+with open(csv_path, newline="", encoding="utf-8-sig") as handle:
+    rows = list(csv.DictReader(handle))
+forms = sorted(((r["form"], int(r["page"]), r) for r in rows), key=lambda f: f[1])
+visits = []
+for visit in list(rows[0])[2:]:
+    items = [f for f in forms if (f[2][visit] or "").strip()]
+    if items:
+        visits.append((visit, items))
+running = [f for f in forms if not any(f in items for _, items in visits)]
+if running:
+    visits.append(("Running Records", running))
+
+inherit_zoom = {"kind": pymupdf.LINK_GOTO, "zoom": 0, "to": pymupdf.Point(0, 0)}
+toc = [[1, "Visits", visits[0][1][0][1], inherit_zoom]]
+for visit, items in visits:
+    toc.append([2, visit, items[0][1], inherit_zoom])
+    toc += [[3, name, page, inherit_zoom] for name, page, _ in items]
+toc.append([1, "Forms", forms[0][1], inherit_zoom])
+for form in sorted(forms, key=lambda f: f[0].casefold()):
+    toc.append([2, form[0], form[1], inherit_zoom])
+    for visit, items in visits:
+        if form in items:
+            toc.append([3, visit, form[1], inherit_zoom])
+
+document = pymupdf.open(pdf_path)
+document.set_toc(toc)
+document.set_pagemode("UseOutlines")
+document.save(pdf_path.replace(".pdf", "_bookmarked.pdf"), garbage=3, deflate=True)
+print(f"{len(visits)} visit and {len(forms)} form bookmarks written")</code></pre>
+      <p>Run it with:</p>
+      <pre class="code-block"><code>pip install pymupdf
+python add_dual_bookmarks.py acrf.pdf forms.csv</code></pre>
+      <p>You get <code>acrf_bookmarked.pdf</code>. The <a href="https://github.com/himanshuoo7/CRF_Annotation/tree/main/examples/msg-v2-acrf" rel="noopener">script, the CSV and the sample PDFs</a> are on GitHub. It replaces any bookmarks already in the file.</p>
+      <h3>Option 3: from your EDC export</h3>
+      <p>Your EDC already knows which form is collected at which visit. Our <a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">open-source CRF annotation tool</a> reads that from a CDISC ODM-XML or Medidata Rave export, finds each form's page, and writes both sets of bookmarks while it drafts the SDTM annotations. It doesn't add a table of contents page yet.</p>
+
+      <h2 id="toc">Adding a <em>table of contents</em></h2>
+
+      <figure class="post-figure crf-shot">
+        <a href="../assets/examples/annotated-crf-example-table-of-contents.png" target="_blank" rel="noopener"><img src="../assets/examples/annotated-crf-example-table-of-contents.png" alt="Table of contents page from the example annotated CRF, with linked entries listed by visit, from Screening to Running Records, and then by form with the visits for each." width="1172" height="1117" loading="lazy" /></a>
+        <figcaption>The contents page of the example: the same two views as the bookmarks, in printable form.</figcaption>
+      </figure>
+
+      <p>Put it at the front, link every entry to its page, and keep the names identical to the bookmarks. Watch for one trap: <strong>adding pages at the front moves every page after them.</strong> So add the contents page first, then:</p>
+      <ol class="steps-list">
+        <li><strong>Create the bookmarks</strong> with the new page numbers.</li>
+        <li><strong>Update define.xml.</strong> Its page references for collected variables must point to the new numbers.</li>
+        <li><strong>Click through both.</strong> Test a few bookmarks and contents links from the start, middle and end.</li>
+      </ol>
+
+      <h2 id="checklist">Review <em>checklist</em></h2>
+      <ul>
+        <li>There are two top-level sets: visits and forms.</li>
+        <li>Visits match the protocol's schedule, including unscheduled and early termination visits.</li>
+        <li>Every form appears in both sets, and no bookmark leads to the wrong page.</li>
+        <li>Adverse events, medications and other logs are under "Running Records".</li>
+        <li>If the CRF changed during the study, the bookmarks tell the versions apart.</li>
+        <li>Following a bookmark keeps the reader's zoom level.</li>
+        <li>The PDF opens with the bookmarks panel showing.</li>
+        <li>Page numbers in define.xml match the final PDF.</li>
+      </ul>
+      <p>New to annotated CRFs? Start with <a href="annotated-crf.html">what an annotated CRF is and how to annotate one</a>.</p>
+
+      <h2 id="faq">Frequently asked <em>questions</em></h2>
+      <div class="faq">
+        <details>
+          <summary>What is dual bookmarking in an aCRF?</summary>
+          <p>It means bookmarking the annotated CRF two ways: by chronology, so a reviewer can go visit by visit, and by form, so they can find a form and see every visit where it is collected.</p>
+        </details>
+        <details>
+          <summary>Is a table of contents required in an annotated CRF?</summary>
+          <p>Not by SDTM-MSG v2.0, which says a printable table of contents "may be included". If you add one, its entries should link to the CRF pages.</p>
+        </details>
+        <details>
+          <summary>What goes under Running Records?</summary>
+          <p>Forms that aren't tied to a visit. CDISC gives adverse events as an example; concomitant medications are usually there too.</p>
+        </details>
+        <details>
+          <summary>Should the second set be called Domains or Forms?</summary>
+          <p>Forms. SDTM-MSG v1.0 used Domains, and version 2.0 changed it because the bookmarks refer to CRF forms, not SDTM domains.</p>
+        </details>
+        <details>
+          <summary>Do I repeat a form's page for every visit?</summary>
+          <p>CDISC recommends including each unique form once and pointing several bookmarks at it. If two versions of a form collect different data, they count as different forms and both are annotated.</p>
+        </details>
+      </div>
+
+      <div class="post-cta">
+        <span class="eyebrow">Try it on your CRF</span>
+        <h2 class="h2">Your first aCRF draft <em>is on us.</em></h2>
+        <p>Upload a blank CRF with its EDC export and aCRF Gen drafts the SDTM annotations for your team to review. Study metadata only, no patient data. Prefer to run it yourself? The engine is open source.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://accounts.vajrra.ai/signin?mode=signup&amp;next=%2Facrf">Request a free trial <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">View it on GitHub</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+          <p>Specialist AI agents for customer support, healthcare and life sciences.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul><li><a href="../sdtm-copilot.html">SDTM Copilot</a></li><li><a href="../sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
+        </div>
+        <div>
+          <h4>Industries</h4>
+          <ul><li><a href="../index.html#life-sciences">Life sciences</a></li><li><a href="../index.html#healthcare">Healthcare</a></li><li><a href="../index.html#customer-support">Customer support</a></li><li><a href="../index.html#website-audit">Any business</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="../index.html#story">Our story</a></li><li><a href="../index.html#principles">Principles</a></li><li><a href="../trust.html">Trust and security</a></li><li><a href="../blog/">Blog</a></li><li><a href="../client-ss-women-child-hospital.html">Clients</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></li></ul>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">Vajrra</div>
+      <div class="footer-base">
+        <span>© <span data-year>2026</span> Vajrra. All rights reserved.</span>
+        <span>vajrra.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=8" defer></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDTM domains list: all 63 datasets in SDTMIG 3.4 · Vajrra</title>
+  <meta name="description" content="Every SDTM domain in SDTMIG 3.4, by class: code, name, what it holds and what one row means. Plus how to choose between EX and EC, AE and CE, QS and FT." />
+  <meta name="theme-color" content="#0e0e11" />
+  <link rel="canonical" href="https://vajrra.ai/blog/sdtm-domains.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vajrra" />
+  <meta property="og:title" content="SDTM domains: the full list, and how to choose" />
+  <meta property="og:description" content="Every SDTM domain in SDTMIG 3.4, by class: code, name, what it holds and what one row means. Plus how to choose between EX and EC, AE and CE, QS and FT." />
+  <meta property="og:url" content="https://vajrra.ai/blog/sdtm-domains.html" />
+  <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SDTM domains: the full list, and how to choose", "description": "Every SDTM domain in SDTMIG 3.4, by class: code, name, what it holds and what one row means. Plus how to choose between EX and EC, AE and CE, QS and FT.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "mainEntityOfPage": "https://vajrra.ai/blog/sdtm-domains.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many SDTM domains are there?", "acceptedAnswer": {"@type": "Answer", "text": "SDTMIG 3.4 specifies 59 domains: 7 Interventions, 7 Events, 30 Findings, 2 Findings About, 5 special-purpose, 7 trial design and 1 study reference. It also has four relationship datasets: RELREC, RELSPEC, RELSUB and SUPP--. Other guides, such as the one for medical devices, add more."}}, {"@type": "Question", "name": "What are the three main classes of SDTM domains?", "acceptedAnswer": {"@type": "Answer", "text": "Interventions (what the subject was given or took), Events (what happened to the subject) and Findings (what was measured or asked)."}}, {"@type": "Question", "name": "Which SDTM domains are required?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the study: you submit the domains for which data was collected or planned. DM is the parent of all the subject-level data, so every study with subjects has it. Regulators publish their own expectations for trial design and other datasets."}}, {"@type": "Question", "name": "What is the difference between a domain and a dataset?", "acceptedAnswer": {"@type": "Answer", "text": "A domain is the topic, and a dataset is the file. Usually they match one to one. A large domain such as QS can be split across several datasets, and is still one domain."}}, {"@type": "Question", "name": "What is a special-purpose domain in SDTM?", "acceptedAnswer": {"@type": "Answer", "text": "A domain with subject-level data that doesn't follow the Interventions, Events or Findings structure. SDTMIG 3.4 has five: CO, DM, SE, SM and SV."}}, {"@type": "Question", "name": "Is SUPPQUAL a domain?", "acceptedAnswer": {"@type": "Answer", "text": "No. SUPP-- datasets are relationship datasets. They hold collected values that have no standard variable, each linked to a record in its parent domain."}}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html" aria-label="Vajrra home"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../trust.html">Trust</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-controls="products-menu">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="products-menu">
+            <div class="nav-menu-inner">
+              <div class="menu-group">
+                <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="../sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
+                <a class="menu-link" href="../acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
+                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Any business</span>
+                <a class="menu-link" href="../audit.html"><strong>Website Audit <em class="badge">New</em></strong><small>A scored SEO, speed and security report for any site.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Customer support</span>
+                <a class="menu-link soon" href="../index.html#customer-support"><strong>Support agents <em class="badge soon">Releasing soon</em></strong><small>Resolve tickets from your own docs, with approvals.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Healthcare</span>
+                <a class="menu-link soon" href="../index.html#healthcare"><strong>Care admin agents <em class="badge soon">Releasing soon</em></strong><small>Referrals, summaries and prior-auth packets, drafted.</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#story">Our story</a>
+        <a href="../client-ss-women-child-hospital.html">Clients</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
+        <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+        <a class="btn btn-primary" href="../acrf.html#demo">Request a demo</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="mobile-label">Products</span>
+      <a href="../sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
+      <a href="../acrf.html">aCRF Gen <em class="badge">Early access</em></a>
+      <a href="../preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="../audit.html">Website Audit <em class="badge">New</em></a>
+      <a href="../index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
+      <a href="../index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
+      <span class="mobile-label">Account</span>
+      <a href="https://accounts.vajrra.ai/signin">Sign in</a>
+      <a href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+      <span class="mobile-label">Company</span>
+      <a href="../trust.html">Trust</a>
+      <a href="../index.html#story">Our story</a>
+      <a href="../client-ss-women-child-hospital.html">Clients</a>
+      <a href="../blog/">Blog</a>
+      <a href="../acrf.html#demo">Request a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero post-hero">
+      <div class="wrap">
+        <span class="eyebrow">Reference · CDISC standards</span>
+        <h1 class="display">SDTM domains: <em>the full list, and how to choose.</em></h1>
+        <p class="lede">Every domain and relationship dataset in SDTMIG 3.4, by class, with what it holds and what one row means. Then the part most lists leave out: how to decide between the ones that look alike.</p>
+        <div class="post-meta"><span>By the Vajrra team</span><span>16 December 2026</span><span>10 min read</span></div>
+      </div>
+    </section>
+
+    <article class="post">
+      <nav class="toc" aria-label="In this guide">
+        <b>In this guide</b>
+        <ol>
+          <li><a href="#classes">The classes at a glance</a></li>
+          <li><a href="#common">The domains you'll meet first</a></li>
+          <li><a href="#interventions">Interventions</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#findings">Findings</a></li>
+          <li><a href="#findings-about">Findings About</a></li>
+          <li><a href="#special-purpose">Special purpose</a></li>
+          <li><a href="#trial-design">Trial design</a></li>
+          <li><a href="#relationships">Relationships and references</a></li>
+          <li><a href="#mixups">Common mix-ups</a></li>
+          <li><a href="#new">What changed in 3.4</a></li>
+          <li><a href="#custom">Custom and split domains</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <p>In SDTM, a <strong>domain</strong> is a collection of related observations on one topic: adverse events, vital signs, medications. Each has a two-letter code, and the code does several jobs. It names the dataset (<code>ae.xpt</code>), fills the <code>DOMAIN</code> column, and starts most of the variable names (<code>AETERM</code>, <code>AESTDTC</code>).</p>
+      <p>SDTMIG 3.4, the current implementation guide for human trials, specifies <strong>59 domains</strong> and <strong>four relationship datasets</strong>. No study uses them all. New to the standard? Start with <a href="what-is-sdtm.html">what SDTM is</a>.</p>
+
+      <h2 id="classes">The classes <em>at a glance</em></h2>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Class</th><th>Question it answers</th><th>Domains</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#interventions">Interventions</a></td><td>What was the subject given, or what did they take?</td><td>AG, CM, EC, EX, ML, PR, SU</td></tr>
+            <tr><td><a href="#events">Events</a></td><td>What happened to the subject?</td><td>AE, BE, CE, DS, DV, HO, MH</td></tr>
+            <tr><td><a href="#findings">Findings</a></td><td>What was measured, tested or asked?</td><td>30 domains, from BS to VS</td></tr>
+            <tr><td><a href="#findings-about">Findings About</a></td><td>What else do we know about an event or treatment?</td><td>FA, SR</td></tr>
+            <tr><td><a href="#special-purpose">Special purpose</a></td><td>Who are the subjects, and how did they move through the trial?</td><td>CO, DM, SE, SM, SV</td></tr>
+            <tr><td><a href="#trial-design">Trial design</a></td><td>What was the plan?</td><td>TA, TD, TE, TI, TM, TS, TV</td></tr>
+            <tr><td><a href="#relationships">Relationships and references</a></td><td>How do records connect?</td><td>RELREC, RELSPEC, RELSUB, SUPP--; OI</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="common">The domains <em>you'll meet first</em></h2>
+      <p>If you're learning, start with these. Most interventional drug trials collect data for all of them:</p>
+      <ul>
+        <li><strong>The subject</strong>: <code>DM</code>, with <code>DS</code> for how they entered and left the study.</li>
+        <li><strong>Treatment</strong>: <code>EX</code> for the study drug, <code>CM</code> for everything else.</li>
+        <li><strong>Safety</strong>: <code>AE</code>, <code>MH</code>, <code>LB</code>, <code>VS</code> and often <code>EG</code>.</li>
+        <li><strong>The plan</strong>: <code>TA</code>, <code>TE</code>, <code>TV</code>, <code>TI</code> and <code>TS</code>, with <code>SE</code> and <code>SV</code> recording what each subject actually did.</li>
+      </ul>
+      <p>Efficacy data depends on the disease: <code>QS</code> for a depression scale, <code>TU</code>, <code>TR</code> and <code>RS</code> for solid tumours, <code>RE</code> for lung function.</p>
+
+      <h2 id="interventions">Interventions <em>domains</em></h2>
+      <p>Anything done to or taken by the subject that's expected to have an effect on the body.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>AG</code><br />Procedure Agents</td><td>Agents given as part of a test or procedure rather than as treatment, such as a contrast dye or an allergen challenge</td><td>One administration of an agent</td></tr>
+            <tr><td><code>CM</code><br />Concomitant/Prior Medications</td><td>Medicines other than the study drug, taken before or during the study</td><td>One medication, per dosing interval</td></tr>
+            <tr><td><code>EC</code><br />Exposure as Collected</td><td>Study treatment exactly as recorded, such as tablets taken or mL infused</td><td>One collected dosing interval</td></tr>
+            <tr><td><code>EX</code><br />Exposure</td><td>Study treatment in the units the protocol uses, such as mg</td><td>One interval of constant dosing</td></tr>
+            <tr><td><code>ML</code><br />Meal Data</td><td>Food the subject consumed</td><td>One food product or constant intake</td></tr>
+            <tr><td><code>PR</code><br />Procedures</td><td>Surgery, imaging and other diagnostic or therapeutic procedures</td><td>One procedure, each time it's done</td></tr>
+            <tr><td><code>SU</code><br />Substance Use</td><td>Tobacco, alcohol, caffeine and similar</td><td>One substance type per reported occurrence</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="events">Events <em>domains</em></h2>
+      <p>Things that happen to the subject, along with milestones such as randomisation.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>AE</code><br />Adverse Events</td><td>Untoward medical events, whether or not the treatment caused them</td><td>One adverse event</td></tr>
+            <tr><td><code>BE</code><br />Biospecimen Events</td><td>What happened to a sample: collected, frozen, thawed, shipped</td><td>One event for one specimen</td></tr>
+            <tr><td><code>CE</code><br />Clinical Events</td><td>Events of interest that the protocol doesn't class as adverse events</td><td>One event</td></tr>
+            <tr><td><code>DS</code><br />Disposition</td><td>Consent, randomisation, completion and discontinuation, with reasons</td><td>One status or milestone</td></tr>
+            <tr><td><code>DV</code><br />Protocol Deviations</td><td>Departures from the protocol during the study</td><td>One deviation</td></tr>
+            <tr><td><code>HO</code><br />Healthcare Encounters</td><td>Hospital stays, nursing home stays, outpatient surgery</td><td>One encounter</td></tr>
+            <tr><td><code>MH</code><br />Medical History</td><td>Conditions from before the study</td><td>One condition or event</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="findings">Findings <em>domains</em></h2>
+      <p>The largest class. Findings are "vertical": each test is its own row, with the test named in <code style="white-space: nowrap">--TESTCD</code> and the result in <code style="white-space: nowrap">--ORRES</code>. Four groups make the 30 easier to navigate. The grouping is ours, and follows the IG's chapters loosely.</p>
+      <h3>Safety and subject status</h3>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>DA</code><br />Product Accountability</td><td>Study product dispensed and returned</td><td>One accountability finding</td></tr>
+            <tr><td><code>DD</code><br />Death Details</td><td>Details collected when a subject dies, such as the official cause</td><td>One finding</td></tr>
+            <tr><td><code>EG</code><br />ECG Test Results</td><td>ECG intervals, findings and interpretation</td><td>One ECG result per time point</td></tr>
+            <tr><td><code>IE</code><br />Inclusion/Exclusion Criteria Not Met</td><td>Only the criteria a subject failed</td><td>One criterion not met</td></tr>
+            <tr><td><code>PE</code><br />Physical Examination</td><td>Findings from examining the body</td><td>One body system or abnormality per visit</td></tr>
+            <tr><td><code>SC</code><br />Subject Characteristics</td><td>Facts about the subject that aren't in DM, such as education level or marital status</td><td>One characteristic</td></tr>
+            <tr><td><code>SS</code><br />Subject Status</td><td>A status checked repeatedly, such as survival during follow-up</td><td>One status per visit</td></tr>
+            <tr><td><code>VS</code><br />Vital Signs</td><td>Blood pressure, pulse, temperature, height, weight, BMI</td><td>One measurement per time point</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Samples and labs</h3>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>BS</code><br />Biospecimen Findings</td><td>Characteristics of a sample itself, such as volume or quality</td><td>One measurement per specimen</td></tr>
+            <tr><td><code>CP</code><br />Cell Phenotype Findings</td><td>Cell types and function identified by markers, for example by flow cytometry</td><td>One test per specimen per time point</td></tr>
+            <tr><td><code>GF</code><br />Genomics Findings</td><td>Genetic variants, gene expression and other genomic results</td><td>One finding per specimen</td></tr>
+            <tr><td><code>IS</code><br />Immunogenicity Specimen Assessments</td><td>Immune response to an antigen, such as anti-drug antibodies or vaccine titres</td><td>One test per visit</td></tr>
+            <tr><td><code>LB</code><br />Laboratory Test Results</td><td>Haematology, clinical chemistry, urinalysis</td><td>One lab test per time point</td></tr>
+            <tr><td><code>MB</code><br />Microbiology Specimen</td><td>Organisms found in a sample: bacteria, viruses, fungi, parasites</td><td>One microbiology finding</td></tr>
+            <tr><td><code>MS</code><br />Microbiology Susceptibility</td><td>Whether those organisms are susceptible to a drug</td><td>One susceptibility test per organism</td></tr>
+            <tr><td><code>MI</code><br />Microscopic Findings</td><td>Histopathology: what was seen under the microscope</td><td>One finding per specimen</td></tr>
+            <tr><td><code>PC</code><br />Pharmacokinetics Concentrations</td><td>Drug or metabolite levels in blood and other samples over time</td><td>One concentration per sample</td></tr>
+            <tr><td><code>PP</code><br />Pharmacokinetics Parameters</td><td>Values calculated from those concentrations, such as Cmax and AUC</td><td>One parameter per profile</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Body systems</h3>
+      <p>These hold structure and function findings for one body system each, when there's no more specific domain for the test. An ECG goes in <code>EG</code>, for example, and an echocardiogram result in <code>CV</code>.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>CV</code><br />Cardiovascular System Findings</td><td>Heart and vessels</td><td>One finding per time point</td></tr>
+            <tr><td><code>MK</code><br />Musculoskeletal System Findings</td><td>Muscles, bones and joints</td><td>One assessment per visit</td></tr>
+            <tr><td><code>NV</code><br />Nervous System Findings</td><td>Brain, spinal cord and nerves</td><td>One finding per location</td></tr>
+            <tr><td><code>OE</code><br />Ophthalmic Examinations</td><td>Eyes and vision</td><td>One finding per eye or location</td></tr>
+            <tr><td><code>RE</code><br />Respiratory System Findings</td><td>Lungs and airways, including spirometry</td><td>One finding per time point</td></tr>
+            <tr><td><code>RP</code><br />Reproductive System Findings</td><td>Male and female reproductive systems</td><td>One finding per time point</td></tr>
+            <tr><td><code>UR</code><br />Urinary System Findings</td><td>Kidneys, bladder and urinary tract</td><td>One finding per location</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Scales, scores and tumours</h3>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>FT</code><br />Functional Tests</td><td>Task-based tests of mobility, dexterity or cognition, such as a timed walk</td><td>One test finding</td></tr>
+            <tr><td><code>QS</code><br />Questionnaires</td><td>Named questionnaires, stored question by question</td><td>One question per questionnaire per time point</td></tr>
+            <tr><td><code>RS</code><br />Disease Response and Clin Classification</td><td>Response to therapy by published criteria, and clinical classification scales</td><td>One assessment per assessor</td></tr>
+            <tr><td><code>TU</code><br />Tumor/Lesion Identification</td><td>Which tumours or lesions are being followed, and where they are</td><td>One identified tumour</td></tr>
+            <tr><td><code>TR</code><br />Tumor/Lesion Results</td><td>Measurements of those tumours at each assessment</td><td>One measurement per tumour</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="findings-about">Findings About <em>domains</em></h2>
+      <p>A Findings structure with one extra variable, <code style="white-space: nowrap">--OBJ</code>, naming the event or treatment the finding is about.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>FA</code><br />Findings About Events or Interventions</td><td>Details of an event or treatment that don't fit on its own record, such as severity recorded at each visit</td><td>One finding about one event or treatment</td></tr>
+            <tr><td><code>SR</code><br />Skin Response</td><td>Skin reactions to an antigen, such as an allergy skin test</td><td>One finding per test site</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="special-purpose">Special-purpose <em>domains</em></h2>
+      <p>Subject-level data that doesn't fit the three classes. Each has its own fixed structure.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>CO</code><br />Comments</td><td>Free-text comments collected with other data</td><td>One comment</td></tr>
+            <tr><td><code>DM</code><br />Demographics</td><td>Age, sex, race, arm and key reference dates. Every other subject-level dataset depends on it</td><td>One subject</td></tr>
+            <tr><td><code>SE</code><br />Subject Elements</td><td>The stages of the trial each subject actually went through, with dates</td><td>One stage for one subject</td></tr>
+            <tr><td><code>SM</code><br />Subject Disease Milestones</td><td>When each subject reached a disease milestone defined in TM</td><td>One milestone for one subject</td></tr>
+            <tr><td><code>SV</code><br />Subject Visits</td><td>The visits each subject made, and planned visits they missed</td><td>One visit for one subject</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="trial-design">Trial design <em>datasets</em></h2>
+      <p>These contain no subject data. They come from the protocol, and they let a reviewer compare what was planned with what happened.</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>TA</code><br />Trial Arms</td><td>The planned sequence of stages in each arm</td><td>One stage of one arm</td></tr>
+            <tr><td><code>TE</code><br />Trial Elements</td><td>The stages themselves, and the rules for starting and ending each one</td><td>One stage</td></tr>
+            <tr><td><code>TV</code><br />Trial Visits</td><td>The planned visits</td><td>One planned visit</td></tr>
+            <tr><td><code>TD</code><br />Trial Disease Assessments</td><td>The planned schedule of disease assessments</td><td>One assessment period</td></tr>
+            <tr><td><code>TM</code><br />Trial Disease Milestones</td><td>The disease milestones the trial defines</td><td>One milestone type</td></tr>
+            <tr><td><code>TI</code><br />Trial Inclusion/Exclusion Criteria</td><td>Every eligibility criterion in the protocol</td><td>One criterion</td></tr>
+            <tr><td><code>TS</code><br />Trial Summary</td><td>Facts about the trial: title, phase, design, sponsor, dates</td><td>One fact</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="relationships">Relationship and <em>reference datasets</em></h2>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Domain</th><th>What it holds</th><th>One row is</th></tr></thead>
+          <tbody>
+            <tr><td><code>RELREC</code><br />Related Records</td><td>Links between records, such as an adverse event and the drug given for it</td><td>One side of a link</td></tr>
+            <tr><td><code>SUPP--</code><br />Supplemental Qualifiers</td><td>Collected data with no standard variable, attached to its parent record (<code>SUPPAE</code>, <code>SUPPDM</code>…)</td><td>One extra value for one record</td></tr>
+            <tr><td><code>RELSUB</code><br />Related Subjects</td><td>Links between subjects, such as mother and child</td><td>One relationship</td></tr>
+            <tr><td><code>RELSPEC</code><br />Related Specimens</td><td>Links between specimens, such as an aliquot and its parent sample</td><td>One specimen</td></tr>
+            <tr><td><code>OI</code><br />Non-host Organism Identifiers</td><td>The identity of microbes or parasites studied. A study reference dataset, not a relationship one</td><td>One level of classification per organism</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Devices have their own implementation guide, SDTMIG-MD, which adds domains such as Device Identifiers (<code>DI</code>).</p>
+
+      <h2 id="mixups">Which domain? <em>Common mix-ups</em></h2>
+      <p>Most fields have an obvious home. These are the pairs that cause arguments in review meetings:</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Choosing between</th><th>How to decide</th></tr></thead>
+          <tbody>
+            <tr><td><code>EX</code> or <code>EC</code></td><td>EC is what was recorded (two tablets). EX is the same dosing in protocol units (20 mg). If the two would be identical, EC is optional.</td></tr>
+            <tr><td><code>AE</code>, <code>CE</code> or <code>MH</code></td><td>Before the study: usually MH. During the study: AE, unless the protocol says this kind of event isn't an adverse event, such as a migraine in a migraine trial. Then it's CE.</td></tr>
+            <tr><td><code>CM</code> or <code>PR</code></td><td>A medicine is CM. An operation, a scan or physiotherapy is PR.</td></tr>
+            <tr><td><code>EC</code> or <code>DA</code></td><td>Doses taken go in EC. Tablets dispensed and returned go in DA.</td></tr>
+            <tr><td><code>IE</code>, <code>TI</code> or <code>DV</code></td><td>TI lists every criterion. IE lists only those a subject failed at entry. Breaking the protocol later is DV.</td></tr>
+            <tr><td><code>LB</code>, <code>MB</code>, <code>IS</code> or <code>PC</code></td><td>Routine chemistry and haematology: LB. Organisms: MB. Immune response: IS. Drug levels: PC.</td></tr>
+            <tr><td><code>QS</code>, <code>FT</code> or <code>RS</code></td><td>The subject answers questions: QS. The subject performs a task: FT. A clinician classifies or grades the disease: usually RS. CDISC publishes supplements that name the domain for many instruments, so check there first.</td></tr>
+            <tr><td><code>FA</code> or <code>SUPP--</code></td><td>One extra detail that applies to the whole event: SUPP--. Something with its own date, units or several parts: FA.</td></tr>
+            <tr><td><code>DM</code> or <code>SC</code></td><td>If DM has a variable for it (age, sex, race, ethnicity), use DM. Education or marital status goes in SC.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>Choose by what the data is, not how you'll use it.</strong> Blood pressure belongs in <code>VS</code> even when it's the primary endpoint of a hypertension trial. There's no "efficacy" domain in SDTM, and the IG says not to create one.</p>
+      </div>
+
+      <h2 id="new">What changed in <em>SDTMIG 3.4</em></h2>
+      <ul>
+        <li><strong>Added</strong>: Cell Phenotype Findings (<code>CP</code>) and Genomics Findings (<code>GF</code>).</li>
+        <li><strong>Brought in</strong> from the older pharmacogenomics guide, now retired: <code>BE</code>, <code>BS</code> and <code>RELSPEC</code>.</li>
+        <li><strong>Removed</strong>: Morphology (<code>MO</code>). Those findings now go in the body system domains.</li>
+        <li><strong>Extended</strong>: <code>SV</code> now covers planned visits that didn't happen, as well as actual ones.</li>
+      </ul>
+      <p>Many lists online still describe SDTMIG 3.1 or 3.2, which is why they're shorter and why some still include <code>MO</code>. Follow the version your study uses.</p>
+
+      <h2 id="custom">When nothing fits: <em>custom and split domains</em></h2>
+      <p><strong>Custom domains</strong> are allowed, but only after you've confirmed that no published domain fits. Pick the class that matches the data, use that class's variables, and choose a two-letter code that isn't already in CDISC terminology. Collecting data on a separate form, or wanting it for a particular analysis, isn't a reason to create one.</p>
+      <p><strong>Split datasets</strong> are a different thing. A large domain such as QS can be submitted in several files, one per questionnaire, with names of up to four characters like <code>QS36</code>. It's still one domain: <code>DOMAIN</code> stays <code>QS</code>, and <code>QSSEQ</code> must be unique for each subject across all the files.</p>
+
+      <h2 id="see">See the domains <em>in real data</em></h2>
+      <p>Our proof page has <a href="../sdtm-copilot-proof.html#download">SDTM datasets to download</a> for the public CDISC pilot study: DM, AE, SUPPAE, DS, EC, SE, SV and VS, with the program that built each domain. To see how a form's questions end up in these domains, read our <a href="sdtm-mapping.html">SDTM mapping guide</a>, or look at an <a href="annotated-crf-example.html">annotated CRF example</a>.</p>
+
+      <h2 id="faq">Frequently asked <em>questions</em></h2>
+      <div class="faq">
+        <details>
+          <summary>How many SDTM domains are there?</summary>
+          <p>SDTMIG 3.4 specifies 59 domains: 7 Interventions, 7 Events, 30 Findings, 2 Findings About, 5 special-purpose, 7 trial design and 1 study reference. It also has four relationship datasets: RELREC, RELSPEC, RELSUB and SUPP--. Other guides, such as the one for medical devices, add more.</p>
+        </details>
+        <details>
+          <summary>What are the three main classes of SDTM domains?</summary>
+          <p>Interventions (what the subject was given or took), Events (what happened to the subject) and Findings (what was measured or asked).</p>
+        </details>
+        <details>
+          <summary>Which SDTM domains are required?</summary>
+          <p>It depends on the study: you submit the domains for which data was collected or planned. DM is the parent of all the subject-level data, so every study with subjects has it. Regulators publish their own expectations for trial design and other datasets.</p>
+        </details>
+        <details>
+          <summary>What is the difference between a domain and a dataset?</summary>
+          <p>A domain is the topic, and a dataset is the file. Usually they match one to one. A large domain such as QS can be split across several datasets, and is still one domain.</p>
+        </details>
+        <details>
+          <summary>What is a special-purpose domain in SDTM?</summary>
+          <p>A domain with subject-level data that doesn't follow the Interventions, Events or Findings structure. SDTMIG 3.4 has five: CO, DM, SE, SM and SV.</p>
+        </details>
+        <details>
+          <summary>Is SUPPQUAL a domain?</summary>
+          <p>No. SUPP-- datasets are relationship datasets. They hold collected values that have no standard variable, each linked to a record in its parent domain.</p>
+        </details>
+      </div>
+
+      <div class="post-cta">
+        <span class="eyebrow">SDTM Copilot</span>
+        <h2 class="h2">Raw datasets to domains, <em>drafted for review.</em></h2>
+        <p>SDTM Copilot routes your raw datasets to SDTM domains, maps every variable with its source and method, and flags what needs a decision. Your team reviews each item before anything is final.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../sdtm-copilot.html">See SDTM Copilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="../sdtm-copilot-proof.html">See the proof</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+          <p>Specialist AI agents for customer support, healthcare and life sciences.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul><li><a href="../sdtm-copilot.html">SDTM Copilot</a></li><li><a href="../sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
+        </div>
+        <div>
+          <h4>Industries</h4>
+          <ul><li><a href="../index.html#life-sciences">Life sciences</a></li><li><a href="../index.html#healthcare">Healthcare</a></li><li><a href="../index.html#customer-support">Customer support</a></li><li><a href="../index.html#website-audit">Any business</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="../index.html#story">Our story</a></li><li><a href="../index.html#principles">Principles</a></li><li><a href="../trust.html">Trust and security</a></li><li><a href="../blog/">Blog</a></li><li><a href="../client-ss-women-child-hospital.html">Clients</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></li></ul>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">Vajrra</div>
+      <div class="footer-base">
+        <span>© <span data-year>2026</span> Vajrra. All rights reserved.</span>
+        <span>vajrra.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=8" defer></script>
+</body>
+</html>

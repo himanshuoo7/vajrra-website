@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What is SDTM in clinical trials? Meaning and examples · Vajrra</title>
+  <meta name="description" content="SDTM is the CDISC standard for organising clinical trial data for regulators. What it means, what the data looks like, SDTM vs the SDTM IG, and who requires it." />
+  <meta name="theme-color" content="#0e0e11" />
+  <link rel="canonical" href="https://vajrra.ai/blog/what-is-sdtm.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vajrra" />
+  <meta property="og:title" content="What is SDTM? The meaning, the structure and a real example" />
+  <meta property="og:description" content="SDTM is the CDISC standard for organising clinical trial data for regulators. What it means, what the data looks like, SDTM vs the SDTM IG, and who requires it." />
+  <meta property="og:url" content="https://vajrra.ai/blog/what-is-sdtm.html" />
+  <meta property="og:image" content="https://vajrra.ai/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What is SDTM? The meaning, the structure and a real example", "description": "SDTM is the CDISC standard for organising clinical trial data for regulators. What it means, what the data looks like, SDTM vs the SDTM IG, and who requires it.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "mainEntityOfPage": "https://vajrra.ai/blog/what-is-sdtm.html", "image": "https://vajrra.ai/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/", "logo": {"@type": "ImageObject", "url": "https://vajrra.ai/assets/logo-mark.png"}}}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does SDTM stand for?", "acceptedAnswer": {"@type": "Answer", "text": "Study Data Tabulation Model. It's the CDISC standard for organising the data collected in a clinical trial into datasets with fixed names, structures and terms."}}, {"@type": "Question", "name": "What is SDTM used for in clinical trials?", "acceptedAnswer": {"@type": "Answer", "text": "For submitting collected trial data to regulators in a form they can review without learning each sponsor's own layout. It's also the source for the ADaM analysis datasets, and makes studies easier to pool and compare."}}, {"@type": "Question", "name": "What is the difference between SDTM and the SDTMIG?", "acceptedAnswer": {"@type": "Answer", "text": "SDTM is the general model: classes, variable roles and the full set of variables. The SDTM Implementation Guide (SDTMIG) applies it to human clinical trials, with specific domains, rules and examples. SDTMIG 3.4 goes with SDTM 2.0."}}, {"@type": "Question", "name": "What is the latest version of the SDTM IG?", "acceptedAnswer": {"@type": "Answer", "text": "SDTMIG 3.4, published on 29 November 2021, is the latest final version. SDTMIG 4.0 and SDTM 3.0 have been through public review, and as of December 2026 CDISC lists both as resolving the comments."}}, {"@type": "Question", "name": "Is SDTM required by the FDA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for NDA, BLA and ANDA submissions of studies that started after 17 December 2016, in a version listed in the FDA Data Standards Catalog."}}, {"@type": "Question", "name": "What is the difference between SDTM and CDASH?", "acceptedAnswer": {"@type": "Answer", "text": "CDASH covers how data is collected: the questions and field names on the CRF. SDTM covers how that data is organised for submission. CDASH is designed so that its fields map cleanly to SDTM."}}]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html" aria-label="Vajrra home"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../trust.html">Trust</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-controls="products-menu">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="products-menu">
+            <div class="nav-menu-inner">
+              <div class="menu-group">
+                <span class="menu-label">Life sciences</span>
+                <a class="menu-link" href="../sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
+                <a class="menu-link" href="../acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
+                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Any business</span>
+                <a class="menu-link" href="../audit.html"><strong>Website Audit <em class="badge">New</em></strong><small>A scored SEO, speed and security report for any site.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Customer support</span>
+                <a class="menu-link soon" href="../index.html#customer-support"><strong>Support agents <em class="badge soon">Releasing soon</em></strong><small>Resolve tickets from your own docs, with approvals.</small></a>
+              </div>
+              <div class="menu-group">
+                <span class="menu-label">Healthcare</span>
+                <a class="menu-link soon" href="../index.html#healthcare"><strong>Care admin agents <em class="badge soon">Releasing soon</em></strong><small>Referrals, summaries and prior-auth packets, drafted.</small></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#story">Our story</a>
+        <a href="../client-ss-women-child-hospital.html">Clients</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
+        <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+        <a class="btn btn-primary" href="../acrf.html#demo">Request a demo</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="mobile-label">Products</span>
+      <a href="../sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
+      <a href="../acrf.html">aCRF Gen <em class="badge">Early access</em></a>
+      <a href="../preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="../audit.html">Website Audit <em class="badge">New</em></a>
+      <a href="../index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
+      <a href="../index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
+      <span class="mobile-label">Account</span>
+      <a href="https://accounts.vajrra.ai/signin">Sign in</a>
+      <a href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
+      <span class="mobile-label">Company</span>
+      <a href="../trust.html">Trust</a>
+      <a href="../index.html#story">Our story</a>
+      <a href="../client-ss-women-child-hospital.html">Clients</a>
+      <a href="../blog/">Blog</a>
+      <a href="../acrf.html#demo">Request a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero post-hero">
+      <div class="wrap">
+        <span class="eyebrow">Guide · CDISC standards</span>
+        <h1 class="display">What is SDTM? <em>One shape for every trial.</em></h1>
+        <p class="lede">SDTM, the Study Data Tabulation Model, is the CDISC standard for organising the data collected in a clinical trial, so that a regulator can open any study and know where everything is. This guide covers what it means, what the data looks like, which version to use and who requires it.</p>
+        <div class="post-meta"><span>By the Vajrra team</span><span>16 December 2026</span><span>8 min read</span></div>
+      </div>
+    </section>
+
+    <article class="post">
+      <nav class="toc" aria-label="In this guide">
+        <b>In this guide</b>
+        <ol>
+          <li><a href="#meaning">SDTM meaning</a></li>
+          <li><a href="#example">What SDTM data looks like</a></li>
+          <li><a href="#structure">How SDTM is organised</a></li>
+          <li><a href="#ig">SDTM vs the SDTM IG</a></li>
+          <li><a href="#where">Where it fits in a clinical trial</a></li>
+          <li><a href="#required">Is SDTM required?</a></li>
+          <li><a href="#not">What SDTM isn't</a></li>
+          <li><a href="#try">See real SDTM datasets</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <p>Every trial collects broadly the same things: who the subjects are, what they were given, what happened to them, and what was measured. Left alone, every sponsor would store them differently. One calls the column <code>GENDER</code> and codes it 1 and 2; another calls it <code>SEX_CD</code> and codes it M and F. A reviewer would have to relearn the data with every study they opened.</p>
+      <p>SDTM removes that problem. It fixes which datasets exist, what their columns are called, what order they come in and, for many columns, which values are allowed.</p>
+
+      <h2 id="meaning">SDTM <em>meaning</em></h2>
+      <p><strong>SDTM stands for Study Data Tabulation Model.</strong> Word by word:</p>
+      <ul>
+        <li><strong>Study data</strong>: the data collected in a clinical trial, plus a description of the trial itself.</li>
+        <li><strong>Tabulation</strong>: laid out in tables, one row per observation. Not analysed, just organised.</li>
+        <li><strong>Model</strong>: a general set of rules that applies to any study, whatever the disease or the drug.</li>
+      </ul>
+      <p>It's published by <strong>CDISC</strong>, the Clinical Data Interchange Standards Consortium, the non-profit that maintains the data standards used across clinical research. People use "SDTM" loosely for three things: the model, the implementation guide that applies it, and the datasets built to it ("send me the SDTM").</p>
+
+      <h2 id="example">What SDTM data <em>looks like</em></h2>
+      <p>An example is quicker than a definition. A site records that a subject reported feeling sick, starting on 10 February 2026, mild, not serious. The subject's first dose was on 2 February. In the SDTM adverse events dataset, AE, that becomes one row:</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Variable</th><th>Value</th><th>What it tells you</th></tr></thead>
+          <tbody>
+            <tr><td><code>STUDYID</code></td><td>STUDY1</td><td>Which study</td></tr>
+            <tr><td><code>DOMAIN</code></td><td>AE</td><td>Which kind of data</td></tr>
+            <tr><td><code>USUBJID</code></td><td>STUDY1-101-004</td><td>Which subject, unique across every study of the product</td></tr>
+            <tr><td><code>AESEQ</code></td><td>2</td><td>Which record: this subject's second adverse event</td></tr>
+            <tr><td><code>AETERM</code></td><td>FEELING SICK</td><td>The event, in the words reported</td></tr>
+            <tr><td><code>AEDECOD</code></td><td>Nausea</td><td>The same event, coded to a MedDRA preferred term</td></tr>
+            <tr><td><code>AESEV</code></td><td>MILD</td><td>Severity, from a fixed list of terms</td></tr>
+            <tr><td><code>AESER</code></td><td>N</td><td>Was it serious?</td></tr>
+            <tr><td><code>AESTDTC</code></td><td>2026-02-10</td><td>Start date, in ISO 8601</td></tr>
+            <tr><td><code>AESTDY</code></td><td>9</td><td>Start day, counting the first dose as Day 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">One fictional subject, the same one used throughout our guides. A real AE dataset has more variables, including the rest of the MedDRA hierarchy, causality, action taken and outcome.</p>
+      <p>The names follow a pattern. Most variables start with the two letters of their dataset, so <code>AESTDTC</code> is the start date in AE and <code>CMSTDTC</code> is the start date in CM (medications). Guides write this as <code style="white-space: nowrap">--STDTC</code>, where the dashes stand for any dataset's code. Learn one and you can read them all.</p>
+      <h3>Five kinds of variable</h3>
+      <p>SDTM gives every variable a role, and the row above uses the four you'll meet most:</p>
+      <ul>
+        <li><strong>Identifier</strong>: whose record it is and which one (<code>USUBJID</code>, <code>AESEQ</code>).</li>
+        <li><strong>Topic</strong>: what the record is about (<code>AETERM</code>). There's one per record.</li>
+        <li><strong>Timing</strong>: when it happened (<code>AESTDTC</code>, <code>AESTDY</code>).</li>
+        <li><strong>Qualifier</strong>: everything that describes it (<code>AESEV</code>, <code>AESER</code>).</li>
+      </ul>
+      <p>The fifth, <strong>rule</strong>, is used only in the trial design datasets, for conditions such as when a treatment period starts and ends.</p>
+
+      <h2 id="structure">How SDTM is <em>organised</em></h2>
+      <p>Data is grouped by topic into <strong>domains</strong>, each with a two-letter code. Most belong to one of three classes, and each class has its own shape:</p>
+      <ul>
+        <li><strong>Interventions</strong>, what the subject was given or took: study drug (<code>EX</code>), other medications (<code>CM</code>).</li>
+        <li><strong>Events</strong>, what happened to the subject: adverse events (<code>AE</code>), medical history (<code>MH</code>), disposition (<code>DS</code>).</li>
+        <li><strong>Findings</strong>, what was measured or asked: vital signs (<code>VS</code>), labs (<code>LB</code>), ECGs (<code>EG</code>), questionnaires (<code>QS</code>).</li>
+      </ul>
+      <p>Around those sit the special-purpose domains, led by Demographics (<code>DM</code>, one row per subject), the trial design datasets that describe the study's arms, visits and eligibility criteria, and a few relationship datasets that link records together. Our <a href="sdtm-domains.html">SDTM domains list</a> covers all of them, with what one row means in each.</p>
+
+      <h2 id="ig">SDTM vs the <em>SDTM IG</em></h2>
+      <p>These two get mixed up constantly. <strong>SDTM</strong> is the general model: the classes, the roles and the full set of variables. The <strong>SDTM Implementation Guide (SDTMIG)</strong> applies it to human clinical trials: the actual domains, which variables each one needs, the assumptions behind them, and worked examples. When someone says "check the IG", they mean the SDTMIG.</p>
+      <p>The two are versioned separately and released as pairs:</p>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>SDTMIG</th><th>Built on</th><th>Published</th></tr></thead>
+          <tbody>
+            <tr><td>3.2</td><td>SDTM 1.4</td><td>26 November 2013</td></tr>
+            <tr><td>3.3</td><td>SDTM 1.7</td><td>20 November 2018</td></tr>
+            <tr><td><strong>3.4</strong></td><td>SDTM 2.0</td><td>29 November 2021</td></tr>
+            <tr><td>4.0</td><td>SDTM 3.0</td><td>Not final: CDISC lists both as resolving public review comments</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Status checked on CDISC's website, 16 December 2026.</p>
+      <p>The IG also tells you how strictly each variable applies. <strong>Required</strong> variables must be there and can't be empty. <strong>Expected</strong> ones must be there, even if the column is empty. <strong>Permissible</strong> ones are included when the study collected that data.</p>
+      <p>Two companions complete the set. <strong>CDISC Controlled Terminology</strong> fixes the allowed values, such as <code>SYSBP</code> for systolic blood pressure, and is updated far more often than the IG. <strong>Define-XML</strong> is the format of the <code>define.xml</code> file that documents what's in your datasets.</p>
+
+      <h2 id="where">Where SDTM fits in <em>a clinical trial</em></h2>
+      <ol class="steps-list">
+        <li><strong>Collection.</strong> Sites enter data on case report forms in an EDC system. Labs, ECG vendors and diaries send files of their own.</li>
+        <li><strong>Mapping.</strong> Programmers decide where each collected field belongs in SDTM, and record it in a specification and on the <a href="annotated-crf.html">annotated CRF</a>.</li>
+        <li><strong>SDTM datasets.</strong> Programs turn the raw data into SDTM, and validation tools check the result against the rules. Our <a href="sdtm-mapping.html">SDTM mapping guide</a> follows one form through these two steps.</li>
+        <li><strong>Analysis.</strong> ADaM datasets are built from SDTM, and the tables in the study report are built from ADaM. See <a href="sdtm-vs-adam.html">SDTM vs ADaM</a>.</li>
+        <li><strong>Submission.</strong> The SDTM datasets go to the regulator with their define.xml, the annotated CRF and a reviewer's guide.</li>
+      </ol>
+      <h3>SDTM and the other CDISC standards</h3>
+      <div class="table-scroll">
+        <table class="platforms">
+          <thead><tr><th>Standard</th><th>What it covers</th></tr></thead>
+          <tbody>
+            <tr><td>CDASH</td><td>Collection: how to word and name the questions on the CRF, so they map cleanly to SDTM</td></tr>
+            <tr><td><strong>SDTM</strong></td><td>Tabulation: the collected data from human studies, in standard datasets</td></tr>
+            <tr><td>SEND</td><td>Tabulation for nonclinical (animal) studies, built on the same model</td></tr>
+            <tr><td>ADaM</td><td>Analysis: datasets derived from SDTM, ready for statistics</td></tr>
+            <tr><td>Define-XML</td><td>Documentation: what each dataset and variable contains and where it came from</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="required">Is SDTM <em>required?</em></h2>
+      <p><strong>In the US, yes, for most marketing applications.</strong> The FDA requires CDISC standards, SDTM included, in NDA, BLA and ANDA submissions of studies that started after 17 December 2016. Which versions it accepts is set out in its Data Standards Catalog. For SDTMIG 3.4, the FDA announced that support began on 13 December 2023 and the requirement on 15 March 2025.</p>
+      <p><strong>In Japan, yes.</strong> PMDA takes electronic study data in SDTM and ADaM for new drug applications, and publishes its own catalog of accepted versions and its own validation rules.</p>
+      <p>Always check the current catalog for the agency you're submitting to. The version that applies depends on when the study started, so the newest isn't automatically the right one.</p>
+      <p>Plenty of teams use SDTM where nobody requires it, because studies in the same shape can be pooled, compared and reused, and because programs written for one study run on the next.</p>
+
+      <h2 id="not">What SDTM <em>isn't</em></h2>
+      <ul>
+        <li><strong>It isn't a database.</strong> It's a set of flat datasets, submitted as files. Your EDC system stores data in its own way, and SDTM is what you convert it to.</li>
+        <li><strong>It isn't analysis data.</strong> There are no imputed dates and no statistical choices about which reading counts. Those belong in ADaM.</li>
+        <li><strong>It isn't only a renaming exercise.</strong> Some fields move straight across. Others have to be reshaped, coded, converted or split, and some need a judgement call.</li>
+        <li><strong>Passing validation doesn't make it right.</strong> A validator can tell you <code>AESEV</code> holds an allowed term. It can't tell you the programmer read the wrong column.</li>
+      </ul>
+
+      <h2 id="try">See real <em>SDTM datasets</em></h2>
+      <p>The quickest way to understand SDTM is to open some. The CDISC pilot study is a public example used across the industry for training and testing. You can <a href="../sdtm-copilot-proof.html#download">download SDTM datasets for it</a> from our proof page, free: eight datasets as SAS XPT and Dataset-JSON, with the R programs that built them, and links to the raw data and to the pilot's own SDTM for comparison.</p>
+      <p>Open DM first, then AE. Find one subject in both, and read their rows with the table above beside you.</p>
+
+      <h2 id="faq">Frequently asked <em>questions</em></h2>
+      <div class="faq">
+        <details>
+          <summary>What does SDTM stand for?</summary>
+          <p>Study Data Tabulation Model. It's the CDISC standard for organising the data collected in a clinical trial into datasets with fixed names, structures and terms.</p>
+        </details>
+        <details>
+          <summary>What is SDTM used for in clinical trials?</summary>
+          <p>For submitting collected trial data to regulators in a form they can review without learning each sponsor's own layout. It's also the source for the ADaM analysis datasets, and makes studies easier to pool and compare.</p>
+        </details>
+        <details>
+          <summary>What is the difference between SDTM and the SDTMIG?</summary>
+          <p>SDTM is the general model: classes, variable roles and the full set of variables. The SDTM Implementation Guide (SDTMIG) applies it to human clinical trials, with specific domains, rules and examples. SDTMIG 3.4 goes with SDTM 2.0.</p>
+        </details>
+        <details>
+          <summary>What is the latest version of the SDTM IG?</summary>
+          <p>SDTMIG 3.4, published on 29 November 2021, is the latest final version. SDTMIG 4.0 and SDTM 3.0 have been through public review, and as of December 2026 CDISC lists both as resolving the comments.</p>
+        </details>
+        <details>
+          <summary>Is SDTM required by the FDA?</summary>
+          <p>Yes, for NDA, BLA and ANDA submissions of studies that started after 17 December 2016, in a version listed in the FDA Data Standards Catalog.</p>
+        </details>
+        <details>
+          <summary>What is the difference between SDTM and CDASH?</summary>
+          <p>CDASH covers how data is collected: the questions and field names on the CRF. SDTM covers how that data is organised for submission. CDASH is designed so that its fields map cleanly to SDTM.</p>
+        </details>
+      </div>
+
+      <div class="post-cta">
+        <span class="eyebrow">SDTM Copilot</span>
+        <h2 class="h2">From raw data to SDTM, <em>with every step reviewed.</em></h2>
+        <p>SDTM Copilot drafts the SDTM spec from your raw EDC data and protocol, writes a readable R program for each domain, and checks the datasets with CDISC CORE. Your team accepts, edits or rejects every step, and the AI never sees a patient record.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../sdtm-copilot.html">See SDTM Copilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="../sdtm-copilot-proof.html">Download sample SDTM datasets</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt="" width="30" height="30" />Vajrra</a>
+          <p>Specialist AI agents for customer support, healthcare and life sciences.</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul><li><a href="../sdtm-copilot.html">SDTM Copilot</a></li><li><a href="../sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
+        </div>
+        <div>
+          <h4>Industries</h4>
+          <ul><li><a href="../index.html#life-sciences">Life sciences</a></li><li><a href="../index.html#healthcare">Healthcare</a></li><li><a href="../index.html#customer-support">Customer support</a></li><li><a href="../index.html#website-audit">Any business</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="../index.html#story">Our story</a></li><li><a href="../index.html#principles">Principles</a></li><li><a href="../trust.html">Trust and security</a></li><li><a href="../blog/">Blog</a></li><li><a href="../client-ss-women-child-hospital.html">Clients</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></li></ul>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">Vajrra</div>
+      <div class="footer-base">
+        <span>© <span data-year>2026</span> Vajrra. All rights reserved.</span>
+        <span>vajrra.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=8" defer></script>
+</body>
+</html>
