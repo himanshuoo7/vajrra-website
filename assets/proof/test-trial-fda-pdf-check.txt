@@ -11,7 +11,7 @@ aCRF check against the FDA PDF Specifications v4.1 (Sept 2016)
 [WARN] Embedded fonts are full, not subsets                    4 subset font(s) from the blank CRF (AAAAAA+LiberationSans-Bold, BAAAAA+LiberationSans, CAAAAA+DejaVuSans, ...); re-export the blank CRF with full fonts if your submission requires it
 [PASS] Pages fit 8.5x11in / A4                                 all pages
 [PASS] Text searchable (not scanned images)                    every page has text
-[PASS] Bookmarks in documents of 5+ pages                      23 bookmark(s)
+[PASS] Bookmarks in documents of 5+ pages                      34 bookmark(s)
 [PASS] Bookmarks use Inherit Zoom                              inherit zoom
 [PASS] Opens to Bookmarks Panel and Page                       PageMode /UseOutlines
 [PASS] Optimized for Fast Web View (linearized)                linearized
