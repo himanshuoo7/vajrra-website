@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=14" />
   <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ADaM Preflight", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, macOS, Linux", "url": "https://vajrra.ai/preflight.html", "description": "Free, open-source validator for CDISC ADaM specifications and datasets: ADaM conformance rules, Controlled Terminology and Define-XML rules. Command line and MCP server.", "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "softwareVersion": "0.3.0", "license": "https://www.apache.org/licenses/LICENSE-2.0", "downloadUrl": "https://github.com/himanshuoo7/adam-preflight/releases/latest", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": "https://github.com/himanshuoo7/adam-preflight"}
+    {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ADaM Preflight", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, macOS, Linux", "url": "https://vajrra.ai/preflight.html", "description": "Free, open-source validator for CDISC ADaM specifications and datasets: ADaM conformance rules, Controlled Terminology and Define-XML rules. Command line and MCP server.", "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "softwareVersion": "0.3.1", "license": "https://www.apache.org/licenses/LICENSE-2.0", "downloadUrl": "https://pypi.org/project/adam-preflight/", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": "https://github.com/himanshuoo7/adam-preflight"}
   </script>
 </head>
 <body>
@@ -193,12 +193,11 @@ adam-preflight mcp-install --client cursor        # Cursor</code></pre>
         <p class="lede">ADaM Preflight is free and open source. You need Python 3.11 or later; everything runs on your machine.</p>
         <pre class="code-block" style="max-width: 860px; margin-left: auto; margin-right: auto; text-align: left"><code># macOS / Linux
 python3 -m venv ~/.adam-preflight/venv
-~/.adam-preflight/venv/bin/pip install \
-  "adam-preflight[mcp] @ https://github.com/himanshuoo7/adam-preflight/archive/refs/tags/v0.3.0.zip"
+~/.adam-preflight/venv/bin/pip install adam-preflight
 
 # optional: add it to Claude Desktop
 ~/.adam-preflight/venv/bin/adam-preflight mcp-install</code></pre>
-        <p class="download-note" style="max-width: 640px; margin-left: auto; margin-right: auto">Windows steps, the CDISC rule files to add, and every command are in the <a href="https://github.com/himanshuoo7/adam-preflight#readme" rel="noopener">README on GitHub</a>. Try it first on our <a href="blog/adam-guide.html#samples">free sample ADaM datasets</a>, or <a href="preflight-proof.html">see it tested on the CDISC pilot</a>.</p>
+        <p class="download-note" style="max-width: 640px; margin-left: auto; margin-right: auto">On <a href="https://pypi.org/project/adam-preflight/" rel="noopener">PyPI</a> and in the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.himanshuoo7/adam-preflight" rel="noopener">MCP Registry</a>; with uv, <code>uvx adam-preflight mcp</code> runs the MCP server without installing. Windows steps, the CDISC rule files to add, and every command are in the <a href="https://github.com/himanshuoo7/adam-preflight#readme" rel="noopener">README on GitHub</a>. Try it first on our <a href="blog/adam-guide.html#samples">free sample ADaM datasets</a>, or <a href="preflight-proof.html">see it tested on the CDISC pilot</a>.</p>
         <div class="cta-row" style="justify-content: center">
           <a class="btn btn-primary" href="https://github.com/himanshuoo7/adam-preflight" rel="noopener">Get it on GitHub <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/himanshuoo7/adam-preflight/releases/latest" rel="noopener">Latest release</a>
