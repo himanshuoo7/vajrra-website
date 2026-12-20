@@ -1,0 +1,27 @@
+STUDYID,USUBJID,SITEID,AGE,SEX,RACE,TRTP,TRTA,PARAM,PARAMCD,AVISIT,AVISITN,ADT,VSDTC,ADY,AVAL,BASE,CHG,ABLFL,ANL01FL,DTYPE,VSSEQ
+STUDY1,STUDY1-101-001,101,52,M,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Baseline,0,2026-01-12,,1,138,138,,Y,Y,,1
+STUDY1,STUDY1-101-001,101,52,M,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 4,4,2026-02-09,,29,137,138,-1,,Y,,2
+STUDY1,STUDY1-101-001,101,52,M,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 8,8,2026-03-09,,57,139,138,1,,Y,,3
+STUDY1,STUDY1-101-001,101,52,M,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 12,12,2026-04-05,,84,136,138,-2,,Y,,4
+STUDY1,STUDY1-101-002,101,71,F,ASIAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Baseline,0,2026-01-19,,1,151,151,,Y,Y,,1
+STUDY1,STUDY1-101-002,101,71,F,ASIAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 4,4,2026-02-16,,29,139,151,-12,,Y,,2
+STUDY1,STUDY1-101-002,101,71,F,ASIAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 8,8,2026-03-16,,57,136,151,-15,,Y,,3
+STUDY1,STUDY1-101-002,101,71,F,ASIAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 12,12,2026-04-12,,84,134,151,-17,,Y,,4
+STUDY1,STUDY1-101-003,101,45,M,BLACK OR AFRICAN AMERICAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Baseline,0,2026-01-26,,1,146,146,,Y,Y,,1
+STUDY1,STUDY1-101-003,101,45,M,BLACK OR AFRICAN AMERICAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 4,4,2026-02-23,,29,135,146,-11,,Y,,2
+STUDY1,STUDY1-101-003,101,45,M,BLACK OR AFRICAN AMERICAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 8,8,2026-03-23,,57,133,146,-13,,Y,,3
+STUDY1,STUDY1-101-003,101,45,M,BLACK OR AFRICAN AMERICAN,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 12,12,2026-04-19,,84,132,146,-14,,Y,,4
+STUDY1,STUDY1-101-004,101,64,F,WHITE,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Screening,-1,2026-01-26,,-7,144,142,,,,,1
+STUDY1,STUDY1-101-004,101,64,F,WHITE,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Baseline,0,2026-02-02,,1,142,142,,Y,Y,,5
+STUDY1,STUDY1-101-004,101,64,F,WHITE,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 4,4,2026-03-02,,29,128,142,-14,,Y,,9
+STUDY1,STUDY1-101-004,101,64,F,WHITE,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 4,4,2026-03-13,,40,136,142,-6,,,,13
+STUDY1,STUDY1-101-004,101,64,F,WHITE,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 8,8,2026-03-30,,57,131,142,-11,,Y,,15
+STUDY1,STUDY1-101-004,101,64,F,WHITE,Drug X 10 mg,Drug X 10 mg,Systolic Blood Pressure (mmHg),SYSBP,Week 12,12,2026-03-30,2026-03-30,57,131,142,-11,,Y,LOCF,
+STUDY1,STUDY1-101-005,101,67,M,ASIAN,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Baseline,0,2026-02-09,,1,149,149,,Y,Y,,1
+STUDY1,STUDY1-101-005,101,67,M,ASIAN,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 4,4,2026-03-09,,29,147,149,-2,,Y,,2
+STUDY1,STUDY1-101-005,101,67,M,ASIAN,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 8,8,2026-04-06,,57,150,149,1,,Y,,3
+STUDY1,STUDY1-101-005,101,67,M,ASIAN,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 12,12,2026-05-03,,84,146,149,-3,,Y,,4
+STUDY1,STUDY1-101-006,101,58,F,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Baseline,0,2026-02-16,,1,144,144,,Y,Y,,1
+STUDY1,STUDY1-101-006,101,58,F,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 4,4,2026-03-16,,29,143,144,-1,,Y,,2
+STUDY1,STUDY1-101-006,101,58,F,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 8,8,2026-04-13,,57,141,144,-3,,Y,,3
+STUDY1,STUDY1-101-006,101,58,F,WHITE,Placebo,Placebo,Systolic Blood Pressure (mmHg),SYSBP,Week 12,12,2026-05-10,,84,142,144,-2,,Y,,4

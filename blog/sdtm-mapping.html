@@ -280,7 +280,7 @@ vs &lt;- raw %&gt;%
       <p class="table-note">Output of the program above, with some columns left out. Every row also has STUDYID, DOMAIN, USUBJID, VSTEST, VSPOS, VSSTRESC, VSSTRESU and VISITNUM.</p>
       <ul>
         <li><strong>Nothing collected was lost.</strong> The 98.1 °F reading is still there in <code>VSORRES</code>, next to its converted value.</li>
-        <li><strong>Nothing was decided for the statistician.</strong> Both readings around Week 4 are kept. Choosing between them is ADaM's job, and <a href="sdtm-vs-adam.html#example">our SDTM vs ADaM guide</a> picks up these same five systolic records to show how.</li>
+        <li><strong>Nothing was decided for the statistician.</strong> Both readings around Week 4 are kept. Choosing between them is ADaM's job, and <a href="adam-guide.html#example">our ADaM guide</a> picks up these same five systolic records to show how.</li>
       </ul>
       <p>A production program does more: variable labels and lengths, the XPT export, checks that every subject exists in DM, and a defined response to values it doesn't recognise. Note what this one does with an unknown visit name: it leaves <code>VISITNUM</code> empty without a word. In real work, make it stop.</p>
 

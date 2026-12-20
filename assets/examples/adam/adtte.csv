@@ -1,0 +1,7 @@
+STUDYID,USUBJID,SITEID,AGE,SEX,RACE,TRTP,PARAM,PARAMCD,STARTDT,ADT,AVAL,CNSR,EVNTDESC,SRCDOM,SRCVAR,SRCSEQ
+STUDY1,STUDY1-101-001,101,52,M,WHITE,Placebo,Time to First Dermatologic Event (days),TTDERM,2026-01-12,2026-04-05,84,1,Censored at last dose,ADSL,TRTEDT,
+STUDY1,STUDY1-101-002,101,71,F,ASIAN,Drug X 10 mg,Time to First Dermatologic Event (days),TTDERM,2026-01-19,2026-02-20,33,0,Dermatologic adverse event,ADAE,ASTDT,1
+STUDY1,STUDY1-101-003,101,45,M,BLACK OR AFRICAN AMERICAN,Drug X 10 mg,Time to First Dermatologic Event (days),TTDERM,2026-01-26,2026-04-19,84,1,Censored at last dose,ADSL,TRTEDT,
+STUDY1,STUDY1-101-004,101,64,F,WHITE,Drug X 10 mg,Time to First Dermatologic Event (days),TTDERM,2026-02-02,2026-03-30,57,1,Censored at last dose,ADSL,TRTEDT,
+STUDY1,STUDY1-101-005,101,67,M,ASIAN,Placebo,Time to First Dermatologic Event (days),TTDERM,2026-02-09,2026-03-23,43,0,Dermatologic adverse event,ADAE,ASTDT,1
+STUDY1,STUDY1-101-006,101,58,F,WHITE,Placebo,Time to First Dermatologic Event (days),TTDERM,2026-02-16,2026-05-10,84,1,Censored at last dose,ADSL,TRTEDT,
