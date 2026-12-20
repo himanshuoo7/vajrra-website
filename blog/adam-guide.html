@@ -46,7 +46,7 @@
                 <span class="menu-label">Life sciences</span>
                 <a class="menu-link" href="../sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
                 <a class="menu-link" href="../acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
-                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+                <a class="menu-link" href="../preflight.html"><strong>ADaM Preflight <em class="badge">Open source</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
               </div>
               <div class="menu-group">
                 <span class="menu-label">Any business</span>
@@ -80,7 +80,7 @@
       <span class="mobile-label">Products</span>
       <a href="../sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
       <a href="../acrf.html">aCRF Gen <em class="badge">Early access</em></a>
-      <a href="../preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="../preflight.html">ADaM Preflight <em class="badge">Open source</em></a>
       <a href="../audit.html">Website Audit <em class="badge">New</em></a>
       <a href="../index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
       <a href="../index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
@@ -509,7 +509,7 @@ adsl = pd.read_sas("adsl.xpt", format="xport")</code></pre>
         <li><strong>Compare datasets, spec and define.xml.</strong> A variable or codelist that drifted between them is a reviewer's question waiting to happen.</li>
         <li><strong>Have a person review what rules can't.</strong> No rule knows whether a derivation matches the SAP.</li>
       </ol>
-      <p>Most teams only do step 2, close to database lock, when a wrong derivation has already been programmed, double-programmed and used in table dry runs. That's why we built <a href="../preflight.html">ADaM Preflight</a> to start at the <strong>specification</strong>. Point it at an ADaM spec workbook or define.xml, choose the ADaMIG version and terminology release, and it checks the spec before a single dataset exists. When datasets do exist, it checks those too, including whether they match the spec and their SDTM sources.</p>
+      <p>Most teams only do step 2, close to database lock, when a wrong derivation has already been programmed, double-programmed and used in table dry runs. That's why we built <a href="../preflight.html">ADaM Preflight</a>, a free and open-source validator, to start at the <strong>specification</strong>. Point it at an ADaM spec workbook or define.xml, choose the ADaMIG version and terminology release, and it checks the spec before a single dataset exists. When datasets do exist, it checks those too, including whether they match the spec and their SDTM sources.</p>
       <ul>
         <li><strong>Every finding cites its rule</strong>: the CDISC rule number, the IG section, and how PMDA rates it.</li>
         <li><strong>It runs on your own machine.</strong> Specs and datasets are never uploaded. It also works inside Claude as an MCP server.</li>
@@ -575,12 +575,12 @@ adsl = pd.read_sas("adsl.xpt", format="xport")</code></pre>
       </div>
 
       <div class="post-cta">
-        <span class="eyebrow">Early access</span>
+        <span class="eyebrow">Free and open source</span>
         <h2 class="h2">Catch ADaM errors <em>in the spec.</em></h2>
-        <p>ADaM Preflight checks your ADaM specification and datasets against the CDISC rules, on your own machine, with every finding tied to its rule. It's invite-only while we work with a first group of statistical programming teams.</p>
+        <p>ADaM Preflight checks your ADaM specification and datasets against the CDISC rules, on your own machine, with every finding tied to its rule. It's free and open source under the Apache 2.0 licence, and works inside Claude as an MCP server.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="../preflight.html#access">Request early access <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="../preflight-proof.html">See the proof</a>
+          <a class="btn btn-primary" href="../preflight.html#access">Install it free <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/himanshuoo7/adam-preflight" rel="noopener">View on GitHub</a>
         </div>
       </div>
     </article>
@@ -595,7 +595,7 @@ adsl = pd.read_sas("adsl.xpt", format="xport")</code></pre>
         </div>
         <div>
           <h4>Products</h4>
-          <ul><li><a href="../sdtm-copilot.html">SDTM Copilot</a></li><li><a href="../sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
+          <ul><li><a href="../sdtm-copilot.html">SDTM Copilot</a></li><li><a href="../sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="../acrf.html">aCRF Gen</a></li><li><a href="../preflight.html">ADaM Preflight</a></li><li><a href="../preflight-proof.html">ADaM Preflight proof</a></li><li><a href="../audit.html">Website Audit</a></li><li><a href="../sample-report.html">Sample audit report</a></li><li><a href="../proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="https://github.com/himanshuoo7/adam-preflight" rel="noopener">ADaM Preflight on GitHub</a></li><li><a href="../index.html#customer-support">Support agents · soon</a></li><li><a href="../index.html#healthcare">Care admin agents · soon</a></li></ul>
         </div>
         <div>
           <h4>Industries</h4>

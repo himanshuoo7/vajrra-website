@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ADaM Preflight — catch ADaM errors in the spec · Vajrra</title>
-  <meta name="description" content="ADaM Preflight validates ADaM specifications and datasets against the CDISC ADaM conformance rules, Controlled Terminology and Define-XML rules, with PMDA and FDA ratings on every finding." />
+  <meta name="description" content="Free and open-source ADaM validator. ADaM Preflight validates ADaM specifications and datasets against the CDISC ADaM conformance rules, Controlled Terminology and Define-XML rules, with PMDA and FDA ratings on every finding." />
   <meta name="theme-color" content="#0e0e11" />
   <link rel="canonical" href="https://vajrra.ai/preflight.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=14" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ADaM Preflight","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux","url":"https://vajrra.ai/preflight.html","description":"Validates CDISC ADaM specifications and datasets against the ADaM conformance rules, Controlled Terminology and Define-XML rules.","publisher":{"@type":"Organization","name":"Vajrra","url":"https://vajrra.ai/"}}
+    {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ADaM Preflight", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, macOS, Linux", "url": "https://vajrra.ai/preflight.html", "description": "Free, open-source validator for CDISC ADaM specifications and datasets: ADaM conformance rules, Controlled Terminology and Define-XML rules. Command line and MCP server.", "publisher": {"@type": "Organization", "name": "Vajrra", "url": "https://vajrra.ai/"}, "softwareVersion": "0.3.0", "license": "https://www.apache.org/licenses/LICENSE-2.0", "downloadUrl": "https://github.com/himanshuoo7/adam-preflight/releases/latest", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": "https://github.com/himanshuoo7/adam-preflight"}
   </script>
 </head>
 <body>
@@ -40,7 +40,7 @@
                 <span class="menu-label">Life sciences</span>
                 <a class="menu-link" href="sdtm-copilot.html"><strong>SDTM Copilot <em class="badge">New</em></strong><small>Raw data to a reviewed SDTM spec and datasets.</small></a>
                 <a class="menu-link" href="acrf.html"><strong>aCRF Gen <em class="badge">Early access</em></strong><small>SDTM-annotated CRFs, drafted in minutes.</small></a>
-                <a class="menu-link" href="preflight.html" aria-current="page"><strong>ADaM Preflight <em class="badge">Early access</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
+                <a class="menu-link" href="preflight.html" aria-current="page"><strong>ADaM Preflight <em class="badge">Open source</em></strong><small>ADaM specs and datasets, checked against CDISC rules.</small></a>
               </div>
               <div class="menu-group">
                 <span class="menu-label">Any business</span>
@@ -64,7 +64,7 @@
       <div class="nav-cta">
         <a class="nav-signin" href="https://accounts.vajrra.ai/signin">Sign in</a>
         <a class="btn btn-ghost" href="https://accounts.vajrra.ai/signin?mode=signup">Sign up</a>
-        <a class="btn btn-primary" href="#access">Request access</a>
+        <a class="btn btn-primary" href="#access">Install it free</a>
         <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -74,7 +74,7 @@
       <span class="mobile-label">Products</span>
       <a href="sdtm-copilot.html">SDTM Copilot <em class="badge">New</em></a>
       <a href="acrf.html">aCRF Gen <em class="badge">Early access</em></a>
-      <a href="preflight.html">ADaM Preflight <em class="badge">Early access</em></a>
+      <a href="preflight.html">ADaM Preflight <em class="badge">Open source</em></a>
       <a href="audit.html">Website Audit <em class="badge">New</em></a>
       <a href="index.html#customer-support">Support agents <em class="badge soon">Soon</em></a>
       <a href="index.html#healthcare">Care admin agents <em class="badge soon">Soon</em></a>
@@ -93,12 +93,12 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
-        <span class="eyebrow">Life sciences · Early access</span>
+        <span class="eyebrow">Life sciences · Open source</span>
         <h1 class="display">Catch ADaM errors <em>in the spec.</em></h1>
         <p class="lede">ADaM Preflight validates your ADaM specification — Excel or define.xml — against the CDISC rules before a single dataset exists, and checks the datasets when they do. Every finding cites the rule behind it and shows how PMDA rates it, so problems are fixed in the spec, not found at database lock.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#access">Request early access <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="preflight-proof.html">See the proof</a>
+          <a class="btn btn-primary" href="#access">Install it free <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/himanshuoo7/adam-preflight" rel="noopener">View on GitHub</a>
         </div>
 
         <div class="crf-mock" role="img" aria-label="Example: findings from an ADaM specification, each with its rule and PMDA severity">
@@ -179,23 +179,37 @@
           <h2 class="h2">Ask, <em>and it validates.</em></h2>
         </div>
         <p class="lede">ADaM Preflight also runs as an MCP server, so Claude and other assistants can validate a spec or a folder of datasets on your machine and explain any finding — the files stay on your computer.</p>
-        <pre class="code-block"><code>claude mcp add adam-preflight -- adam-preflight mcp</code></pre>
-        <p class="download-note">Invited teams get the install steps with their access.</p>
+        <pre class="code-block"><code>adam-preflight mcp-install                        # Claude Desktop
+adam-preflight mcp-install --client claude-code   # Claude Code
+adam-preflight mcp-install --client cursor        # Cursor</code></pre>
+        <p class="download-note">One command adds it to your assistant. For any other MCP client, <code>--client print</code> shows the entry to paste.</p>
       </div>
     </section>
 
     <section class="section final" id="access">
       <div class="wrap reveal">
-        <span class="eyebrow">Early access</span>
-        <h2 class="h2">Run your next spec <em>through it.</em></h2>
-        <p class="lede">ADaM Preflight is invite-only while we work with a first group of statistical programming teams. Leave your work email and we’ll send an invitation, usually within a day.</p>
-        <form class="contact-form" data-subject="ADaM Preflight early access" novalidate>
+        <span class="eyebrow">Open source · Apache 2.0</span>
+        <h2 class="h2">Install it <em>in two minutes.</em></h2>
+        <p class="lede">ADaM Preflight is free and open source. You need Python 3.11 or later; everything runs on your machine.</p>
+        <pre class="code-block" style="max-width: 860px; margin-left: auto; margin-right: auto; text-align: left"><code># macOS / Linux
+python3 -m venv ~/.adam-preflight/venv
+~/.adam-preflight/venv/bin/pip install \
+  "adam-preflight[mcp] @ https://github.com/himanshuoo7/adam-preflight/archive/refs/tags/v0.3.0.zip"
+
+# optional: add it to Claude Desktop
+~/.adam-preflight/venv/bin/adam-preflight mcp-install</code></pre>
+        <p class="download-note" style="max-width: 640px; margin-left: auto; margin-right: auto">Windows steps, the CDISC rule files to add, and every command are in the <a href="https://github.com/himanshuoo7/adam-preflight#readme" rel="noopener">README on GitHub</a>. Try it first on our <a href="blog/adam-guide.html#samples">free sample ADaM datasets</a>, or <a href="preflight-proof.html">see it tested on the CDISC pilot</a>.</p>
+        <div class="cta-row" style="justify-content: center">
+          <a class="btn btn-primary" href="https://github.com/himanshuoo7/adam-preflight" rel="noopener">Get it on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/himanshuoo7/adam-preflight/releases/latest" rel="noopener">Latest release</a>
+        </div>
+        <p class="lede" style="margin-top: 48px">Rolling it out across a team, or want help wiring it into your validation process? Leave your work email.</p>
+        <form class="contact-form" data-subject="ADaM Preflight team support" novalidate>
           <label class="skip" for="email">Work email</label>
           <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required />
-          <button class="btn btn-primary" type="submit">Request early access <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-primary" type="submit">Talk to us <span class="arrow" aria-hidden="true">→</span></button>
         </form>
         <p class="form-note" role="status"></p>
-        <p class="download-note"><a href="preflight-proof.html">See it tested on the CDISC pilot →</a></p>
         <p class="download-note">Questions? <a href="mailto:hello@vajrra.ai">hello@vajrra.ai</a></p>
       </div>
     </section>
@@ -210,7 +224,7 @@
         </div>
         <div>
           <h4>Products</h4>
-          <ul><li><a href="sdtm-copilot.html">SDTM Copilot</a></li><li><a href="sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="acrf.html">aCRF Gen</a></li><li><a href="preflight.html">ADaM Preflight</a></li><li><a href="preflight-proof.html">ADaM Preflight proof</a></li><li><a href="audit.html">Website Audit</a></li><li><a href="sample-report.html">Sample audit report</a></li><li><a href="proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="index.html#customer-support">Support agents · soon</a></li><li><a href="index.html#healthcare">Care admin agents · soon</a></li></ul>
+          <ul><li><a href="sdtm-copilot.html">SDTM Copilot</a></li><li><a href="sdtm-copilot-proof.html">SDTM Copilot proof</a></li><li><a href="acrf.html">aCRF Gen</a></li><li><a href="preflight.html">ADaM Preflight</a></li><li><a href="preflight-proof.html">ADaM Preflight proof</a></li><li><a href="audit.html">Website Audit</a></li><li><a href="sample-report.html">Sample audit report</a></li><li><a href="proof.html">aCRF Gen proof</a></li><li><a href="https://github.com/himanshuoo7/CRF_Annotation" rel="noopener">aCRF Gen on GitHub</a></li><li><a href="https://github.com/himanshuoo7/adam-preflight" rel="noopener">ADaM Preflight on GitHub</a></li><li><a href="index.html#customer-support">Support agents · soon</a></li><li><a href="index.html#healthcare">Care admin agents · soon</a></li></ul>
         </div>
         <div>
           <h4>Industries</h4>
